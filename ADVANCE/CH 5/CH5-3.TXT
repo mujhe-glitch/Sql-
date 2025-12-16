@@ -1,0 +1,907 @@
+SQL> 
+SQL> SET LINES 200 PAGES 25
+SQL> 
+SQL> REM SUMMARY FUNCTIONS : MIN MAX COUNT   SUM AVG
+SQL> 
+SQL> SELECT DEPARTMENT_ID , SALARY FROM EMPLOYEES ORDER BY 2;
+
+DEPARTMENT_ID     SALARY                                                                                                                                                                                
+------------- ----------                                                                                                                                                                                
+           50       2500                                                                                                                                                                                
+           50       2600                                                                                                                                                                                
+           50       3100                                                                                                                                                                                
+           50       3500                                                                                                                                                                                
+           60       4200                                                                                                                                                                                
+           10       4400                                                                                                                                                                                
+           50       5800                                                                                                                                                                                
+           60       6000                                                                                                                                                                                
+           20       6000                                                                                                                                                                                
+                    7000                                                                                                                                                                                
+          110       8300                                                                                                                                                                                
+           80       8600                                                                                                                                                                                
+           60       9000                                                                                                                                                                                
+           80      10500                                                                                                                                                                                
+           80      11000                                                                                                                                                                                
+          110      12000                                                                                                                                                                                
+           20      13000                                                                                                                                                                                
+           90      17000                                                                                                                                                                                
+           90      17000                                                                                                                                                                                
+           90      24000                                                                                                                                                                                
+
+20 rows selected.
+
+SQL> SELECT MIN(SALARY) , MAX(SALARY) , COUNT(SALARY) , SUM(SALARY) , AVG(SALARY) FROM EMPLOYEES;
+
+MIN(SALARY) MAX(SALARY) COUNT(SALARY) SUM(SALARY) AVG(SALARY)                                                                                                                                           
+----------- ----------- ------------- ----------- -----------                                                                                                                                           
+       2500       24000            20      175500        8775                                                                                                                                           
+
+SQL> SELECT COMMISSION_PCT FROM EMPLOYEES;
+
+COMMISSION_PCT                                                                                                                                                                                          
+--------------                                                                                                                                                                                          
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+            .2                                                                                                                                                                                          
+            .3                                                                                                                                                                                          
+            .3                                                                                                                                                                                          
+           .15                                                                                                                                                                                          
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+
+20 rows selected.
+
+SQL> SELECT MIN(COMMISSION_PCT) , MAX(COMMISSION_PCT) , COUNT(COMMISSION_PCT) , SUM(COMMISSION_PCT) , AVG(COMMISSION_PCT) FROM EMPLOYEES;
+
+MIN(COMMISSION_PCT) MAX(COMMISSION_PCT) COUNT(COMMISSION_PCT) SUM(COMMISSION_PCT) AVG(COMMISSION_PCT)                                                                                                   
+------------------- ------------------- --------------------- ------------------- -------------------                                                                                                   
+                .15                  .3                     4                 .95               .2375                                                                                                   
+
+SQL> SELECT COUNT(*) , COUNT(DISTINCT COMMISSION_PCT) , COUNT(COMMISSION_PCT) FROM EMPLOYEES;
+
+  COUNT(*) COUNT(DISTINCTCOMMISSION_PCT) COUNT(COMMISSION_PCT)                                                                                                                                          
+---------- ----------------------------- ---------------------                                                                                                                                          
+        20                             3                     4                                                                                                                                          
+
+SQL> SELECT COUNT(*) , COUNT(UNIQUE COMMISSION_PCT) , COUNT(COMMISSION_PCT) FROM EMPLOYEES;
+
+  COUNT(*) COUNT(UNIQUECOMMISSION_PCT) COUNT(COMMISSION_PCT)                                                                                                                                            
+---------- --------------------------- ---------------------                                                                                                                                            
+        20                           3                     4                                                                                                                                            
+
+SQL> SELECT SALARY FROM EMPLOYEES ORDER BY 1;
+
+    SALARY                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      2500                                                                                                                                                                                              
+      2600                                                                                                                                                                                              
+      3100                                                                                                                                                                                              
+      3500                                                                                                                                                                                              
+      4200                                                                                                                                                                                              
+      4400                                                                                                                                                                                              
+      5800                                                                                                                                                                                              
+      6000                                                                                                                                                                                              
+      6000                                                                                                                                                                                              
+      7000                                                                                                                                                                                              
+      8300                                                                                                                                                                                              
+      8600                                                                                                                                                                                              
+      9000                                                                                                                                                                                              
+     10500                                                                                                                                                                                              
+     11000                                                                                                                                                                                              
+     12000                                                                                                                                                                                              
+     13000                                                                                                                                                                                              
+     17000                                                                                                                                                                                              
+     17000                                                                                                                                                                                              
+     24000                                                                                                                                                                                              
+
+20 rows selected.
+
+SQL> SELECT COUNT(SALARY) , COUNT(DISTINCT SALARY) , COUNT(*) FROM EMPLOYEES;
+
+COUNT(SALARY) COUNT(DISTINCTSALARY)   COUNT(*)                                                                                                                                                          
+------------- --------------------- ----------                                                                                                                                                          
+           20                    18         20                                                                                                                                                          
+
+SQL> SELECT FIRST_NAME FROM EMPLOYEES ORDER BY 1;
+
+FIRST_NAME                                                                                                                                                                                              
+---------------                                                                                                                                                                                         
+Alexander                                                                                                                                                                                               
+Bruce                                                                                                                                                                                                   
+Curtis                                                                                                                                                                                                  
+Diana                                                                                                                                                                                                   
+Eleni                                                                                                                                                                                                   
+Ellen                                                                                                                                                                                                   
+Jennifer                                                                                                                                                                                                
+Jonathon                                                                                                                                                                                                
+Kevin                                                                                                                                                                                                   
+Kimerely                                                                                                                                                                                                
+Lex                                                                                                                                                                                                     
+Michael                                                                                                                                                                                                 
+Neena                                                                                                                                                                                                   
+Pat                                                                                                                                                                                                     
+Peter                                                                                                                                                                                                   
+Randall                                                                                                                                                                                                 
+Shelley                                                                                                                                                                                                 
+Steven                                                                                                                                                                                                  
+Trenna                                                                                                                                                                                                  
+William                                                                                                                                                                                                 
+
+20 rows selected.
+
+SQL> SELECT MIN(FIRST_NAME) , MAX(FIRST_NAME) , COUNT(FIRST_NAME) FROM EMPLOYEES;
+
+MIN(FIRST_NAME) MAX(FIRST_NAME) COUNT(FIRST_NAME)                                                                                                                                                       
+--------------- --------------- -----------------                                                                                                                                                       
+Alexander       William                        20                                                                                                                                                       
+
+SQL> SELECT SUM(FIRST_NAME) FROM EMPLOYEES;
+SELECT SUM(FIRST_NAME) FROM EMPLOYEES
+           *
+ERROR at line 1:
+ORA-01722: invalid number 
+
+
+SQL> SELECT AVG(FIRST_NAME) FROM EMPLOYEES;
+SELECT AVG(FIRST_NAME) FROM EMPLOYEES
+           *
+ERROR at line 1:
+ORA-01722: invalid number 
+
+
+SQL> SELECT HIRE_DATE FROM EMPLOYEES;
+
+HIRE_DATE                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+17-JUL-87                                                                                                                                                                                               
+21-SEP-89                                                                                                                                                                                               
+13-JAN-93                                                                                                                                                                                               
+03-JAN-90                                                                                                                                                                                               
+21-MAY-91                                                                                                                                                                                               
+07-FEB-99                                                                                                                                                                                               
+16-NOV-99                                                                                                                                                                                               
+17-OCT-95                                                                                                                                                                                               
+29-JAN-97                                                                                                                                                                                               
+15-MAR-98                                                                                                                                                                                               
+09-JUL-98                                                                                                                                                                                               
+29-JAN-00                                                                                                                                                                                               
+11-MAY-96                                                                                                                                                                                               
+24-MAR-98                                                                                                                                                                                               
+24-MAY-99                                                                                                                                                                                               
+17-SEP-87                                                                                                                                                                                               
+17-FEB-96                                                                                                                                                                                               
+17-AUG-97                                                                                                                                                                                               
+07-JUN-94                                                                                                                                                                                               
+07-JUN-94                                                                                                                                                                                               
+
+20 rows selected.
+
+SQL> SELECT MIN(HIRE_DATE) , MAX(HIRE_DATE) , COUNT(HIRE_DATE) , COUNT(DISTINCT HIRE_DATE) FROM EMPLOYEES;
+
+MIN(HIRE_ MAX(HIRE_ COUNT(HIRE_DATE) COUNT(DISTINCTHIRE_DATE)                                                                                                                                           
+--------- --------- ---------------- ------------------------                                                                                                                                           
+17-JUL-87 29-JAN-00               20                       19                                                                                                                                           
+
+SQL> SELECT SUM(HIRE_DATE) FROM EMPLOYEES;
+SELECT SUM(HIRE_DATE) FROM EMPLOYEES
+           *
+ERROR at line 1:
+ORA-00932: inconsistent datatypes: expected NUMBER got DATE 
+
+
+SQL> SELECT AVG(HIRE_DATE) FROM EMPLOYEES;
+SELECT AVG(HIRE_DATE) FROM EMPLOYEES
+           *
+ERROR at line 1:
+ORA-00932: inconsistent datatypes: expected NUMBER got DATE 
+
+
+SQL> SELECT AVG(SALARY) , SUM(SALARY)/COUNT(SALARY) FROM EMPLOYEES;
+
+AVG(SALARY) SUM(SALARY)/COUNT(SALARY)                                                                                                                                                                   
+----------- -------------------------                                                                                                                                                                   
+       8775                      8775                                                                                                                                                                   
+
+SQL> REM DISPLAY AVERAGE SALARY PAID BY COMPANY
+SQL> 
+SQL> SELECT AVG(SALARY) FROM EMPLOYEES;
+
+AVG(SALARY)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+       8775                                                                                                                                                                                             
+
+SQL> REM DISPLAY AVERAGE SALARY PAID BY COMPANY TO DEPARTMENT 80
+SQL> 
+SQL> SELECT AVG(SALARY) FROM EMPLOYEES WHERE DEPARTMENT_ID = 80;
+
+AVG(SALARY)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+ 10033.3333                                                                                                                                                                                             
+
+SQL> SELECT AVG(SALARY) DEPT_80_AVG_SAL FROM EMPLOYEES WHERE DEPARTMENT_ID = 80;
+
+DEPT_80_AVG_SAL                                                                                                                                                                                         
+---------------                                                                                                                                                                                         
+     10033.3333                                                                                                                                                                                         
+
+SQL> REM DISPLAY LOWEST AND HIGHEST SALARY PAID TO IT_PROG
+SQL> 
+SQL> SELECT MIN(SALARY) IT_PROG_MIN_SAL , MAX(SALARY) IT_PROG_MAX_SAL FROM EMPLOYEES WHERE JOB_ID = 'IT_PROG';
+
+IT_PROG_MIN_SAL IT_PROG_MAX_SAL                                                                                                                                                                         
+--------------- ---------------                                                                                                                                                                         
+           4200            9000                                                                                                                                                                         
+
+SQL> REM DISPLAY AVERAGE SALARY PAID BY COMPANY TO DEPARTMENT 80
+SQL> 
+SQL> SELECT AVG(SALARY) FROM EMPLOYEES WHERE DEPARTMENT_ID = 80;
+
+AVG(SALARY)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+ 10033.3333                                                                                                                                                                                             
+
+SQL> REM DISPLAY AVERAGE SALARY PAID BY COMPANY TO DEPARTMENT 110
+SQL> 
+SQL> SELECT AVG(SALARY) FROM EMPLOYEES WHERE DEPARTMENT_ID = 110;
+
+AVG(SALARY)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+      10150                                                                                                                                                                                             
+
+SQL> 
+SQL> REM DISPLAY AVERAGE SALARY PAID BY COMPANY TO DEPARTMENT 20
+SQL> 
+SQL> SELECT AVG(SALARY) FROM EMPLOYEES WHERE DEPARTMENT_ID = 20;
+
+AVG(SALARY)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+       9500                                                                                                                                                                                             
+
+SQL> 
+SQL> REM DISPLAY AVERAGE SALARY PAID TO EACH DEPARTMENT
+SQL> 
+SQL> REM GROUP BY : TO SUB-GROUP TABLE'S ORIGINAL ROWS BASED 'GROUP BY' COLUMN DISTINCT VALUES.
+SQL> 
+SQL> REM IT WILL GENERATE SUMMARY ROWS FOR EACH GROUP.
+SQL> 
+SQL> SELECT DEPARTMENT_ID , AVG(SALARY) FROM EMPLOYEES;
+SELECT DEPARTMENT_ID , AVG(SALARY) FROM EMPLOYEES
+       *
+ERROR at line 1:
+ORA-00937: not a single-group group function 
+
+
+SQL> SELECT DEPARTMENT_ID FROM EMPLOYEES;
+
+DEPARTMENT_ID                                                                                                                                                                                           
+-------------                                                                                                                                                                                           
+           90                                                                                                                                                                                           
+           90                                                                                                                                                                                           
+           90                                                                                                                                                                                           
+           60                                                                                                                                                                                           
+           60                                                                                                                                                                                           
+           60                                                                                                                                                                                           
+           50                                                                                                                                                                                           
+           50                                                                                                                                                                                           
+           50                                                                                                                                                                                           
+           50                                                                                                                                                                                           
+           50                                                                                                                                                                                           
+           80                                                                                                                                                                                           
+           80                                                                                                                                                                                           
+           80                                                                                                                                                                                           
+                                                                                                                                                                                                        
+           10                                                                                                                                                                                           
+           20                                                                                                                                                                                           
+           20                                                                                                                                                                                           
+          110                                                                                                                                                                                           
+          110                                                                                                                                                                                           
+
+20 rows selected.
+
+SQL> SELECT AVG(SALARY) FROM EMPLOYEES;
+
+AVG(SALARY)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+       8775                                                                                                                                                                                             
+
+SQL> SELECT DEPARTMENT_ID , SALARY FROM EMPLOYEES ORDER BY 1,2 DESC;
+
+DEPARTMENT_ID     SALARY                                                                                                                                                                                
+------------- ----------                                                                                                                                                                                
+           10       4400                                                                                                                                                                                
+           20      13000                                                                                                                                                                                
+           20       6000                                                                                                                                                                                
+           50       5800                                                                                                                                                                                
+           50       3500                                                                                                                                                                                
+           50       3100                                                                                                                                                                                
+           50       2600                                                                                                                                                                                
+           50       2500                                                                                                                                                                                
+           60       9000                                                                                                                                                                                
+           60       6000                                                                                                                                                                                
+           60       4200                                                                                                                                                                                
+           80      11000                                                                                                                                                                                
+           80      10500                                                                                                                                                                                
+           80       8600                                                                                                                                                                                
+           90      24000                                                                                                                                                                                
+           90      17000                                                                                                                                                                                
+           90      17000                                                                                                                                                                                
+          110      12000                                                                                                                                                                                
+          110       8300                                                                                                                                                                                
+                    7000                                                                                                                                                                                
+
+20 rows selected.
+
+SQL> SELECT DEPARTMENT_ID , MAX(SALARY) FROM EMPLOYEES GROUP BY DEPARTMENT_ID ORDER BY 1;
+
+DEPARTMENT_ID MAX(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+           10        4400                                                                                                                                                                               
+           20       13000                                                                                                                                                                               
+           50        5800                                                                                                                                                                               
+           60        9000                                                                                                                                                                               
+           80       11000                                                                                                                                                                               
+           90       24000                                                                                                                                                                               
+          110       12000                                                                                                                                                                               
+                     7000                                                                                                                                                                               
+
+8 rows selected.
+
+SQL> SELECT MAX(SALARY) FROM EMPLOYEES GROUP BY DEPARTMENT_ID;
+
+MAX(SALARY)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+       7000                                                                                                                                                                                             
+      24000                                                                                                                                                                                             
+      13000                                                                                                                                                                                             
+      12000                                                                                                                                                                                             
+       5800                                                                                                                                                                                             
+      11000                                                                                                                                                                                             
+       9000                                                                                                                                                                                             
+       4400                                                                                                                                                                                             
+
+8 rows selected.
+
+SQL> SELECT * FROM EMPLOYEES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        100 Steven          King            SKING      515.123.4567         17-JUL-87 AD_PRES         24000                                      90                                                     
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-89 AD_VP           17000                       100            90                                                     
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-93 AD_VP           17000                       100            90                                                     
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-90 IT_PROG          9000                       102            60                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas                     650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-94 AC_MGR          12000                       101           110                                                     
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110                                                     
+
+20 rows selected.
+
+SQL> REM 1 DISPLAY DEPARTMENT_ID WISE TOTAL SALARY PAID
+SQL> 
+SQL> REM 2 DISPLAY MANAGER_ID WISE LOWEST AND HIGHEST SALARY PAID
+SQL> 
+SQL> REM 3 DISPLAY JOB_ID WISE AVERAGE SALARY PAID
+SQL> 
+SQL> REM 4 DISPLAY HIRE YEAR WISE NUMBER/COUNT OF EMPLOYEES HIRED
+SQL> 
+SQL> REM 5 DISPLAY HIRE QUARTER WISE TOTAL SALARY PAID
+SQL> 
+SQL> 
+SQL> SELECT DEPARTMENT_ID, SUM(SALARY) FROM EMPLOYEES GROUP BY DEPARTMENT_ID ORDER BY 1;
+
+DEPARTMENT_ID SUM(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+           10        4400                                                                                                                                                                               
+           20       19000                                                                                                                                                                               
+           50       17500                                                                                                                                                                               
+           60       19200                                                                                                                                                                               
+           80       30100                                                                                                                                                                               
+           90       58000                                                                                                                                                                               
+          110       20300                                                                                                                                                                               
+                     7000                                                                                                                                                                               
+
+8 rows selected.
+
+SQL> SELECT MANAGER_ID, MAX(SALARY), MIN(SALARY) FROM EMPLOYEES GROUP BY MANAGER_ID ORDER BY 1;
+
+MANAGER_ID MAX(SALARY) MIN(SALARY)                                                                                                                                                                      
+---------- ----------- -----------                                                                                                                                                                      
+       100       17000        5800                                                                                                                                                                      
+       101       12000        4400                                                                                                                                                                      
+       102        9000        9000                                                                                                                                                                      
+       103        6000        4200                                                                                                                                                                      
+       124        3500        2500                                                                                                                                                                      
+       149       11000        7000                                                                                                                                                                      
+       201        6000        6000                                                                                                                                                                      
+       205        8300        8300                                                                                                                                                                      
+                 24000       24000                                                                                                                                                                      
+
+9 rows selected.
+
+SQL> SELECT JOB_ID, AVG(SALARY) FROM EMPLOYEES GROUP BY JOB_ID ORDER BY 1;
+
+JOB_ID     AVG(SALARY)                                                                                                                                                                                  
+---------- -----------                                                                                                                                                                                  
+AC_ACCOUNT        8300                                                                                                                                                                                  
+AC_MGR           12000                                                                                                                                                                                  
+AD_ASST           4400                                                                                                                                                                                  
+AD_PRES          24000                                                                                                                                                                                  
+AD_VP            17000                                                                                                                                                                                  
+IT_PROG           6400                                                                                                                                                                                  
+MK_MAN           13000                                                                                                                                                                                  
+MK_REP            6000                                                                                                                                                                                  
+SA_MAN           10500                                                                                                                                                                                  
+SA_REP      8866.66667                                                                                                                                                                                  
+ST_CLERK          2925                                                                                                                                                                                  
+ST_MAN            5800                                                                                                                                                                                  
+
+12 rows selected.
+
+SQL> SELECT RTRIM(HIRE_DATE,-2), COUNT(HIRE_DATE) FROM EMPLOYEES GROUP BY RTRIM(HIRE_DATE,-2) ORDER BY 1;
+
+RTRIM(HIRE_DATE,-2 COUNT(HIRE_DATE)                                                                                                                                                                     
+------------------ ----------------                                                                                                                                                                     
+03-JAN-90                         1                                                                                                                                                                     
+07-FEB-99                         1                                                                                                                                                                     
+07-JUN-94                         2                                                                                                                                                                     
+09-JUL-98                         1                                                                                                                                                                     
+11-MAY-96                         1                                                                                                                                                                     
+13-JAN-93                         1                                                                                                                                                                     
+15-MAR-98                         1                                                                                                                                                                     
+16-NOV-99                         1                                                                                                                                                                     
+17-AUG-97                         1                                                                                                                                                                     
+17-FEB-96                         1                                                                                                                                                                     
+17-JUL-87                         1                                                                                                                                                                     
+17-OCT-95                         1                                                                                                                                                                     
+17-SEP-87                         1                                                                                                                                                                     
+21-MAY-91                         1                                                                                                                                                                     
+21-SEP-89                         1                                                                                                                                                                     
+24-MAR-98                         1                                                                                                                                                                     
+24-MAY-99                         1                                                                                                                                                                     
+29-JAN-00                         1                                                                                                                                                                     
+29-JAN-97                         1                                                                                                                                                                     
+
+19 rows selected.
+
+SQL> SELECT TO_CHAR(HIRE_DATE,'Q'), SUM(SALARY) FROM EMPLOYEES GROUP BY TO_CHAR(HIRE_DATE,'Q') ORDER BY 1;
+
+T SUM(SALARY)                                                                                                                                                                                           
+- -----------                                                                                                                                                                                           
+1       68000                                                                                                                                                                                           
+2       44300                                                                                                                                                                                           
+3       53900                                                                                                                                                                                           
+4        9300                                                                                                                                                                                           
+
+SQL> 
+SQL> REM WHERE : IS USED TO FILTER TABLE'S ORIGINAL ROWS
+SQL> 
+SQL> REM HAVING : IS USED TO FILTER SUMMARY ROWS
+SQL> 
+SQL> 
+SQL> 
+SQL> REM DISPLAY DEPARTMENT_ID WISE , HIGHEST SALARY PAID FOR THE DEPARTMENTS TO WHICH 10000 OR MORE HIGHEST SALARY IS PAID
+SQL> 
+SQL> SELECT DEPARTMENT_ID , MAX(SALARY) FROM EMPLOYEES WHERE MAX(SALARY) > 10000 GROUP BY DEPARTMENT_ID;
+SELECT DEPARTMENT_ID , MAX(SALARY) FROM EMPLOYEES WHERE MAX(SALARY) > 10000 GROUP BY DEPARTMENT_ID
+                                                        *
+ERROR at line 1:
+ORA-00934: group function is not allowed here 
+
+
+SQL> SELECT DEPARTMENT_ID , MAX(SALARY) FROM EMPLOYEES HAVING MAX(SALARY) > 10000 GROUP BY DEPARTMENT_ID;
+
+DEPARTMENT_ID MAX(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+           90       24000                                                                                                                                                                               
+           20       13000                                                                                                                                                                               
+          110       12000                                                                                                                                                                               
+           80       11000                                                                                                                                                                               
+
+SQL> SELECT DEPARTMENT_ID , MAX(SALARY) FROM EMPLOYEES GROUP BY DEPARTMENT_ID HAVING MAX(SALARY) > 10000;
+
+DEPARTMENT_ID MAX(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+           90       24000                                                                                                                                                                               
+           20       13000                                                                                                                                                                               
+          110       12000                                                                                                                                                                               
+           80       11000                                                                                                                                                                               
+
+SQL> REM WHERE : SUPPORTS ONLY NON-SUMMARY ITEMS
+SQL> 
+SQL> REM HAVING : SUPPORTS ALL SUMMARY ITEMS + THOSE NON-SUMMARY ITEMS WHICH ARE PART OF 'GROUP BY' CLAUSE.
+SQL> 
+SQL> REM DISPLAY DEPARTMENT_ID WISE , HIGHEST SALARY PAID FOR THE DEPARTMENTS 20 60 110
+SQL> 
+SQL> SELECT DEPARTMENT_ID , MAX(SALARY) FROM EMPLOYEES WHERE DEPARTMENT_ID IN (20,60,110) GROUP BY DEPARTMENT_ID;
+
+DEPARTMENT_ID MAX(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+           20       13000                                                                                                                                                                               
+          110       12000                                                                                                                                                                               
+           60        9000                                                                                                                                                                               
+
+SQL> SELECT DEPARTMENT_ID , MAX(SALARY) FROM EMPLOYEES HAVING DEPARTMENT_ID IN (20,60,110) GROUP BY DEPARTMENT_ID;
+
+DEPARTMENT_ID MAX(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+           20       13000                                                                                                                                                                               
+          110       12000                                                                                                                                                                               
+           60        9000                                                                                                                                                                               
+
+SQL> SELECT DEPARTMENT_ID , MAX(SALARY) FROM EMPLOYEES GROUP BY DEPARTMENT_ID HAVING DEPARTMENT_ID IN (20,60,110);
+
+DEPARTMENT_ID MAX(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+           20       13000                                                                                                                                                                               
+          110       12000                                                                                                                                                                               
+           60        9000                                                                                                                                                                               
+
+SQL> REM DISPLAY DEPARTMENT_ID WISE , HIGHEST SALARY PAID FOR THE DEPARTMENTS TO WHICH LOWER THAN 20000 TOTAL SALARY IS PAID
+SQL> 
+SQL> SELECT DEPARTMENT_ID , MAX(SALARY) FROM EMPLOYEES GROUP BY DEPARTMENT_ID HAVING SUM(SALARY) < 20000;
+
+DEPARTMENT_ID MAX(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+                     7000                                                                                                                                                                               
+           20       13000                                                                                                                                                                               
+           50        5800                                                                                                                                                                               
+           60        9000                                                                                                                                                                               
+           10        4400                                                                                                                                                                               
+
+SQL> REM DISPLAY DEPARTMENT_ID WISE , HIGHEST SALARY PAID FOR THE JOBS IT_PROG , ST_CLERK , SA_REP , AD_VP
+SQL> 
+SQL> SELECT DEPARTMENT_ID , MAX(SALARY) FROM EMPLOYEES WHERE JOB_ID IN ('IT_PROG','ST_CLERK','SA_REP','AD_VP') GROUP BY DEPARTMENT_ID;
+
+DEPARTMENT_ID MAX(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+                     7000                                                                                                                                                                               
+           90       17000                                                                                                                                                                               
+           50        3500                                                                                                                                                                               
+           80       11000                                                                                                                                                                               
+           60        9000                                                                                                                                                                               
+
+SQL> SELECT DEPARTMENT_ID , MAX(SALARY) FROM EMPLOYEES HAVING JOB_ID IN ('IT_PROG','ST_CLERK','SA_REP','AD_VP') GROUP BY DEPARTMENT_ID;
+SELECT DEPARTMENT_ID , MAX(SALARY) FROM EMPLOYEES HAVING JOB_ID IN ('IT_PROG','ST_CLERK','SA_REP','AD_VP') GROUP BY DEPARTMENT_ID
+                                                         *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> SELECT * FROM EMPLOYEES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        100 Steven          King            SKING      515.123.4567         17-JUL-87 AD_PRES         24000                                      90                                                     
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-89 AD_VP           17000                       100            90                                                     
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-93 AD_VP           17000                       100            90                                                     
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-90 IT_PROG          9000                       102            60                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas                     650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-94 AC_MGR          12000                       101           110                                                     
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110                                                     
+
+20 rows selected.
+
+SQL> REM 1 DISPLAY JOB_ID WISE AVERAGE SALARY OR THE JOBS TO WHICH 15000 OR MORE AVERAGE SALARY IS PAID.
+SQL> 
+SQL> REM 2 DISPLAY MANAGER_ID WISE LOWEST SALARY FOR THE MANAGERS TO WHICH LOWEST SALARY IS PAID IN THE RANGE OF 6000 AND 12000
+SQL> 
+SQL> REM 3 DISPLAY DEPARTMENT_ID WISE TOTAL SALARY FOR THE DEPARTMENT TO WHICH MORE THAN 30000 TOTAL SALARY IS PAID
+SQL> 
+SQL> REM 4 DISPLAY HIRE QUARTER WISE COUNT OF EMPLOYEES FOR THE QUARTERS FOR WHICH 5 OR MORE EMPLOYEES WERE HIRED
+SQL> 
+SQL> REM 5 DISPLAY HIRE YEAR WISE HIGHEST SALARY AND LOWEST SALARY PAID FOR THE HIRE YEARS 90 94 96 99
+SQL> 
+SQL> 
+SQL> 
+SQL> REM 1 DISPLAY JOB_ID WISE AVERAGE SALARY OR THE JOBS TO WHICH 15000 OR MORE AVERAGE SALARY IS PAID.
+SQL> 
+SQL> SELECT JOB_ID , AVG(SALARY) FROM EMPLOYEES GROUP BY JOB_ID HAVING AVG(SALARY) > 15000;
+
+JOB_ID     AVG(SALARY)                                                                                                                                                                                  
+---------- -----------                                                                                                                                                                                  
+AD_VP            17000                                                                                                                                                                                  
+AD_PRES          24000                                                                                                                                                                                  
+
+SQL> REM 2 DISPLAY MANAGER_ID WISE LOWEST SALARY FOR THE MANAGERS TO WHICH LOWEST SALARY IS PAID IN THE RANGE OF 6000 AND 12000
+SQL> 
+SQL> SELECT MANAGER_ID , MIN(SALARY) FROM EMPLOYEES GROUP BY MANAGER_ID HAVING MIN(SALARY) BETWEEN 6000 AND 12000 ORDER BY 2;
+
+MANAGER_ID MIN(SALARY)                                                                                                                                                                                  
+---------- -----------                                                                                                                                                                                  
+       201        6000                                                                                                                                                                                  
+       149        7000                                                                                                                                                                                  
+       205        8300                                                                                                                                                                                  
+       102        9000                                                                                                                                                                                  
+
+SQL> REM 3 DISPLAY DEPARTMENT_ID WISE TOTAL SALARY FOR THE DEPARTMENT TO WHICH MORE THAN 30000 TOTAL SALARY IS PAID
+SQL> 
+SQL> SELECT DEPARTMENT_ID , SUM(SALARY) FROM EMPLOYEES GROUP BY DEPARTMENT_ID HAVING SUM(SALARY) > 30000;
+
+DEPARTMENT_ID SUM(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+           90       58000                                                                                                                                                                               
+           80       30100                                                                                                                                                                               
+
+SQL> REM 4 DISPLAY HIRE QUARTER WISE COUNT OF EMPLOYEES FOR THE QUARTERS FOR WHICH 5 OR MORE EMPLOYEES WERE HIRED
+SQL> 
+SQL> SELECT TO_CHAR(HIRE_DATE,'Q') , COUNT(*) FROM EMPLOYEES GROUP BY TO_CHAR(HIRE_DATE,'Q') HAVING COUNT(*) >= 5;
+
+T   COUNT(*)                                                                                                                                                                                            
+- ----------                                                                                                                                                                                            
+1          8                                                                                                                                                                                            
+3          5                                                                                                                                                                                            
+2          5                                                                                                                                                                                            
+
+SQL> REM 5 DISPLAY HIRE YEAR WISE HIGHEST SALARY AND LOWEST SALARY PAID FOR THE HIRE YEARS 90 94 96 99
+SQL> 
+SQL> SELECT SUBSTR(HIRE_DATE,-2) , MAX(SALARY) , MIN(SALARY) FROM EMPLOYEES WHERE SUBSTR(HIRE_DATE,-2) IN (90,94,96,98) GROUP BY SUBSTR(HIRE_DATE,-2);
+
+SUBSTR(H MAX(SALARY) MIN(SALARY)                                                                                                                                                                        
+-------- ----------- -----------                                                                                                                                                                        
+94             12000        8300                                                                                                                                                                        
+98              8600        2500                                                                                                                                                                        
+90              9000        9000                                                                                                                                                                        
+96             13000       11000                                                                                                                                                                        
+
+SQL> REM 1 DISPLAY JOB_ID WISE AVERAGE SALARY OR THE JOBS TO WHICH 15000 OR MORE AVERAGE SALARY IS PAID.
+SQL> 
+SQL> SELECT JOB_ID , AVG(SALARY) FROM EMPLOYEES GROUP BY JOB_ID HAVING AVG(SALARY) >= 15000;
+
+JOB_ID     AVG(SALARY)                                                                                                                                                                                  
+---------- -----------                                                                                                                                                                                  
+AD_VP            17000                                                                                                                                                                                  
+AD_PRES          24000                                                                                                                                                                                  
+
+SQL> SELECT SUBSTR(HIRE_DATE,-2) , MAX(SALARY) , MIN(SALARY) FROM EMPLOYEES HAVING SUBSTR(HIRE_DATE,-2) IN (90,94,96,98) GROUP BY SUBSTR(HIRE_DATE,-2);
+
+SUBSTR(H MAX(SALARY) MIN(SALARY)                                                                                                                                                                        
+-------- ----------- -----------                                                                                                                                                                        
+94             12000        8300                                                                                                                                                                        
+98              8600        2500                                                                                                                                                                        
+90              9000        9000                                                                                                                                                                        
+96             13000       11000                                                                                                                                                                        
+
+SQL> SELECT SUBSTR(HIRE_DATE,-2) , MAX(SALARY) , MIN(SALARY) FROM EMPLOYEES GROUP BY SUBSTR(HIRE_DATE,-2) HAVING SUBSTR(HIRE_DATE,-2) IN (90,94,96,98);
+
+SUBSTR(H MAX(SALARY) MIN(SALARY)                                                                                                                                                                        
+-------- ----------- -----------                                                                                                                                                                        
+94             12000        8300                                                                                                                                                                        
+98              8600        2500                                                                                                                                                                        
+90              9000        9000                                                                                                                                                                        
+96             13000       11000                                                                                                                                                                        
+
+SQL> SELECT HIRE_DATE , RTRIM(HIRE_DATE,-2) FROM EMPLOYEES;
+
+HIRE_DATE RTRIM(HIRE_DATE,-2                                                                                                                                                                            
+--------- ------------------                                                                                                                                                                            
+17-JUL-87 17-JUL-87                                                                                                                                                                                     
+21-SEP-89 21-SEP-89                                                                                                                                                                                     
+13-JAN-93 13-JAN-93                                                                                                                                                                                     
+03-JAN-90 03-JAN-90                                                                                                                                                                                     
+21-MAY-91 21-MAY-91                                                                                                                                                                                     
+07-FEB-99 07-FEB-99                                                                                                                                                                                     
+16-NOV-99 16-NOV-99                                                                                                                                                                                     
+17-OCT-95 17-OCT-95                                                                                                                                                                                     
+29-JAN-97 29-JAN-97                                                                                                                                                                                     
+15-MAR-98 15-MAR-98                                                                                                                                                                                     
+09-JUL-98 09-JUL-98                                                                                                                                                                                     
+29-JAN-00 29-JAN-00                                                                                                                                                                                     
+11-MAY-96 11-MAY-96                                                                                                                                                                                     
+24-MAR-98 24-MAR-98                                                                                                                                                                                     
+24-MAY-99 24-MAY-99                                                                                                                                                                                     
+17-SEP-87 17-SEP-87                                                                                                                                                                                     
+17-FEB-96 17-FEB-96                                                                                                                                                                                     
+17-AUG-97 17-AUG-97                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> REM NESTED SUMMARY ITEM/FUNCTION :
+SQL> 
+SQL> REM NESTED SUMMARY FUNCTION : WHEN WE USE SUMMARY FUNCTION WITHIN SUMMARY FUNCTION
+SQL> 
+SQL> REM RULES WHEN WE USE NESTED SUMMARY FUNCTIONS :
+SQL> 
+SQL> REM 1 'GROUP BY' CLAUSE IS MANDATORY IF WE USE NESTED SUMMARY FUNCTION.
+SQL> 
+SQL> REM 2 WE CAN NEST SUMMARY FUNCTIONS ONLY UPTO TWO LEVELS.
+SQL> 
+SQL> REM 3 WITH NESTED SUMMARY ITEM IN SELECT, WE CAN USE ONLY NESTED SUMMARY ITEMS. EXCEPTION : COUNT(*) , COUNT(group by columns)
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> REM 1 'GROUP BY' CLAUSE IS MANDATORY IF WE USE NESTED SUMMARY FUNCTION.
+SQL> 
+SQL> REM DISPLAY AVERAGE SALARY PAID BY COMPANY
+SQL> 
+SQL> SELECT AVG(SALARY) FROM EMPLOYEES;
+
+AVG(SALARY)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+       8775                                                                                                                                                                                             
+
+SQL> REM DISPLAY DEPARTMENT_ID WISE AVERAGE SALARY PAID BY COMPANY
+SQL> 
+SQL> SELECT DEPARTMENT_ID , AVG(SALARY) FROM EMPLOYEES GROUP BY DEPARTMENT_ID;
+
+DEPARTMENT_ID AVG(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+                     7000                                                                                                                                                                               
+           90  19333.3333                                                                                                                                                                               
+           20        9500                                                                                                                                                                               
+          110       10150                                                                                                                                                                               
+           50        3500                                                                                                                                                                               
+           80  10033.3333                                                                                                                                                                               
+           60        6400                                                                                                                                                                               
+           10        4400                                                                                                                                                                               
+
+8 rows selected.
+
+SQL> REM DISPLAY HIGHEST AVERAGE SALARY PAID TO DEPARTMENT
+SQL> 
+SQL> SELECT MAX(AVG(SALARY)) FROM EMPLOYEES;
+SELECT MAX(AVG(SALARY)) FROM EMPLOYEES
+           *
+ERROR at line 1:
+ORA-00978: nested group function without GROUP BY 
+
+
+SQL> SELECT MAX(AVG(SALARY)) FROM EMPLOYEES GROUP BY DEPARTMENT_ID;
+
+MAX(AVG(SALARY))                                                                                                                                                                                        
+----------------                                                                                                                                                                                        
+      19333.3333                                                                                                                                                                                        
+
+SQL> REM 2 WE CAN NEST SUMMARY FUNCTIONS ONLY UPTO TWO LEVELS.
+SQL> 
+SQL> SELECT SUM(MAX(AVG(SALARY))) FROM EMPLOYEES GROUP BY DEPARTMENT_ID;
+SELECT SUM(MAX(AVG(SALARY))) FROM EMPLOYEES GROUP BY DEPARTMENT_ID
+               *
+ERROR at line 1:
+ORA-00935: group function is nested too deeply 
+
+
+SQL> REM 3 WITH NESTED SUMMARY ITEM IN SELECT, WE CAN USE ONLY NESTED SUMMARY ITEMS. EXCEPTION : COUNT(*) , COUNT(group by columns)
+SQL> 
+SQL> SELECT MAX(AVG(SALARY)) , MIN(AVG(SALARY)) FROM EMPLOYEES GROUP BY DEPARTMENT_ID;
+
+MAX(AVG(SALARY)) MIN(AVG(SALARY))                                                                                                                                                                       
+---------------- ----------------                                                                                                                                                                       
+      19333.3333             3500                                                                                                                                                                       
+
+SQL> SELECT MAX(SALARY) , MAX(AVG(SALARY)) , MIN(AVG(SALARY)) FROM EMPLOYEES GROUP BY DEPARTMENT_ID;
+SELECT MAX(SALARY) , MAX(AVG(SALARY)) , MIN(AVG(SALARY)) FROM EMPLOYEES GROUP BY DEPARTMENT_ID
+           *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> SELECT COUNT(*) , MAX(AVG(SALARY)) , MIN(AVG(SALARY)) FROM EMPLOYEES GROUP BY DEPARTMENT_ID;
+
+  COUNT(*) MAX(AVG(SALARY)) MIN(AVG(SALARY))                                                                                                                                                            
+---------- ---------------- ----------------                                                                                                                                                            
+         8       19333.3333             3500                                                                                                                                                            
+
+SQL> SELECT COUNT(DEPARTMENT_ID) , MAX(AVG(SALARY)) , MIN(AVG(SALARY)) FROM EMPLOYEES GROUP BY DEPARTMENT_ID;
+
+COUNT(DEPARTMENT_ID) MAX(AVG(SALARY)) MIN(AVG(SALARY))                                                                                                                                                  
+-------------------- ---------------- ----------------                                                                                                                                                  
+                   7       19333.3333             3500                                                                                                                                                  
+
+SQL> SELECT DEPARTMENT_ID , MAX(AVG(SALARY)) , MIN(AVG(SALARY)) FROM EMPLOYEES GROUP BY DEPARTMENT_ID;
+SELECT DEPARTMENT_ID , MAX(AVG(SALARY)) , MIN(AVG(SALARY)) FROM EMPLOYEES GROUP BY DEPARTMENT_ID
+       *
+ERROR at line 1:
+ORA-00937: not a single-group group function 
+
+
+SQL> SELECT * FROM EMPLOYEES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        100 Steven          King            SKING      515.123.4567         17-JUL-87 AD_PRES         24000                                      90                                                     
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-89 AD_VP           17000                       100            90                                                     
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-93 AD_VP           17000                       100            90                                                     
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-90 IT_PROG          9000                       102            60                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas                     650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-94 AC_MGR          12000                       101           110                                                     
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110                                                     
+
+20 rows selected.
+
+SQL> REM 1 DISPLAY LOWEST AVERAGE SALARY PAID FOR JOB_ID
+SQL> 
+SQL> REM 2 DISPLAY HIGHEST TOTAL SALARY PAID FOR MANAGER_ID
+SQL> 
+SQL> REM 3 DISPLAY LOWEST COUNT AND HIGHEST COUNT FOR DEPARTMENT_ID
+SQL> 
+SQL> REM 4 DISPLAY HIGHEST MINIMUM SALARY AND LOWEST MAXIMUM SALARY PAID FOR HIRE QUARTER
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> REM 1 DISPLAY LOWEST AVERAGE SALARY PAID FOR JOB_ID
+SQL> 
+SQL> SELECT MIN(AVG(SALARY)) FROM EMPLOYEES GROUP BY JOB_ID;
+
+MIN(AVG(SALARY))                                                                                                                                                                                        
+----------------                                                                                                                                                                                        
+            2925                                                                                                                                                                                        
+
+SQL> REM 2 DISPLAY HIGHEST TOTAL SALARY PAID FOR MANAGER_ID
+SQL> 
+SQL> SELECT MAX(SUM(SALARY)) FROM EMPLOYEES GROUP BY MANAGER_ID;
+
+MAX(SUM(SALARY))                                                                                                                                                                                        
+----------------                                                                                                                                                                                        
+           63300                                                                                                                                                                                        
+
+SQL> REM 3 DISPLAY LOWEST COUNT AND HIGHEST COUNT FOR DEPARTMENT_ID
+SQL> 
+SQL> SELECT MIN(COUNT(*)) , MAX(COUNT(*)) FROM EMPLOYEES GROUP BY DEPARTMENT_ID;
+
+MIN(COUNT(*)) MAX(COUNT(*))                                                                                                                                                                             
+------------- -------------                                                                                                                                                                             
+            1             5                                                                                                                                                                             
+
+SQL> REM 4 DISPLAY HIGHEST MINIMUM SALARY AND LOWEST MAXIMUM SALARY PAID FOR HIRE QUARTER
+SQL> 
+SQL> SELECT MAX(MIN(SALARY)) , MIN(MAX(SALARY)) FROM EMPLOYEES GROUP BY TO_CHAR(HIRE_DATE,'Q');
+
+MAX(MIN(SALARY)) MIN(MAX(SALARY))                                                                                                                                                                       
+---------------- ----------------                                                                                                                                                                       
+            6000             5800                                                                                                                                                                       
+
+SQL> SPOOL OFF

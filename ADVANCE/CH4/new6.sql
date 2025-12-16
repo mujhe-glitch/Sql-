@@ -1,0 +1,9 @@
+DECLARE 
+    X DATE;
+BEGIN 
+    X := TO_DATE('&X','DD-MON-YY');
+    IF X <= SYSDATE THEN
+        DBMS_OUTPUT.PUT_LINE('CORRECT INPUT');
+    END IF;
+END;
+/

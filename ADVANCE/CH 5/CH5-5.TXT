@@ -1,0 +1,470 @@
+SQL> 
+SQL> REM COMPANY DECLARES INCREMENT BASED ON DEPARTMENT_ID : 20 -> 20% , 50 -> 30% , 80 -> 40% , REMAINING 10%
+SQL> 
+SQL> SELECT FIRST_NAME , DEPARTMENT_ID , SALARY ,
+  2  DECODE (DEPARTMENT_ID , 20 , SALARY * 1.2
+  3                        , 50 , SALARY * 1.3
+  4                        , 80 , SALARY * 1.4 , SALARY * 1.1) NEW_SALARY
+  5  FROM EMPLOYEES
+  6  ORDER BY 2;
+
+FIRST_NAME      DEPARTMENT_ID     SALARY NEW_SALARY                                                                                                                                                     
+--------------- ------------- ---------- ----------                                                                                                                                                     
+Jennifer                   10       4400       4840                                                                                                                                                     
+Michael                    20      13000      15600                                                                                                                                                     
+Pat                        20       6000       7200                                                                                                                                                     
+Kevin                      50       5800       7540                                                                                                                                                     
+Peter                      50       2500       3250                                                                                                                                                     
+Randall                    50       2600       3380                                                                                                                                                     
+Curtis                     50       3100       4030                                                                                                                                                     
+Trenna                     50       3500       4550                                                                                                                                                     
+Diana                      60       4200       4620                                                                                                                                                     
+Bruce                      60       6000       6600                                                                                                                                                     
+Alexander                  60       9000       9900                                                                                                                                                     
+Ellen                      80      11000      15400                                                                                                                                                     
+Eleni                      80      10500      14700                                                                                                                                                     
+Jonathon                   80       8600      12040                                                                                                                                                     
+Lex                        90      17000      18700                                                                                                                                                     
+Steven                     90      24000      26400                                                                                                                                                     
+Neena                      90      17000      18700                                                                                                                                                     
+William                   110       8300       9130                                                                                                                                                     
+Shelley                   110      12000      13200                                                                                                                                                     
+Kimerely                            7000       7700                                                                                                                                                     
+
+20 rows selected.
+
+SQL> REM CASE I SYNTAX : IT CAN ALSO PERFORM ONLY EQUALITY COMPARISON.
+SQL> 
+SQL> SELECT FIRST_NAME , DEPARTMENT_ID , SALARY ,
+  2  CASE DEPARTMENT_ID WHEN 20 THEN SALARY * 1.2
+  3                     WHEN 50 THEN SALARY * 1.3
+  4                     WHEN 80 THEN SALARY * 1.4 ELSE SALARY * 1.1 END NEW_SALARY
+  5  FROM EMPLOYEES
+  6  ORDER BY 2;
+
+FIRST_NAME      DEPARTMENT_ID     SALARY NEW_SALARY                                                                                                                                                     
+--------------- ------------- ---------- ----------                                                                                                                                                     
+Jennifer                   10       4400       4840                                                                                                                                                     
+Michael                    20      13000      15600                                                                                                                                                     
+Pat                        20       6000       7200                                                                                                                                                     
+Kevin                      50       5800       7540                                                                                                                                                     
+Peter                      50       2500       3250                                                                                                                                                     
+Randall                    50       2600       3380                                                                                                                                                     
+Curtis                     50       3100       4030                                                                                                                                                     
+Trenna                     50       3500       4550                                                                                                                                                     
+Diana                      60       4200       4620                                                                                                                                                     
+Bruce                      60       6000       6600                                                                                                                                                     
+Alexander                  60       9000       9900                                                                                                                                                     
+Ellen                      80      11000      15400                                                                                                                                                     
+Eleni                      80      10500      14700                                                                                                                                                     
+Jonathon                   80       8600      12040                                                                                                                                                     
+Lex                        90      17000      18700                                                                                                                                                     
+Steven                     90      24000      26400                                                                                                                                                     
+Neena                      90      17000      18700                                                                                                                                                     
+William                   110       8300       9130                                                                                                                                                     
+Shelley                   110      12000      13200                                                                                                                                                     
+Kimerely                            7000       7700                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SELECT * FROM EMPLOYEES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        100 Steven          King            SKING      515.123.4567         17-JUL-87 AD_PRES         24000                                      90                                                     
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-89 AD_VP           17000                       100            90                                                     
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-93 AD_VP           17000                       100            90                                                     
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-90 IT_PROG          9000                       102            60                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas                     650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-94 AC_MGR          12000                       101           110                                                     
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110                                                     
+
+20 rows selected.
+
+SQL> REM 1 COMPANY DECLARES INCREMENT BASED ON MANAGER_ID : 100 -> 10% 124 - > 20% , 149 -> 30% , REMAINING 40%
+SQL> 
+SQL> REM 2 COMPANY DECLARES INCREMENT/DECREMENT BASED ON JOB_ID : IT_PROG +1500 , ST_CLERK +600 , AD_VP -1000 , REMAINING -600
+SQL> 
+SQL> REM 3 COMPANY DECLARES INCREMENT/DECREMENT BASED ON YEARS_COMPLETED : BELOW 25 +20% , 25 TO 30 30% , REMAINING 40%
+SQL> 
+SQL> REM 4 COMPANY DECLARES INCREMENT/DECREMENT BASED ON HIRE WEEK OF MONTH : 1 -> 10% , 2-> 50% , 3-> 20% , 4 -> 40% , REMAINING 30%
+SQL> 
+SQL> REM 5 COMPANY DECLARES INCREMENT/DECREMENT BASED ON HALF OF MONTH : HIRED IN FIRST HALF OF ANY MONTH : 20% , REMAINING 30%
+SQL> 
+SQL> 
+SQL> REM 5 COMPANY DECLARES INCREMENT/DECREMENT BASED ON HALF OF MONTH : HIRED IN FIRST HALF OF ANY MONTH : 20% , REMAINING 30%
+SQL> 
+SQL> SELECT HIRE_DATE , SALARY , CASE ROUND(HIRE_DATE,'MM')-TRUNC(HIRE_DATE,'RR') WHEN 0 THEN SALARY * 1.2 ELSE SALARY * 1.3 END NEW_SALARY
+  2  FROM EMPLOYEES;
+
+HIRE_DATE     SALARY NEW_SALARY                                                                                                                                                                         
+--------- ---------- ----------                                                                                                                                                                         
+17-JUL-87      24000      31200                                                                                                                                                                         
+21-SEP-89      17000      22100                                                                                                                                                                         
+13-JAN-93      17000      20400                                                                                                                                                                         
+03-JAN-90       9000      10800                                                                                                                                                                         
+21-MAY-91       6000       7800                                                                                                                                                                         
+07-FEB-99       4200       5460                                                                                                                                                                         
+16-NOV-99       5800       7540                                                                                                                                                                         
+17-OCT-95       3500       4550                                                                                                                                                                         
+29-JAN-97       3100       4030                                                                                                                                                                         
+15-MAR-98       2600       3380                                                                                                                                                                         
+09-JUL-98       2500       3250                                                                                                                                                                         
+29-JAN-00      10500      13650                                                                                                                                                                         
+11-MAY-96      11000      14300                                                                                                                                                                         
+24-MAR-98       8600      11180                                                                                                                                                                         
+24-MAY-99       7000       9100                                                                                                                                                                         
+17-SEP-87       4400       5720                                                                                                                                                                         
+17-FEB-96      13000      16900                                                                                                                                                                         
+17-AUG-97       6000       7800                                                                                                                                                                         
+07-JUN-94      12000      15600                                                                                                                                                                         
+07-JUN-94       8300      10790                                                                                                                                                                         
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , SALARY , CASE CEIL(TO_CHAR(HIRE_DATE,'DD')/15) WHEN 1 THEN SALARY * 1.2 ELSE SALARY * 1.3 END NEW_SALARY
+  2  FROM EMPLOYEES;
+
+HIRE_DATE     SALARY NEW_SALARY                                                                                                                                                                         
+--------- ---------- ----------                                                                                                                                                                         
+17-JUL-87      24000      31200                                                                                                                                                                         
+21-SEP-89      17000      22100                                                                                                                                                                         
+13-JAN-93      17000      20400                                                                                                                                                                         
+03-JAN-90       9000      10800                                                                                                                                                                         
+21-MAY-91       6000       7800                                                                                                                                                                         
+07-FEB-99       4200       5040                                                                                                                                                                         
+16-NOV-99       5800       7540                                                                                                                                                                         
+17-OCT-95       3500       4550                                                                                                                                                                         
+29-JAN-97       3100       4030                                                                                                                                                                         
+15-MAR-98       2600       3120                                                                                                                                                                         
+09-JUL-98       2500       3000                                                                                                                                                                         
+29-JAN-00      10500      13650                                                                                                                                                                         
+11-MAY-96      11000      13200                                                                                                                                                                         
+24-MAR-98       8600      11180                                                                                                                                                                         
+24-MAY-99       7000       9100                                                                                                                                                                         
+17-SEP-87       4400       5720                                                                                                                                                                         
+17-FEB-96      13000      16900                                                                                                                                                                         
+17-AUG-97       6000       7800                                                                                                                                                                         
+07-JUN-94      12000      14400                                                                                                                                                                         
+07-JUN-94       8300       9960                                                                                                                                                                         
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , SALARY , CASE ROUND(HIRE_DATE,'MM')-TRUNC(HIRE_DATE,'MM') WHEN 0 THEN SALARY * 1.2 ELSE SALARY * 1.3 END NEW_SALARY
+  2  FROM EMPLOYEES;
+
+HIRE_DATE     SALARY NEW_SALARY                                                                                                                                                                         
+--------- ---------- ----------                                                                                                                                                                         
+17-JUL-87      24000      31200                                                                                                                                                                         
+21-SEP-89      17000      22100                                                                                                                                                                         
+13-JAN-93      17000      20400                                                                                                                                                                         
+03-JAN-90       9000      10800                                                                                                                                                                         
+21-MAY-91       6000       7800                                                                                                                                                                         
+07-FEB-99       4200       5040                                                                                                                                                                         
+16-NOV-99       5800       7540                                                                                                                                                                         
+17-OCT-95       3500       4550                                                                                                                                                                         
+29-JAN-97       3100       4030                                                                                                                                                                         
+15-MAR-98       2600       3120                                                                                                                                                                         
+09-JUL-98       2500       3000                                                                                                                                                                         
+29-JAN-00      10500      13650                                                                                                                                                                         
+11-MAY-96      11000      13200                                                                                                                                                                         
+24-MAR-98       8600      11180                                                                                                                                                                         
+24-MAY-99       7000       9100                                                                                                                                                                         
+17-SEP-87       4400       5720                                                                                                                                                                         
+17-FEB-96      13000      16900                                                                                                                                                                         
+17-AUG-97       6000       7800                                                                                                                                                                         
+07-JUN-94      12000      14400                                                                                                                                                                         
+07-JUN-94       8300       9960                                                                                                                                                                         
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , SALARY , CASE MONTHS_BETWEEN(ROUND(HIRE_DATE,'MM'),TRUNC(HIRE_DATE,'RR')) WHEN 1 THEN SALARY * 1.3 ELSE SALARY * 1.2 END NEW_SALARY
+  2  FROM EMPLOYEES;
+
+HIRE_DATE     SALARY NEW_SALARY                                                                                                                                                                         
+--------- ---------- ----------                                                                                                                                                                         
+17-JUL-87      24000      28800                                                                                                                                                                         
+21-SEP-89      17000      20400                                                                                                                                                                         
+13-JAN-93      17000      20400                                                                                                                                                                         
+03-JAN-90       9000      10800                                                                                                                                                                         
+21-MAY-91       6000       7200                                                                                                                                                                         
+07-FEB-99       4200       5460                                                                                                                                                                         
+16-NOV-99       5800       6960                                                                                                                                                                         
+17-OCT-95       3500       4200                                                                                                                                                                         
+29-JAN-97       3100       4030                                                                                                                                                                         
+15-MAR-98       2600       3120                                                                                                                                                                         
+09-JUL-98       2500       3000                                                                                                                                                                         
+29-JAN-00      10500      13650                                                                                                                                                                         
+11-MAY-96      11000      13200                                                                                                                                                                         
+24-MAR-98       8600      10320                                                                                                                                                                         
+24-MAY-99       7000       8400                                                                                                                                                                         
+17-SEP-87       4400       5280                                                                                                                                                                         
+17-FEB-96      13000      15600                                                                                                                                                                         
+17-AUG-97       6000       7200                                                                                                                                                                         
+07-JUN-94      12000      14400                                                                                                                                                                         
+07-JUN-94       8300       9960                                                                                                                                                                         
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , SALARY , CASE MONTHS_BETWEEN(ROUND(HIRE_DATE,'MM'),TRUNC(HIRE_DATE,'MM')) WHEN 1 THEN SALARY * 1.3 ELSE SALARY * 1.2 END NEW_SALARY
+  2  FROM EMPLOYEES;
+
+HIRE_DATE     SALARY NEW_SALARY                                                                                                                                                                         
+--------- ---------- ----------                                                                                                                                                                         
+17-JUL-87      24000      31200                                                                                                                                                                         
+21-SEP-89      17000      22100                                                                                                                                                                         
+13-JAN-93      17000      20400                                                                                                                                                                         
+03-JAN-90       9000      10800                                                                                                                                                                         
+21-MAY-91       6000       7800                                                                                                                                                                         
+07-FEB-99       4200       5040                                                                                                                                                                         
+16-NOV-99       5800       7540                                                                                                                                                                         
+17-OCT-95       3500       4550                                                                                                                                                                         
+29-JAN-97       3100       4030                                                                                                                                                                         
+15-MAR-98       2600       3120                                                                                                                                                                         
+09-JUL-98       2500       3000                                                                                                                                                                         
+29-JAN-00      10500      13650                                                                                                                                                                         
+11-MAY-96      11000      13200                                                                                                                                                                         
+24-MAR-98       8600      11180                                                                                                                                                                         
+24-MAY-99       7000       9100                                                                                                                                                                         
+17-SEP-87       4400       5720                                                                                                                                                                         
+17-FEB-96      13000      16900                                                                                                                                                                         
+17-AUG-97       6000       7800                                                                                                                                                                         
+07-JUN-94      12000      14400                                                                                                                                                                         
+07-JUN-94       8300       9960                                                                                                                                                                         
+
+20 rows selected.
+
+SQL> REM IT_PROG_MIN_SAL     ST_CLERK_MAX_SAL    SA_REP_SUM_SAL
+SQL> 
+SQL> SELECT MIN(CASE JOB_ID WHEN 'IT_PROG' THEN SALARY END) IT_PROG_MIN_SAL,
+  2         MAX(CASE JOB_ID WHEN 'ST_CLERK' THEN SALARY END) ST_CLERK_MAX_SAL,
+  3         SUM(CASE JOB_ID WHEN 'SA_REP' THEN SALARY END) SA_REP_SUM_SAL
+  4  FROM EMPLOYEES;
+
+IT_PROG_MIN_SAL ST_CLERK_MAX_SAL SA_REP_SUM_SAL                                                                                                                                                         
+--------------- ---------------- --------------                                                                                                                                                         
+           4200             3500          26600                                                                                                                                                         
+
+SQL> SELECT JOB_ID , SALARY FROM EMPLOYEES ORDER BY 1;
+
+JOB_ID         SALARY                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+AC_ACCOUNT       8300                                                                                                                                                                                   
+AC_MGR          12000                                                                                                                                                                                   
+AD_ASST          4400                                                                                                                                                                                   
+AD_PRES         24000                                                                                                                                                                                   
+AD_VP           17000                                                                                                                                                                                   
+AD_VP           17000                                                                                                                                                                                   
+IT_PROG          9000                                                                                                                                                                                   
+IT_PROG          6000                                                                                                                                                                                   
+IT_PROG          4200                                                                                                                                                                                   
+MK_MAN          13000                                                                                                                                                                                   
+MK_REP           6000                                                                                                                                                                                   
+SA_MAN          10500                                                                                                                                                                                   
+SA_REP          11000                                                                                                                                                                                   
+SA_REP           7000                                                                                                                                                                                   
+SA_REP           8600                                                                                                                                                                                   
+ST_CLERK         2600                                                                                                                                                                                   
+ST_CLERK         3100                                                                                                                                                                                   
+ST_CLERK         3500                                                                                                                                                                                   
+ST_CLERK         2500                                                                                                                                                                                   
+ST_MAN           5800                                                                                                                                                                                   
+
+20 rows selected.
+
+SQL> REM DEPT_20_MIN_SAL    MGR_100_MAX_SAL    IT_PROG_SUM_SAL
+SQL> 
+SQL> REM Q1_CNT       Q2_CNT         Q3_CNT           Q4_CNT
+SQL> 
+SQL> REM HMW1_MIN_SAL   HMW2_MAX_SAL    HMW3_SUM_SAL    HMW4_AVG_SAL    HMW5_CNT
+SQL> 
+SQL> 
+SQL> REM DEPT_20_MIN_SAL    MGR_100_MAX_SAL    IT_PROG_SUM_SAL
+SQL> 
+SQL> SELECT MIN(CASE DEPARTMENT_ID WHEN 20 THEN SALARY END) DEPT_20_MIN_SAL,
+  2         MAX(CASE MANAGER_ID WHEN 100 THEN SALARY END) MGR_100_MAX_SAL,
+  3         SUM(CASE JOB_ID WHEN 'IT_PROG' THEN SALARY END) IT_PROG_SUM_SAL
+  4  FROM EMPLOYEES;
+
+DEPT_20_MIN_SAL MGR_100_MAX_SAL IT_PROG_SUM_SAL                                                                                                                                                         
+--------------- --------------- ---------------                                                                                                                                                         
+           6000           17000           19200                                                                                                                                                         
+
+SQL> REM HMW1_MIN_SAL   HMW2_MAX_SAL    HMW3_SUM_SAL    HMW4_AVG_SAL    HMW5_CNT
+SQL> 
+SQL> REM Q1_CNT       Q2_CNT         Q3_CNT           Q4_CNT
+SQL> 
+SQL> SELECT COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN 1 THEN '*' END) Q1_CNT,
+  2         COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN  THEN '*' END) Q2_CNT,
+  3  
+SQL> SELECT COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN 1 THEN '*' END) Q1_CNT,
+  2         COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN 2 THEN '*' END) Q2_CNT,
+  3         COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN 3 THEN '*' END) Q3_CNT,
+  4         COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN 4 THEN '*' END) Q4_CNT,
+  5  
+SQL> SELECT COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN 1 THEN '*' END) Q1_CNT,
+  2         COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN 2 THEN '*' END) Q2_CNT,
+  3         COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN 3 THEN '*' END) Q3_CNT,
+  4         COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN 4 THEN '*' END) Q4_CNT
+  5  FROM EMPLOYEES;
+       COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN 4 THEN '*' END) Q4_CNT
+                                              *
+ERROR at line 4:
+ORA-00932: inconsistent datatypes: expected CHAR got NUMBER 
+
+
+SQL> SELECT COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN '1' THEN '*' END) Q1_CNT,
+  2         COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN '2' THEN '*' END) Q2_CNT,
+  3         COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN '3' THEN '*' END) Q3_CNT,
+  4         COUNT(CASE TO_CHAR(HIRE_DATE,'Q') WHEN '4' THEN '*' END) Q4_CNT
+  5  FROM EMPLOYEES;
+
+    Q1_CNT     Q2_CNT     Q3_CNT     Q4_CNT                                                                                                                                                             
+---------- ---------- ---------- ----------                                                                                                                                                             
+         8          5          5          2                                                                                                                                                             
+
+SQL> REM HMW1_MIN_SAL   HMW2_MAX_SAL    HMW3_SUM_SAL    HMW4_AVG_SAL    HMW5_CNT
+SQL> 
+SQL> SELECT MIN(CASE TO_CHAR(HIRE_DATE,'W') WHEN '1' THEN SALARY END) HMW1_MIN_SAL,
+  2         MAX(CASE TO_CHAR(HIRE_DATE,'W') WHEN '2' THEN SALARY END) HMW1_MAX_SAL,
+  3         SUM(CASE TO_CHAR(HIRE_DATE,'W') WHEN '3' THEN SALARY END) HMW3_SUM_SAL,
+  4         AVG(CASE TO_CHAR(HIRE_DATE,'W') WHEN '4' THEN SALARY END) HMW4_AVG_SAL,
+  5         COUNT(CASE TO_CHAR(HIRE_DATE,'W') WHEN '*' THEN SALARY END) HMW5_AVG_SAL
+  6  FROM EMPLOYEES;
+
+HMW1_MIN_SAL HMW1_MAX_SAL HMW3_SUM_SAL HMW4_AVG_SAL HMW5_AVG_SAL                                                                                                                                        
+------------ ------------ ------------ ------------ ------------                                                                                                                                        
+        4200        17000        82300         7800            0                                                                                                                                        
+
+SQL> SELECT MIN(CASE TO_CHAR(HIRE_DATE,'W') WHEN '1' THEN SALARY END) HMW1_MIN_SAL,
+  2         MAX(CASE TO_CHAR(HIRE_DATE,'W') WHEN '2' THEN SALARY END) HMW2_MAX_SAL,
+  3          SUM(CASE TO_CHAR(HIRE_DATE,'W') WHEN '3' THEN SALARY END) HMW3_SUM_SAL,
+  4          AVG(CASE TO_CHAR(HIRE_DATE,'W') WHEN '4' THEN SALARY END) HMW4_AVG_SAL,
+  5          COUNT(CASE TO_CHAR(HIRE_DATE,'W') WHEN '5' THEN '*' END) HMW5_CNT
+  6  FROM EMPLOYEES;
+
+HMW1_MIN_SAL HMW2_MAX_SAL HMW3_SUM_SAL HMW4_AVG_SAL   HMW5_CNT                                                                                                                                          
+------------ ------------ ------------ ------------ ----------                                                                                                                                          
+        4200        17000        82300         7800          2                                                                                                                                          
+
+SQL> REM 1 SAL_UPTO_6000_CNT    SAL_6001_11000_CNT    SAL_11001_16000_CNT   SALARY_16001_ONWARDS_CNT
+SQL> 
+SQL> SELECT COUNT(CASE WHEN SALARY <= 6000 THEN '*' END) SAL_UPTO_6000_CNT,
+  2         COUNT(CASE WHEN SALARY BETWEEN 6001 AND 11000 THEN '*' END) SAL_6001_11000_CNT,
+  3         COUNT(CASE WHEN SALARY BETWEEN 11001 AND 16000 THEN '*' END) SAL_11001_16000_CNT,
+  4         COUNT(CASE WHEN SALARY >= 16001 THEN '*' END) SALARY_16001_ONWARDS_CNT
+  5  FROM EMPLOYEES;
+
+SAL_UPTO_6000_CNT SAL_6001_11000_CNT SAL_11001_16000_CNT SALARY_16001_ONWARDS_CNT                                                                                                                       
+----------------- ------------------ ------------------- ------------------------                                                                                                                       
+                9                  6                   2                        3                                                                                                                       
+
+SQL> SELECT * FROM EMPLOYEES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        100 Steven          King            SKING      515.123.4567         17-JUL-87 AD_PRES         24000                                      90                                                     
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-89 AD_VP           17000                       100            90                                                     
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-93 AD_VP           17000                       100            90                                                     
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-90 IT_PROG          9000                       102            60                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas                     650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-94 AC_MGR          12000                       101           110                                                     
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110                                                     
+
+20 rows selected.
+
+SQL> REM 1 HY_UPTO_90_CNT    HY_91_94_CNT     HY_95_98_CNT   HY_99_ONWARDS_CNT
+SQL> 
+SQL> REM 2 DEPT_10_110_50_CNT     DEPT_20_60_CNT     DEPT_80_90_CNT
+SQL> 
+SQL> REM 3 HM_JAN_MAR_MAR_CNT     HM_FEB_SEP_DEC_CNT     HM_JUN_JUL_AUG_CNT
+SQL> 
+SQL> REM 4 CNT_ODD_HQ        CNT_EVEN_HQ
+SQL> 
+SQL> REM 5 LN_LMV_A_CNT      FN_RMV_O_CNT
+SQL> 
+SQL> 
+SQL> REM 1 HY_UPTO_1990_CNT    HY_1991_1994_CNT     HY_1995_1998_CNT   HY_1999_ONWARDS_CNT
+SQL> 
+SQL> SELECT COUNT(CASE WHEN TO_CHAR(HIRE_DATE,'RRRR') <= 1990 THEN '*' END) HY_UPTO_1990_CNT,
+  2         COUNT(CASE WHEN TO_CHAR(HIRE_DATE,'RRRR') BETWEEN 1991 AND 1994 THEN '*' END) HY_1991_1994_CNT,
+  3         COUNT(CASE WHEN TO_CHAR(HIRE_DATE,'RRRR') BETWEEN 1995 AND 1998 THEN '*' END) HY_1995_1998_CNT,
+  4         COUNT(CASE WHEN TO_CHAR(HIRE_DATE,'RRRR') >= 1999 THEN '*' END) HY_1999_ONWARDS_CNT
+  5  FROM EMPLOYEES;
+
+HY_UPTO_1990_CNT HY_1991_1994_CNT HY_1995_1998_CNT HY_1999_ONWARDS_CNT                                                                                                                                  
+---------------- ---------------- ---------------- -------------------                                                                                                                                  
+               4                4                8                   4                                                                                                                                  
+
+SQL> REM 3 HM_JAN_MAR_MAR_CNT     HM_FEB_SEP_DEC_CNT     HM_JUN_JUL_AUG_CNT
+SQL> 
+SQL> REM 2 DEPT_10_110_50_CNT     DEPT_20_60_CNT     DEPT_80_90_CNT
+SQL> 
+SQL> SELECT COUNT(CASE WHEN DEPARTMENT_ID IN (10,110,50) THEN '*' END) DEPT_10_110_50_CNT,
+  2         COUNT(CASE WHEN DEPARTMENT_ID IN (20,60) THEN '*' END) DEPT_20_60_CNT,
+  3         COUNT(CASE WHEN DEPARTMENT_ID IN (80,90) THEN '*' END) DEPT_80_90_CNT
+  4  FROM EMPLOYEES
+  5  ;
+
+DEPT_10_110_50_CNT DEPT_20_60_CNT DEPT_80_90_CNT                                                                                                                                                        
+------------------ -------------- --------------                                                                                                                                                        
+                 8              5              6                                                                                                                                                        
+
+SQL> REM 3 HM_JAN_MAR_MAR_CNT     HM_FEB_SEP_DEC_CNT     HM_JUN_JUL_AUG_CNT
+SQL> 
+SQL> SELECT COUNT(CASE WHEN HIRE_DATE LIKE '%-_A%' THEN '*' END) HM_JAN_MAR_MAR_CNT,
+  2         COUNT(CASE WHEN HIRE_DATE LIKE '%E%' THEN '*' END) HM_FEB_SEP_DEC_CNT,
+  3         COUNT(CASE WHEN HIRE_DATE LIKE '%U%' THEN '*' END) HM_JUN_JUL_AUG_CNT
+  4  FROM EMPLOYEES;
+
+HM_JAN_MAR_MAR_CNT HM_FEB_SEP_DEC_CNT HM_JUN_JUL_AUG_CNT                                                                                                                                                
+------------------ ------------------ ------------------                                                                                                                                                
+                 9                  4                  5                                                                                                                                                
+
+SQL> REM 4 CNT_ODD_HQ        CNT_EVEN_HQ
+SQL> 
+SQL> SELECT COUNT(CASE WHEN TO_CHAR(HIRE_DATE,'Q') IN (1,3) THEN '*' END) CNT_ODD_HQ,
+  2         COUNT(CASE WHEN TO_CHAR(HIRE_DATE,'Q') NOT IN (1,3) THEN '*' END) CNT_EVEN_HQ
+  3  FROM EMPLOYEES;
+
+CNT_ODD_HQ CNT_EVEN_HQ                                                                                                                                                                                  
+---------- -----------                                                                                                                                                                                  
+        13           7                                                                                                                                                                                  
+
+SQL> REM 5 LN_LMV_A_CNT      FN_RMV_O_CNT
+SQL> 
+SQL> SELECT COUNT(CASE WHEN SUBSTR(LTRIM(UPPER(LAST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),1,1) = 'A' THEN '*' END) LN_LMV_A_CNT,
+  2         COUNT(CASE WHEN SUBSTR(RTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),-1) = 'O' THEN '*' END) FN_RMV_O_CNT
+  3  FROM EMPLOYEES;
+
+LN_LMV_A_CNT FN_RMV_O_CNT                                                                                                                                                                               
+------------ ------------                                                                                                                                                                               
+          10            1                                                                                                                                                                               
+
+SQL> SPOOL OFF

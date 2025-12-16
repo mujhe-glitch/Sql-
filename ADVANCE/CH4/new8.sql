@@ -1,0 +1,11 @@
+DECLARE
+	num NUMBER;
+BEGIN 
+	num := &number;
+	IF mod(num,2)=1 AND MOD(num,3)=0 THEN 
+		DBMS_OUTPUT.PUT_LINE('ODD NUM..DIVISIBLE WITH 3');
+	ELSE 
+		DBMS_OUTPUT.PUT_LINE('EVEN NUM');
+	END IF;
+END;
+/

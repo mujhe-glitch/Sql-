@@ -1,0 +1,815 @@
+SQL> 
+SQL> REM CHARACTER FUNCTIONS : UPPER LOWER INITCAP
+SQL> 
+SQL> REM CHARACTER FUNCTIONS : CONCAT LPAD RPAD LTRIM RTRIM TRIM    LENGTH TRANSLATE REPLACE SUBSTR INSTR
+SQL> 
+SQL> REM LENGTH : IT RETURNS NUMBER OF CHARACTERS IN INPUT.
+SQL> 
+SQL> SELECT LAST_NAME , LENGTH(LAST_NAME) FROM EMPLOYEES;
+
+LAST_NAME       LENGTH(LAST_NAME)                                                                                                                                                                       
+--------------- -----------------                                                                                                                                                                       
+King                            4                                                                                                                                                                       
+Kochhar                         7                                                                                                                                                                       
+De Haan                         7                                                                                                                                                                       
+Hunold                          6                                                                                                                                                                       
+Ernst                           5                                                                                                                                                                       
+Lorentz                         7                                                                                                                                                                       
+Mourgos                         7                                                                                                                                                                       
+Rajs                            4                                                                                                                                                                       
+Davies                          6                                                                                                                                                                       
+Matos                           5                                                                                                                                                                       
+Vargas                          6                                                                                                                                                                       
+Zlotkey                         7                                                                                                                                                                       
+Abel                            4                                                                                                                                                                       
+Taylor                          6                                                                                                                                                                       
+Grant                           5                                                                                                                                                                       
+Whalen                          6                                                                                                                                                                       
+Hartstein                       9                                                                                                                                                                       
+Fay                             3                                                                                                                                                                       
+Higgins                         7                                                                                                                                                                       
+Gietz                           5                                                                                                                                                                       
+
+20 rows selected.
+
+SQL> SELECT SALARY , LENGTH(SALARY) FROM EMPLOYEES;
+
+    SALARY LENGTH(SALARY)                                                                                                                                                                               
+---------- --------------                                                                                                                                                                               
+     24000              5                                                                                                                                                                               
+     17000              5                                                                                                                                                                               
+     17000              5                                                                                                                                                                               
+      9000              4                                                                                                                                                                               
+      6000              4                                                                                                                                                                               
+      4200              4                                                                                                                                                                               
+      5800              4                                                                                                                                                                               
+      3500              4                                                                                                                                                                               
+      3100              4                                                                                                                                                                               
+      2600              4                                                                                                                                                                               
+      2500              4                                                                                                                                                                               
+     10500              5                                                                                                                                                                               
+     11000              5                                                                                                                                                                               
+      8600              4                                                                                                                                                                               
+      7000              4                                                                                                                                                                               
+      4400              4                                                                                                                                                                               
+     13000              5                                                                                                                                                                               
+      6000              4                                                                                                                                                                               
+     12000              5                                                                                                                                                                               
+      8300              4                                                                                                                                                                               
+
+20 rows selected.
+
+SQL> REM DEFAULT DATE FORMAT : DD-MON-RR
+SQL> 
+SQL> 
+SQL> SELECT HIRE_DATE , LENGTH(HIRE_DATE) FROM EMPLOYEES;
+
+HIRE_DATE LENGTH(HIRE_DATE)                                                                                                                                                                             
+--------- -----------------                                                                                                                                                                             
+17-JUL-87                 9                                                                                                                                                                             
+21-SEP-89                 9                                                                                                                                                                             
+13-JAN-93                 9                                                                                                                                                                             
+03-JAN-90                 9                                                                                                                                                                             
+21-MAY-91                 9                                                                                                                                                                             
+07-FEB-99                 9                                                                                                                                                                             
+16-NOV-99                 9                                                                                                                                                                             
+17-OCT-95                 9                                                                                                                                                                             
+29-JAN-97                 9                                                                                                                                                                             
+15-MAR-98                 9                                                                                                                                                                             
+09-JUL-98                 9                                                                                                                                                                             
+29-JAN-00                 9                                                                                                                                                                             
+11-MAY-96                 9                                                                                                                                                                             
+24-MAR-98                 9                                                                                                                                                                             
+24-MAY-99                 9                                                                                                                                                                             
+17-SEP-87                 9                                                                                                                                                                             
+17-FEB-96                 9                                                                                                                                                                             
+17-AUG-97                 9                                                                                                                                                                             
+07-JUN-94                 9                                                                                                                                                                             
+07-JUN-94                 9                                                                                                                                                                             
+
+20 rows selected.
+
+SQL> REM NLS_SESSION_PARAMETERS : IT IS SYSTEM VIEW WHICH SHOWS PARAMETER NAME AND VALUE.
+SQL> 
+SQL> SELECT * FROM NLS_SESSION_PARAMETERS;
+
+PARAMETER                                                                                                                                                                                               
+------------------------------------------------------------------------------------------------------------------------                                                                                
+VALUE                                                                                                                                                                                                   
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+NLS_LANGUAGE                                                                                                                                                                                            
+AMERICAN                                                                                                                                                                                                
+                                                                                                                                                                                                        
+NLS_TERRITORY                                                                                                                                                                                           
+AMERICA                                                                                                                                                                                                 
+                                                                                                                                                                                                        
+NLS_CURRENCY                                                                                                                                                                                            
+$                                                                                                                                                                                                       
+                                                                                                                                                                                                        
+NLS_ISO_CURRENCY                                                                                                                                                                                        
+AMERICA                                                                                                                                                                                                 
+                                                                                                                                                                                                        
+NLS_NUMERIC_CHARACTERS                                                                                                                                                                                  
+.,                                                                                                                                                                                                      
+                                                                                                                                                                                                        
+NLS_CALENDAR                                                                                                                                                                                            
+GREGORIAN                                                                                                                                                                                               
+                                                                                                                                                                                                        
+NLS_DATE_FORMAT                                                                                                                                                                                         
+
+PARAMETER                                                                                                                                                                                               
+------------------------------------------------------------------------------------------------------------------------                                                                                
+VALUE                                                                                                                                                                                                   
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DD-MON-RR                                                                                                                                                                                               
+                                                                                                                                                                                                        
+NLS_DATE_LANGUAGE                                                                                                                                                                                       
+AMERICAN                                                                                                                                                                                                
+                                                                                                                                                                                                        
+NLS_SORT                                                                                                                                                                                                
+BINARY                                                                                                                                                                                                  
+                                                                                                                                                                                                        
+NLS_TIME_FORMAT                                                                                                                                                                                         
+HH.MI.SSXFF AM                                                                                                                                                                                          
+                                                                                                                                                                                                        
+NLS_TIMESTAMP_FORMAT                                                                                                                                                                                    
+DD-MON-RR HH.MI.SSXFF AM                                                                                                                                                                                
+                                                                                                                                                                                                        
+NLS_TIME_TZ_FORMAT                                                                                                                                                                                      
+HH.MI.SSXFF AM TZR                                                                                                                                                                                      
+                                                                                                                                                                                                        
+NLS_TIMESTAMP_TZ_FORMAT                                                                                                                                                                                 
+DD-MON-RR HH.MI.SSXFF AM TZR                                                                                                                                                                            
+
+PARAMETER                                                                                                                                                                                               
+------------------------------------------------------------------------------------------------------------------------                                                                                
+VALUE                                                                                                                                                                                                   
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                                                                                                                                        
+NLS_DUAL_CURRENCY                                                                                                                                                                                       
+$                                                                                                                                                                                                       
+                                                                                                                                                                                                        
+NLS_COMP                                                                                                                                                                                                
+BINARY                                                                                                                                                                                                  
+                                                                                                                                                                                                        
+NLS_LENGTH_SEMANTICS                                                                                                                                                                                    
+BYTE                                                                                                                                                                                                    
+                                                                                                                                                                                                        
+NLS_NCHAR_CONV_EXCP                                                                                                                                                                                     
+FALSE                                                                                                                                                                                                   
+                                                                                                                                                                                                        
+
+17 rows selected.
+
+SQL> COL PARAMETER FORMAT A30
+SQL> 
+SQL> COL VALUE FORMAT A30
+SQL> 
+SQL> SELECT * FROM NLS_SESSION_PARAMETERS;
+
+PARAMETER                      VALUE                                                                                                                                                                    
+------------------------------ ------------------------------                                                                                                                                           
+NLS_LANGUAGE                   AMERICAN                                                                                                                                                                 
+NLS_TERRITORY                  AMERICA                                                                                                                                                                  
+NLS_CURRENCY                   $                                                                                                                                                                        
+NLS_ISO_CURRENCY               AMERICA                                                                                                                                                                  
+NLS_NUMERIC_CHARACTERS         .,                                                                                                                                                                       
+NLS_CALENDAR                   GREGORIAN                                                                                                                                                                
+NLS_DATE_FORMAT                DD-MON-RR                                                                                                                                                                
+NLS_DATE_LANGUAGE              AMERICAN                                                                                                                                                                 
+NLS_SORT                       BINARY                                                                                                                                                                   
+NLS_TIME_FORMAT                HH.MI.SSXFF AM                                                                                                                                                           
+NLS_TIMESTAMP_FORMAT           DD-MON-RR HH.MI.SSXFF AM                                                                                                                                                 
+NLS_TIME_TZ_FORMAT             HH.MI.SSXFF AM TZR                                                                                                                                                       
+NLS_TIMESTAMP_TZ_FORMAT        DD-MON-RR HH.MI.SSXFF AM TZR                                                                                                                                             
+NLS_DUAL_CURRENCY              $                                                                                                                                                                        
+NLS_COMP                       BINARY                                                                                                                                                                   
+NLS_LENGTH_SEMANTICS           BYTE                                                                                                                                                                     
+NLS_NCHAR_CONV_EXCP            FALSE                                                                                                                                                                    
+
+17 rows selected.
+
+SQL> REM NLS : NATIONAL LANGUAGE SUPPORT
+SQL> 
+SQL> REM NATION : COUNTRY
+SQL> 
+SQL> REM ALTER SESSION : COMMAND IS USED TO CHANGE ANY NLS PARAMETER VALUE FOR THE SESSION.
+SQL> 
+SQL> REM SYNTAX : ALTER SESSION SET parameter_name = value;
+SQL> 
+SQL> ALTER SESSION SET NLS_DATE_FORMAT = 'DD-MON-RRRR';
+
+Session altered.
+
+SQL> SELECT HIRE_DATE , LENGTH(HIRE_DATE) FROM EMPLOYEES;
+
+HIRE_DATE   LENGTH(HIRE_DATE)                                                                                                                                                                           
+----------- -----------------                                                                                                                                                                           
+17-JUL-1987                11                                                                                                                                                                           
+21-SEP-1989                11                                                                                                                                                                           
+13-JAN-1993                11                                                                                                                                                                           
+03-JAN-1990                11                                                                                                                                                                           
+21-MAY-1991                11                                                                                                                                                                           
+07-FEB-1999                11                                                                                                                                                                           
+16-NOV-1999                11                                                                                                                                                                           
+17-OCT-1995                11                                                                                                                                                                           
+29-JAN-1997                11                                                                                                                                                                           
+15-MAR-1998                11                                                                                                                                                                           
+09-JUL-1998                11                                                                                                                                                                           
+29-JAN-2000                11                                                                                                                                                                           
+11-MAY-1996                11                                                                                                                                                                           
+24-MAR-1998                11                                                                                                                                                                           
+24-MAY-1999                11                                                                                                                                                                           
+17-SEP-1987                11                                                                                                                                                                           
+17-FEB-1996                11                                                                                                                                                                           
+17-AUG-1997                11                                                                                                                                                                           
+07-JUN-1994                11                                                                                                                                                                           
+07-JUN-1994                11                                                                                                                                                                           
+
+20 rows selected.
+
+SQL> ALTER SESSION SET NLS_DATE_FORMAT = 'DD-MONTH-RRRR';
+
+Session altered.
+
+SQL> SELECT HIRE_DATE , LENGTH(HIRE_DATE) FROM EMPLOYEES;
+
+HIRE_DATE         LENGTH(HIRE_DATE)                                                                                                                                                                     
+----------------- -----------------                                                                                                                                                                     
+17-JULY     -1987                17                                                                                                                                                                     
+21-SEPTEMBER-1989                17                                                                                                                                                                     
+13-JANUARY  -1993                17                                                                                                                                                                     
+03-JANUARY  -1990                17                                                                                                                                                                     
+21-MAY      -1991                17                                                                                                                                                                     
+07-FEBRUARY -1999                17                                                                                                                                                                     
+16-NOVEMBER -1999                17                                                                                                                                                                     
+17-OCTOBER  -1995                17                                                                                                                                                                     
+29-JANUARY  -1997                17                                                                                                                                                                     
+15-MARCH    -1998                17                                                                                                                                                                     
+09-JULY     -1998                17                                                                                                                                                                     
+29-JANUARY  -2000                17                                                                                                                                                                     
+11-MAY      -1996                17                                                                                                                                                                     
+24-MARCH    -1998                17                                                                                                                                                                     
+24-MAY      -1999                17                                                                                                                                                                     
+17-SEPTEMBER-1987                17                                                                                                                                                                     
+17-FEBRUARY -1996                17                                                                                                                                                                     
+17-AUGUST   -1997                17                                                                                                                                                                     
+07-JUNE     -1994                17                                                                                                                                                                     
+07-JUNE     -1994                17                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> CONN SCOTT/TIGER
+Connected.
+SQL> 
+SQL> SELECT * FROM NLS_SESSION_PARAMETERS;
+
+PARAMETER                      VALUE                                                                                                                                                                    
+------------------------------ ------------------------------                                                                                                                                           
+NLS_LANGUAGE                   AMERICAN                                                                                                                                                                 
+NLS_TERRITORY                  AMERICA                                                                                                                                                                  
+NLS_CURRENCY                   $                                                                                                                                                                        
+NLS_ISO_CURRENCY               AMERICA                                                                                                                                                                  
+NLS_NUMERIC_CHARACTERS         .,                                                                                                                                                                       
+NLS_CALENDAR                   GREGORIAN                                                                                                                                                                
+NLS_DATE_FORMAT                DD-MON-RR                                                                                                                                                                
+NLS_DATE_LANGUAGE              AMERICAN                                                                                                                                                                 
+NLS_SORT                       BINARY                                                                                                                                                                   
+NLS_TIME_FORMAT                HH.MI.SSXFF AM                                                                                                                                                           
+NLS_TIMESTAMP_FORMAT           DD-MON-RR HH.MI.SSXFF AM                                                                                                                                                 
+NLS_TIME_TZ_FORMAT             HH.MI.SSXFF AM TZR                                                                                                                                                       
+NLS_TIMESTAMP_TZ_FORMAT        DD-MON-RR HH.MI.SSXFF AM TZR                                                                                                                                             
+NLS_DUAL_CURRENCY              $                                                                                                                                                                        
+NLS_COMP                       BINARY                                                                                                                                                                   
+NLS_LENGTH_SEMANTICS           BYTE                                                                                                                                                                     
+NLS_NCHAR_CONV_EXCP            FALSE                                                                                                                                                                    
+
+17 rows selected.
+
+SQL> SELECT HIRE_DATE , LENGTH(HIRE_DATE) FROM EMPLOYEES;
+
+HIRE_DATE LENGTH(HIRE_DATE)                                                                                                                                                                             
+--------- -----------------                                                                                                                                                                             
+17-JUL-87                 9                                                                                                                                                                             
+21-SEP-89                 9                                                                                                                                                                             
+13-JAN-93                 9                                                                                                                                                                             
+03-JAN-90                 9                                                                                                                                                                             
+21-MAY-91                 9                                                                                                                                                                             
+07-FEB-99                 9                                                                                                                                                                             
+16-NOV-99                 9                                                                                                                                                                             
+17-OCT-95                 9                                                                                                                                                                             
+29-JAN-97                 9                                                                                                                                                                             
+15-MAR-98                 9                                                                                                                                                                             
+09-JUL-98                 9                                                                                                                                                                             
+29-JAN-00                 9                                                                                                                                                                             
+11-MAY-96                 9                                                                                                                                                                             
+24-MAR-98                 9                                                                                                                                                                             
+24-MAY-99                 9                                                                                                                                                                             
+17-SEP-87                 9                                                                                                                                                                             
+17-FEB-96                 9                                                                                                                                                                             
+17-AUG-97                 9                                                                                                                                                                             
+07-JUN-94                 9                                                                                                                                                                             
+07-JUN-94                 9                                                                                                                                                                             
+
+20 rows selected.
+
+SQL> REM DISPLAY THOSE WHO GET SALARY IN 5 FIGURES
+SQL> 
+SQL> SELECT SALARY FROM EMPLOYEES WHERE SALARY LIKE '_____';
+
+    SALARY                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+     24000                                                                                                                                                                                              
+     17000                                                                                                                                                                                              
+     17000                                                                                                                                                                                              
+     10500                                                                                                                                                                                              
+     11000                                                                                                                                                                                              
+     13000                                                                                                                                                                                              
+     12000                                                                                                                                                                                              
+
+7 rows selected.
+
+SQL> SELECT SALARY FROM EMPLOYEES WHERE LENGHT(SALARY) = 5;
+SELECT SALARY FROM EMPLOYEES WHERE LENGHT(SALARY) = 5
+                                   *
+ERROR at line 1:
+ORA-00904: "LENGHT": invalid identifier 
+
+
+SQL> SELECT SALARY FROM EMPLOYEES WHERE LENGTH(SALARY) = 5;
+
+    SALARY                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+     24000                                                                                                                                                                                              
+     17000                                                                                                                                                                                              
+     17000                                                                                                                                                                                              
+     10500                                                                                                                                                                                              
+     11000                                                                                                                                                                                              
+     13000                                                                                                                                                                                              
+     12000                                                                                                                                                                                              
+
+7 rows selected.
+
+SQL> REM TRANSLATE : IT IS USED TO REPLACE/REMOVE CHARACTER BY CHARACER
+SQL> 
+SQL> SELECT HIRE_DATE , TRANSLATE( HIRE_DATE , 'ABC' , 'ab' ) FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'ABC','AB')                                                                                                                                                               
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87 17-JUL-87                                                                                                                                                                                     
+21-SEP-89 21-SEP-89                                                                                                                                                                                     
+13-JAN-93 13-JaN-93                                                                                                                                                                                     
+03-JAN-90 03-JaN-90                                                                                                                                                                                     
+21-MAY-91 21-MaY-91                                                                                                                                                                                     
+07-FEB-99 07-FEb-99                                                                                                                                                                                     
+16-NOV-99 16-NOV-99                                                                                                                                                                                     
+17-OCT-95 17-OT-95                                                                                                                                                                                      
+29-JAN-97 29-JaN-97                                                                                                                                                                                     
+15-MAR-98 15-MaR-98                                                                                                                                                                                     
+09-JUL-98 09-JUL-98                                                                                                                                                                                     
+29-JAN-00 29-JaN-00                                                                                                                                                                                     
+11-MAY-96 11-MaY-96                                                                                                                                                                                     
+24-MAR-98 24-MaR-98                                                                                                                                                                                     
+24-MAY-99 24-MaY-99                                                                                                                                                                                     
+17-SEP-87 17-SEP-87                                                                                                                                                                                     
+17-FEB-96 17-FEb-96                                                                                                                                                                                     
+17-AUG-97 17-aUG-97                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , TRANSLATE( HIRE_DATE , 'ABC' , 'a' ) FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'ABC','A')                                                                                                                                                                
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87 17-JUL-87                                                                                                                                                                                     
+21-SEP-89 21-SEP-89                                                                                                                                                                                     
+13-JAN-93 13-JaN-93                                                                                                                                                                                     
+03-JAN-90 03-JaN-90                                                                                                                                                                                     
+21-MAY-91 21-MaY-91                                                                                                                                                                                     
+07-FEB-99 07-FE-99                                                                                                                                                                                      
+16-NOV-99 16-NOV-99                                                                                                                                                                                     
+17-OCT-95 17-OT-95                                                                                                                                                                                      
+29-JAN-97 29-JaN-97                                                                                                                                                                                     
+15-MAR-98 15-MaR-98                                                                                                                                                                                     
+09-JUL-98 09-JUL-98                                                                                                                                                                                     
+29-JAN-00 29-JaN-00                                                                                                                                                                                     
+11-MAY-96 11-MaY-96                                                                                                                                                                                     
+24-MAR-98 24-MaR-98                                                                                                                                                                                     
+24-MAY-99 24-MaY-99                                                                                                                                                                                     
+17-SEP-87 17-SEP-87                                                                                                                                                                                     
+17-FEB-96 17-FE-96                                                                                                                                                                                      
+17-AUG-97 17-aUG-97                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , TRANSLATE( HIRE_DATE , 'ABC' , 'abc' ) FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'ABC','ABC')                                                                                                                                                              
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87 17-JUL-87                                                                                                                                                                                     
+21-SEP-89 21-SEP-89                                                                                                                                                                                     
+13-JAN-93 13-JaN-93                                                                                                                                                                                     
+03-JAN-90 03-JaN-90                                                                                                                                                                                     
+21-MAY-91 21-MaY-91                                                                                                                                                                                     
+07-FEB-99 07-FEb-99                                                                                                                                                                                     
+16-NOV-99 16-NOV-99                                                                                                                                                                                     
+17-OCT-95 17-OcT-95                                                                                                                                                                                     
+29-JAN-97 29-JaN-97                                                                                                                                                                                     
+15-MAR-98 15-MaR-98                                                                                                                                                                                     
+09-JUL-98 09-JUL-98                                                                                                                                                                                     
+29-JAN-00 29-JaN-00                                                                                                                                                                                     
+11-MAY-96 11-MaY-96                                                                                                                                                                                     
+24-MAR-98 24-MaR-98                                                                                                                                                                                     
+24-MAY-99 24-MaY-99                                                                                                                                                                                     
+17-SEP-87 17-SEP-87                                                                                                                                                                                     
+17-FEB-96 17-FEb-96                                                                                                                                                                                     
+17-AUG-97 17-aUG-97                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , TRANSLATE( HIRE_DATE , 'ABC' , 'abcde' ) FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'ABC','ABCDE')                                                                                                                                                            
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87 17-JUL-87                                                                                                                                                                                     
+21-SEP-89 21-SEP-89                                                                                                                                                                                     
+13-JAN-93 13-JaN-93                                                                                                                                                                                     
+03-JAN-90 03-JaN-90                                                                                                                                                                                     
+21-MAY-91 21-MaY-91                                                                                                                                                                                     
+07-FEB-99 07-FEb-99                                                                                                                                                                                     
+16-NOV-99 16-NOV-99                                                                                                                                                                                     
+17-OCT-95 17-OcT-95                                                                                                                                                                                     
+29-JAN-97 29-JaN-97                                                                                                                                                                                     
+15-MAR-98 15-MaR-98                                                                                                                                                                                     
+09-JUL-98 09-JUL-98                                                                                                                                                                                     
+29-JAN-00 29-JaN-00                                                                                                                                                                                     
+11-MAY-96 11-MaY-96                                                                                                                                                                                     
+24-MAR-98 24-MaR-98                                                                                                                                                                                     
+24-MAY-99 24-MaY-99                                                                                                                                                                                     
+17-SEP-87 17-SEP-87                                                                                                                                                                                     
+17-FEB-96 17-FEb-96                                                                                                                                                                                     
+17-AUG-97 17-aUG-97                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , TRANSLATE( HIRE_DATE , 'ABC' ) FROM EMPLOYEES;
+SELECT HIRE_DATE , TRANSLATE( HIRE_DATE , 'ABC' ) FROM EMPLOYEES
+                   *
+ERROR at line 1:
+ORA-00909: invalid number of arguments 
+
+
+SQL> SELECT HIRE_DATE , TRANSLATE( HIRE_DATE , 'ABC' , ' ' ) FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'ABC','')                                                                                                                                                                 
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87 17-JUL-87                                                                                                                                                                                     
+21-SEP-89 21-SEP-89                                                                                                                                                                                     
+13-JAN-93 13-J N-93                                                                                                                                                                                     
+03-JAN-90 03-J N-90                                                                                                                                                                                     
+21-MAY-91 21-M Y-91                                                                                                                                                                                     
+07-FEB-99 07-FE-99                                                                                                                                                                                      
+16-NOV-99 16-NOV-99                                                                                                                                                                                     
+17-OCT-95 17-OT-95                                                                                                                                                                                      
+29-JAN-97 29-J N-97                                                                                                                                                                                     
+15-MAR-98 15-M R-98                                                                                                                                                                                     
+09-JUL-98 09-JUL-98                                                                                                                                                                                     
+29-JAN-00 29-J N-00                                                                                                                                                                                     
+11-MAY-96 11-M Y-96                                                                                                                                                                                     
+24-MAR-98 24-M R-98                                                                                                                                                                                     
+24-MAY-99 24-M Y-99                                                                                                                                                                                     
+17-SEP-87 17-SEP-87                                                                                                                                                                                     
+17-FEB-96 17-FE-96                                                                                                                                                                                      
+17-AUG-97 17- UG-97                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , TRANSLATE( HIRE_DATE , 'ABC' , '' ) FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'ABC','')                                                                                                                                                                 
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87                                                                                                                                                                                               
+21-SEP-89                                                                                                                                                                                               
+13-JAN-93                                                                                                                                                                                               
+03-JAN-90                                                                                                                                                                                               
+21-MAY-91                                                                                                                                                                                               
+07-FEB-99                                                                                                                                                                                               
+16-NOV-99                                                                                                                                                                                               
+17-OCT-95                                                                                                                                                                                               
+29-JAN-97                                                                                                                                                                                               
+15-MAR-98                                                                                                                                                                                               
+09-JUL-98                                                                                                                                                                                               
+29-JAN-00                                                                                                                                                                                               
+11-MAY-96                                                                                                                                                                                               
+24-MAR-98                                                                                                                                                                                               
+24-MAY-99                                                                                                                                                                                               
+17-SEP-87                                                                                                                                                                                               
+17-FEB-96                                                                                                                                                                                               
+17-AUG-97                                                                                                                                                                                               
+07-JUN-94                                                                                                                                                                                               
+07-JUN-94                                                                                                                                                                                               
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , TRANSLATE( HIRE_DATE , 'ABC' , NULL ) FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'ABC',NULL)                                                                                                                                                               
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87                                                                                                                                                                                               
+21-SEP-89                                                                                                                                                                                               
+13-JAN-93                                                                                                                                                                                               
+03-JAN-90                                                                                                                                                                                               
+21-MAY-91                                                                                                                                                                                               
+07-FEB-99                                                                                                                                                                                               
+16-NOV-99                                                                                                                                                                                               
+17-OCT-95                                                                                                                                                                                               
+29-JAN-97                                                                                                                                                                                               
+15-MAR-98                                                                                                                                                                                               
+09-JUL-98                                                                                                                                                                                               
+29-JAN-00                                                                                                                                                                                               
+11-MAY-96                                                                                                                                                                                               
+24-MAR-98                                                                                                                                                                                               
+24-MAY-99                                                                                                                                                                                               
+17-SEP-87                                                                                                                                                                                               
+17-FEB-96                                                                                                                                                                                               
+17-AUG-97                                                                                                                                                                                               
+07-JUN-94                                                                                                                                                                                               
+07-JUN-94                                                                                                                                                                                               
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , TRANSLATE( HIRE_DATE , '#ABC' , '#' ) FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'#ABC','#')                                                                                                                                                               
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87 17-JUL-87                                                                                                                                                                                     
+21-SEP-89 21-SEP-89                                                                                                                                                                                     
+13-JAN-93 13-JN-93                                                                                                                                                                                      
+03-JAN-90 03-JN-90                                                                                                                                                                                      
+21-MAY-91 21-MY-91                                                                                                                                                                                      
+07-FEB-99 07-FE-99                                                                                                                                                                                      
+16-NOV-99 16-NOV-99                                                                                                                                                                                     
+17-OCT-95 17-OT-95                                                                                                                                                                                      
+29-JAN-97 29-JN-97                                                                                                                                                                                      
+15-MAR-98 15-MR-98                                                                                                                                                                                      
+09-JUL-98 09-JUL-98                                                                                                                                                                                     
+29-JAN-00 29-JN-00                                                                                                                                                                                      
+11-MAY-96 11-MY-96                                                                                                                                                                                      
+24-MAR-98 24-MR-98                                                                                                                                                                                      
+24-MAY-99 24-MY-99                                                                                                                                                                                      
+17-SEP-87 17-SEP-87                                                                                                                                                                                     
+17-FEB-96 17-FE-96                                                                                                                                                                                      
+17-AUG-97 17-UG-97                                                                                                                                                                                      
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , TRANSLATE( HIRE_DATE , '-ABC' , '-' ) FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'-ABC','-')                                                                                                                                                               
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87 17-JUL-87                                                                                                                                                                                     
+21-SEP-89 21-SEP-89                                                                                                                                                                                     
+13-JAN-93 13-JN-93                                                                                                                                                                                      
+03-JAN-90 03-JN-90                                                                                                                                                                                      
+21-MAY-91 21-MY-91                                                                                                                                                                                      
+07-FEB-99 07-FE-99                                                                                                                                                                                      
+16-NOV-99 16-NOV-99                                                                                                                                                                                     
+17-OCT-95 17-OT-95                                                                                                                                                                                      
+29-JAN-97 29-JN-97                                                                                                                                                                                      
+15-MAR-98 15-MR-98                                                                                                                                                                                      
+09-JUL-98 09-JUL-98                                                                                                                                                                                     
+29-JAN-00 29-JN-00                                                                                                                                                                                      
+11-MAY-96 11-MY-96                                                                                                                                                                                      
+24-MAR-98 24-MR-98                                                                                                                                                                                      
+24-MAY-99 24-MY-99                                                                                                                                                                                      
+17-SEP-87 17-SEP-87                                                                                                                                                                                     
+17-FEB-96 17-FE-96                                                                                                                                                                                      
+17-AUG-97 17-UG-97                                                                                                                                                                                      
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+07-JUN-94 07-JUN-94                                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , TRANSLATE( HIRE_DATE , '-ABC' , '#' ) FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'-ABC','#')                                                                                                                                                               
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87 17#JUL#87                                                                                                                                                                                     
+21-SEP-89 21#SEP#89                                                                                                                                                                                     
+13-JAN-93 13#JN#93                                                                                                                                                                                      
+03-JAN-90 03#JN#90                                                                                                                                                                                      
+21-MAY-91 21#MY#91                                                                                                                                                                                      
+07-FEB-99 07#FE#99                                                                                                                                                                                      
+16-NOV-99 16#NOV#99                                                                                                                                                                                     
+17-OCT-95 17#OT#95                                                                                                                                                                                      
+29-JAN-97 29#JN#97                                                                                                                                                                                      
+15-MAR-98 15#MR#98                                                                                                                                                                                      
+09-JUL-98 09#JUL#98                                                                                                                                                                                     
+29-JAN-00 29#JN#00                                                                                                                                                                                      
+11-MAY-96 11#MY#96                                                                                                                                                                                      
+24-MAR-98 24#MR#98                                                                                                                                                                                      
+24-MAY-99 24#MY#99                                                                                                                                                                                      
+17-SEP-87 17#SEP#87                                                                                                                                                                                     
+17-FEB-96 17#FE#96                                                                                                                                                                                      
+17-AUG-97 17#UG#97                                                                                                                                                                                      
+07-JUN-94 07#JUN#94                                                                                                                                                                                     
+07-JUN-94 07#JUN#94                                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE FROM EMPLOYEES;
+
+HIRE_DATE                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+17-JUL-87                                                                                                                                                                                               
+21-SEP-89                                                                                                                                                                                               
+13-JAN-93                                                                                                                                                                                               
+03-JAN-90                                                                                                                                                                                               
+21-MAY-91                                                                                                                                                                                               
+07-FEB-99                                                                                                                                                                                               
+16-NOV-99                                                                                                                                                                                               
+17-OCT-95                                                                                                                                                                                               
+29-JAN-97                                                                                                                                                                                               
+15-MAR-98                                                                                                                                                                                               
+09-JUL-98                                                                                                                                                                                               
+29-JAN-00                                                                                                                                                                                               
+11-MAY-96                                                                                                                                                                                               
+24-MAR-98                                                                                                                                                                                               
+24-MAY-99                                                                                                                                                                                               
+17-SEP-87                                                                                                                                                                                               
+17-FEB-96                                                                                                                                                                                               
+17-AUG-97                                                                                                                                                                                               
+07-JUN-94                                                                                                                                                                                               
+07-JUN-94                                                                                                                                                                                               
+
+20 rows selected.
+
+SQL> REM 1 17#JUL#87
+SQL> 
+SQL> REM 2 17JUL87
+SQL> 
+SQL> REM 3 JUL
+SQL> 
+SQL> REM 4 1787
+SQL> 
+SQL> REM 5 jul
+SQL> 
+SQL> 
+SQL> REM 1 17#JUL#87
+SQL> 
+SQL> SELECT HIRE_DATE , TRANSLATE(HIRE_DATE,'-','#') FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'-','#')                                                                                                                                                                  
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87 17#JUL#87                                                                                                                                                                                     
+21-SEP-89 21#SEP#89                                                                                                                                                                                     
+13-JAN-93 13#JAN#93                                                                                                                                                                                     
+03-JAN-90 03#JAN#90                                                                                                                                                                                     
+21-MAY-91 21#MAY#91                                                                                                                                                                                     
+07-FEB-99 07#FEB#99                                                                                                                                                                                     
+16-NOV-99 16#NOV#99                                                                                                                                                                                     
+17-OCT-95 17#OCT#95                                                                                                                                                                                     
+29-JAN-97 29#JAN#97                                                                                                                                                                                     
+15-MAR-98 15#MAR#98                                                                                                                                                                                     
+09-JUL-98 09#JUL#98                                                                                                                                                                                     
+29-JAN-00 29#JAN#00                                                                                                                                                                                     
+11-MAY-96 11#MAY#96                                                                                                                                                                                     
+24-MAR-98 24#MAR#98                                                                                                                                                                                     
+24-MAY-99 24#MAY#99                                                                                                                                                                                     
+17-SEP-87 17#SEP#87                                                                                                                                                                                     
+17-FEB-96 17#FEB#96                                                                                                                                                                                     
+17-AUG-97 17#AUG#97                                                                                                                                                                                     
+07-JUN-94 07#JUN#94                                                                                                                                                                                     
+07-JUN-94 07#JUN#94                                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> REM 2 17JUL87
+SQL> 
+SQL> SELECT HIRE_DATE , TRANSLATE(HIRE_DATE,'#-','#') FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'#-','#')                                                                                                                                                                 
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87 17JUL87                                                                                                                                                                                       
+21-SEP-89 21SEP89                                                                                                                                                                                       
+13-JAN-93 13JAN93                                                                                                                                                                                       
+03-JAN-90 03JAN90                                                                                                                                                                                       
+21-MAY-91 21MAY91                                                                                                                                                                                       
+07-FEB-99 07FEB99                                                                                                                                                                                       
+16-NOV-99 16NOV99                                                                                                                                                                                       
+17-OCT-95 17OCT95                                                                                                                                                                                       
+29-JAN-97 29JAN97                                                                                                                                                                                       
+15-MAR-98 15MAR98                                                                                                                                                                                       
+09-JUL-98 09JUL98                                                                                                                                                                                       
+29-JAN-00 29JAN00                                                                                                                                                                                       
+11-MAY-96 11MAY96                                                                                                                                                                                       
+24-MAR-98 24MAR98                                                                                                                                                                                       
+24-MAY-99 24MAY99                                                                                                                                                                                       
+17-SEP-87 17SEP87                                                                                                                                                                                       
+17-FEB-96 17FEB96                                                                                                                                                                                       
+17-AUG-97 17AUG97                                                                                                                                                                                       
+07-JUN-94 07JUN94                                                                                                                                                                                       
+07-JUN-94 07JUN94                                                                                                                                                                                       
+
+20 rows selected.
+
+SQL> REM 3 JUL
+SQL> 
+SQL> SELECT HIRE_DATE , TRANSLATE(HIRE_DATE,'#1234567890-','#') FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'#1234567890-','#')                                                                                                                                                       
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87 JUL                                                                                                                                                                                           
+21-SEP-89 SEP                                                                                                                                                                                           
+13-JAN-93 JAN                                                                                                                                                                                           
+03-JAN-90 JAN                                                                                                                                                                                           
+21-MAY-91 MAY                                                                                                                                                                                           
+07-FEB-99 FEB                                                                                                                                                                                           
+16-NOV-99 NOV                                                                                                                                                                                           
+17-OCT-95 OCT                                                                                                                                                                                           
+29-JAN-97 JAN                                                                                                                                                                                           
+15-MAR-98 MAR                                                                                                                                                                                           
+09-JUL-98 JUL                                                                                                                                                                                           
+29-JAN-00 JAN                                                                                                                                                                                           
+11-MAY-96 MAY                                                                                                                                                                                           
+24-MAR-98 MAR                                                                                                                                                                                           
+24-MAY-99 MAY                                                                                                                                                                                           
+17-SEP-87 SEP                                                                                                                                                                                           
+17-FEB-96 FEB                                                                                                                                                                                           
+17-AUG-97 AUG                                                                                                                                                                                           
+07-JUN-94 JUN                                                                                                                                                                                           
+07-JUN-94 JUN                                                                                                                                                                                           
+
+20 rows selected.
+
+SQL> REM 4 1787
+SQL> 
+SQL> SELECT HIRE_DATE , TRANSLATE(HIRE_DATE,'#QWERTYUIOPASDFGHJKLZXCVBNM-','#') FROM EMPLOYEES;
+
+HIRE_DATE TRANSLATE(HIRE_DATE,'#QWERTYUIOPASDFGHJKLZXCVBNM-','#')                                                                                                                                       
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87 1787                                                                                                                                                                                          
+21-SEP-89 2189                                                                                                                                                                                          
+13-JAN-93 1393                                                                                                                                                                                          
+03-JAN-90 0390                                                                                                                                                                                          
+21-MAY-91 2191                                                                                                                                                                                          
+07-FEB-99 0799                                                                                                                                                                                          
+16-NOV-99 1699                                                                                                                                                                                          
+17-OCT-95 1795                                                                                                                                                                                          
+29-JAN-97 2997                                                                                                                                                                                          
+15-MAR-98 1598                                                                                                                                                                                          
+09-JUL-98 0998                                                                                                                                                                                          
+29-JAN-00 2900                                                                                                                                                                                          
+11-MAY-96 1196                                                                                                                                                                                          
+24-MAR-98 2498                                                                                                                                                                                          
+24-MAY-99 2499                                                                                                                                                                                          
+17-SEP-87 1787                                                                                                                                                                                          
+17-FEB-96 1796                                                                                                                                                                                          
+17-AUG-97 1797                                                                                                                                                                                          
+07-JUN-94 0794                                                                                                                                                                                          
+07-JUN-94 0794                                                                                                                                                                                          
+
+20 rows selected.
+
+SQL> REM 5 jul
+SQL> 
+SQL> SELECT HIRE_DATE , LOWER(TRANSLATE(HIRE_DATE,'#1234567890-','#')) FROM EMPLOYEES;
+
+HIRE_DATE LOWER(TRANSLATE(HIRE_DATE,'#1234567890-','#'))                                                                                                                                                
+--------- ------------------------------------------------------------------------                                                                                                                      
+17-JUL-87 jul                                                                                                                                                                                           
+21-SEP-89 sep                                                                                                                                                                                           
+13-JAN-93 jan                                                                                                                                                                                           
+03-JAN-90 jan                                                                                                                                                                                           
+21-MAY-91 may                                                                                                                                                                                           
+07-FEB-99 feb                                                                                                                                                                                           
+16-NOV-99 nov                                                                                                                                                                                           
+17-OCT-95 oct                                                                                                                                                                                           
+29-JAN-97 jan                                                                                                                                                                                           
+15-MAR-98 mar                                                                                                                                                                                           
+09-JUL-98 jul                                                                                                                                                                                           
+29-JAN-00 jan                                                                                                                                                                                           
+11-MAY-96 may                                                                                                                                                                                           
+24-MAR-98 mar                                                                                                                                                                                           
+24-MAY-99 may                                                                                                                                                                                           
+17-SEP-87 sep                                                                                                                                                                                           
+17-FEB-96 feb                                                                                                                                                                                           
+17-AUG-97 aug                                                                                                                                                                                           
+07-JUN-94 jun                                                                                                                                                                                           
+07-JUN-94 jun                                                                                                                                                                                           
+
+20 rows selected.
+
+SQL> SPOOL OFF

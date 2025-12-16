@@ -1,0 +1,834 @@
+SQL> 
+SQL> REM 1 17
+SQL> REM 2 87
+SQL> REM 3 JUL
+SQL> REM 4 1787
+SQL> REM 5 87Jul17
+SQL> 
+SQL> 
+SQL> SELECT HIRE_DATE , SUBSTR(HIRE_DATE , 1, 2) FROM EMPLOYEES;
+
+HIRE_DATE SUBSTR(H                                                                                                                                                                                      
+--------- --------                                                                                                                                                                                      
+17-JUL-87 17                                                                                                                                                                                            
+21-SEP-89 21                                                                                                                                                                                            
+13-JAN-93 13                                                                                                                                                                                            
+03-JAN-90 03                                                                                                                                                                                            
+21-MAY-91 21                                                                                                                                                                                            
+07-FEB-99 07                                                                                                                                                                                            
+16-NOV-99 16                                                                                                                                                                                            
+17-OCT-95 17                                                                                                                                                                                            
+29-JAN-97 29                                                                                                                                                                                            
+15-MAR-98 15                                                                                                                                                                                            
+09-JUL-98 09                                                                                                                                                                                            
+29-JAN-00 29                                                                                                                                                                                            
+11-MAY-96 11                                                                                                                                                                                            
+24-MAR-98 24                                                                                                                                                                                            
+24-MAY-99 24                                                                                                                                                                                            
+17-SEP-87 17                                                                                                                                                                                            
+17-FEB-96 17                                                                                                                                                                                            
+17-AUG-97 17                                                                                                                                                                                            
+07-JUN-94 07                                                                                                                                                                                            
+07-JUN-94 07                                                                                                                                                                                            
+
+20 rows selected.
+
+SQL> REM 2 87
+SQL> 
+SQL> SELECT HIRE_DATE , SUBSTR(HIRE_DATE , -2) FROM EMPLOYEES;
+
+HIRE_DATE SUBSTR(H                                                                                                                                                                                      
+--------- --------                                                                                                                                                                                      
+17-JUL-87 87                                                                                                                                                                                            
+21-SEP-89 89                                                                                                                                                                                            
+13-JAN-93 93                                                                                                                                                                                            
+03-JAN-90 90                                                                                                                                                                                            
+21-MAY-91 91                                                                                                                                                                                            
+07-FEB-99 99                                                                                                                                                                                            
+16-NOV-99 99                                                                                                                                                                                            
+17-OCT-95 95                                                                                                                                                                                            
+29-JAN-97 97                                                                                                                                                                                            
+15-MAR-98 98                                                                                                                                                                                            
+09-JUL-98 98                                                                                                                                                                                            
+29-JAN-00 00                                                                                                                                                                                            
+11-MAY-96 96                                                                                                                                                                                            
+24-MAR-98 98                                                                                                                                                                                            
+24-MAY-99 99                                                                                                                                                                                            
+17-SEP-87 87                                                                                                                                                                                            
+17-FEB-96 96                                                                                                                                                                                            
+17-AUG-97 97                                                                                                                                                                                            
+07-JUN-94 94                                                                                                                                                                                            
+07-JUN-94 94                                                                                                                                                                                            
+
+20 rows selected.
+
+SQL> REM 3 JUL
+SQL> 
+SQL> SELECT HIRE_DATE , SUBSTR(HIRE_DATE , 4,3) FROM EMPLOYEES;
+
+HIRE_DATE SUBSTR(HIRE_                                                                                                                                                                                  
+--------- ------------                                                                                                                                                                                  
+17-JUL-87 JUL                                                                                                                                                                                           
+21-SEP-89 SEP                                                                                                                                                                                           
+13-JAN-93 JAN                                                                                                                                                                                           
+03-JAN-90 JAN                                                                                                                                                                                           
+21-MAY-91 MAY                                                                                                                                                                                           
+07-FEB-99 FEB                                                                                                                                                                                           
+16-NOV-99 NOV                                                                                                                                                                                           
+17-OCT-95 OCT                                                                                                                                                                                           
+29-JAN-97 JAN                                                                                                                                                                                           
+15-MAR-98 MAR                                                                                                                                                                                           
+09-JUL-98 JUL                                                                                                                                                                                           
+29-JAN-00 JAN                                                                                                                                                                                           
+11-MAY-96 MAY                                                                                                                                                                                           
+24-MAR-98 MAR                                                                                                                                                                                           
+24-MAY-99 MAY                                                                                                                                                                                           
+17-SEP-87 SEP                                                                                                                                                                                           
+17-FEB-96 FEB                                                                                                                                                                                           
+17-AUG-97 AUG                                                                                                                                                                                           
+07-JUN-94 JUN                                                                                                                                                                                           
+07-JUN-94 JUN                                                                                                                                                                                           
+
+20 rows selected.
+
+SQL> REM 4 1787
+SQL> 
+SQL> SELECT HIRE_DATE , SUBSTR(HIRE_DATE , 1,2) || SUBSTR(HIRE_DATE,-2) FROM EMPLOYEES;
+
+HIRE_DATE SUBSTR(HIRE_DATE                                                                                                                                                                              
+--------- ----------------                                                                                                                                                                              
+17-JUL-87 1787                                                                                                                                                                                          
+21-SEP-89 2189                                                                                                                                                                                          
+13-JAN-93 1393                                                                                                                                                                                          
+03-JAN-90 0390                                                                                                                                                                                          
+21-MAY-91 2191                                                                                                                                                                                          
+07-FEB-99 0799                                                                                                                                                                                          
+16-NOV-99 1699                                                                                                                                                                                          
+17-OCT-95 1795                                                                                                                                                                                          
+29-JAN-97 2997                                                                                                                                                                                          
+15-MAR-98 1598                                                                                                                                                                                          
+09-JUL-98 0998                                                                                                                                                                                          
+29-JAN-00 2900                                                                                                                                                                                          
+11-MAY-96 1196                                                                                                                                                                                          
+24-MAR-98 2498                                                                                                                                                                                          
+24-MAY-99 2499                                                                                                                                                                                          
+17-SEP-87 1787                                                                                                                                                                                          
+17-FEB-96 1796                                                                                                                                                                                          
+17-AUG-97 1797                                                                                                                                                                                          
+07-JUN-94 0794                                                                                                                                                                                          
+07-JUN-94 0794                                                                                                                                                                                          
+
+20 rows selected.
+
+SQL> REM 5 87Jul17
+SQL> 
+SQL> SELECT HIRE_DATE , SUBSTR(HIRE_DATE , -2) || SUBSTR(HIRE_dATE,4,3) || SUBSTR(HIRE_DATE,1,2) FROM EMPLOYEES;
+
+HIRE_DATE SUBSTR(HIRE_DATE,-2)||SUBSTR                                                                                                                                                                  
+--------- ----------------------------                                                                                                                                                                  
+17-JUL-87 87JUL17                                                                                                                                                                                       
+21-SEP-89 89SEP21                                                                                                                                                                                       
+13-JAN-93 93JAN13                                                                                                                                                                                       
+03-JAN-90 90JAN03                                                                                                                                                                                       
+21-MAY-91 91MAY21                                                                                                                                                                                       
+07-FEB-99 99FEB07                                                                                                                                                                                       
+16-NOV-99 99NOV16                                                                                                                                                                                       
+17-OCT-95 95OCT17                                                                                                                                                                                       
+29-JAN-97 97JAN29                                                                                                                                                                                       
+15-MAR-98 98MAR15                                                                                                                                                                                       
+09-JUL-98 98JUL09                                                                                                                                                                                       
+29-JAN-00 00JAN29                                                                                                                                                                                       
+11-MAY-96 96MAY11                                                                                                                                                                                       
+24-MAR-98 98MAR24                                                                                                                                                                                       
+24-MAY-99 99MAY24                                                                                                                                                                                       
+17-SEP-87 87SEP17                                                                                                                                                                                       
+17-FEB-96 96FEB17                                                                                                                                                                                       
+17-AUG-97 97AUG17                                                                                                                                                                                       
+07-JUN-94 94JUN07                                                                                                                                                                                       
+07-JUN-94 94JUN07                                                                                                                                                                                       
+
+20 rows selected.
+
+SQL> SELECT HIRE_DATE , SUBSTR(HIRE_DATE , -2) || INITCAP(SUBSTR(HIRE_dATE,4,3)) || SUBSTR(HIRE_DATE,1,2) FROM EMPLOYEES;
+
+HIRE_DATE SUBSTR(HIRE_DATE,-2)||INITCA                                                                                                                                                                  
+--------- ----------------------------                                                                                                                                                                  
+17-JUL-87 87Jul17                                                                                                                                                                                       
+21-SEP-89 89Sep21                                                                                                                                                                                       
+13-JAN-93 93Jan13                                                                                                                                                                                       
+03-JAN-90 90Jan03                                                                                                                                                                                       
+21-MAY-91 91May21                                                                                                                                                                                       
+07-FEB-99 99Feb07                                                                                                                                                                                       
+16-NOV-99 99Nov16                                                                                                                                                                                       
+17-OCT-95 95Oct17                                                                                                                                                                                       
+29-JAN-97 97Jan29                                                                                                                                                                                       
+15-MAR-98 98Mar15                                                                                                                                                                                       
+09-JUL-98 98Jul09                                                                                                                                                                                       
+29-JAN-00 00Jan29                                                                                                                                                                                       
+11-MAY-96 96May11                                                                                                                                                                                       
+24-MAR-98 98Mar24                                                                                                                                                                                       
+24-MAY-99 99May24                                                                                                                                                                                       
+17-SEP-87 87Sep17                                                                                                                                                                                       
+17-FEB-96 96Feb17                                                                                                                                                                                       
+17-AUG-97 97Aug17                                                                                                                                                                                       
+07-JUN-94 94Jun07                                                                                                                                                                                       
+07-JUN-94 94Jun07                                                                                                                                                                                       
+
+20 rows selected.
+
+SQL> REM INSTR : TO FIND POSITION OF CHARACTER/WORD WITHIN WORD/SENTENCE
+SQL> 
+SQL> SELECT INSTR('NEELKAMAL','L') FROM DUAL;
+
+INSTR('NEELKAMAL','L')                                                                                                                                                                                  
+----------------------                                                                                                                                                                                  
+                     4                                                                                                                                                                                  
+
+SQL> SELECT INSTR('NEELKAMAL','L',1) FROM DUAL;
+
+INSTR('NEELKAMAL','L',1)                                                                                                                                                                                
+------------------------                                                                                                                                                                                
+                       4                                                                                                                                                                                
+
+SQL> SELECT INSTR('NEELKAMAL','L',4) FROM DUAL;
+
+INSTR('NEELKAMAL','L',4)                                                                                                                                                                                
+------------------------                                                                                                                                                                                
+                       4                                                                                                                                                                                
+
+SQL> SELECT INSTR('NEELKAMAL','L',5) FROM DUAL;
+
+INSTR('NEELKAMAL','L',5)                                                                                                                                                                                
+------------------------                                                                                                                                                                                
+                       9                                                                                                                                                                                
+
+SQL> SELECT INSTR('NEELKAMAL','L',-1) FROM DUAL;
+
+INSTR('NEELKAMAL','L',-1)                                                                                                                                                                               
+-------------------------                                                                                                                                                                               
+                        9                                                                                                                                                                               
+
+SQL> SELECT INSTR('NEELKAMAL','L',-2) FROM DUAL;
+
+INSTR('NEELKAMAL','L',-2)                                                                                                                                                                               
+-------------------------                                                                                                                                                                               
+                        4                                                                                                                                                                               
+
+SQL> SELECT INSTR('NEELKAMAL','L',-6) FROM DUAL;
+
+INSTR('NEELKAMAL','L',-6)                                                                                                                                                                               
+-------------------------                                                                                                                                                                               
+                        4                                                                                                                                                                               
+
+SQL> SELECT INSTR('NEELKAMAL','L',-7) FROM DUAL;
+
+INSTR('NEELKAMAL','L',-7)                                                                                                                                                                               
+-------------------------                                                                                                                                                                               
+                        0                                                                                                                                                                               
+
+SQL> SELECT INSTR('NEELKAMAL','X') FROM DUAL;
+
+INSTR('NEELKAMAL','X')                                                                                                                                                                                  
+----------------------                                                                                                                                                                                  
+                     0                                                                                                                                                                                  
+
+SQL> SELECT INSTR('NEELKAMAL','L' , 3, 2) FROM DUAL;
+
+INSTR('NEELKAMAL','L',3,2)                                                                                                                                                                              
+--------------------------                                                                                                                                                                              
+                         9                                                                                                                                                                              
+
+SQL> SELECT INSTR('NEELKAMAL','L' , -3, 2) FROM DUAL;
+
+INSTR('NEELKAMAL','L',-3,2)                                                                                                                                                                             
+---------------------------                                                                                                                                                                             
+                          0                                                                                                                                                                             
+
+SQL> SELECT INSTR('NEELKAMAL','KAMAL') FROM DUAL;
+
+INSTR('NEELKAMAL','KAMAL')                                                                                                                                                                              
+--------------------------                                                                                                                                                                              
+                         5                                                                                                                                                                              
+
+SQL> SELECT INSTR('NEELKAMAL','AMAL') FROM DUAL;
+
+INSTR('NEELKAMAL','AMAL')                                                                                                                                                                               
+-------------------------                                                                                                                                                                               
+                        6                                                                                                                                                                               
+
+SQL> SELECT INSTR('NEE_KAMAL','L') FROM DUAL;
+
+INSTR('NEE_KAMAL','L')                                                                                                                                                                                  
+----------------------                                                                                                                                                                                  
+                     9                                                                                                                                                                                  
+
+SQL> SELECT INSTR('NEE_KAMAL','l') FROM DUAL;
+
+INSTR('NEE_KAMAL','L')                                                                                                                                                                                  
+----------------------                                                                                                                                                                                  
+                     0                                                                                                                                                                                  
+
+SQL> SELECT INSTR('NEELKAMAL','l') FROM DUAL;
+
+INSTR('NEELKAMAL','L')                                                                                                                                                                                  
+----------------------                                                                                                                                                                                  
+                     0                                                                                                                                                                                  
+
+SQL> SELECT INSTR('NEELKAMAL','KAMAL',-1) FROM DUAL;
+
+INSTR('NEELKAMAL','KAMAL',-1)                                                                                                                                                                           
+-----------------------------                                                                                                                                                                           
+                            5                                                                                                                                                                           
+
+SQL> SELECT INSTR('NEELKAMAL','KAMAL',-5) FROM DUAL;
+
+INSTR('NEELKAMAL','KAMAL',-5)                                                                                                                                                                           
+-----------------------------                                                                                                                                                                           
+                            5                                                                                                                                                                           
+
+SQL> SELECT INSTR('NEELKAMAL','KAMAL',-6) FROM DUAL;
+
+INSTR('NEELKAMAL','KAMAL',-6)                                                                                                                                                                           
+-----------------------------                                                                                                                                                                           
+                            0                                                                                                                                                                           
+
+SQL> REM DISPLAY THOSE WHO WERE HIRED IN YEAR 98
+SQL> 
+SQL> SELECT HIRE_DATE FROM EMPLOYEES LIKE HIRE_dATE LIKE '%98';
+SELECT HIRE_DATE FROM EMPLOYEES LIKE HIRE_dATE LIKE '%98'
+                                *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> SELECT HIRE_DATE FROM EMPLOYEES WHERE HIRE_dATE LIKE '%98';
+
+HIRE_DATE                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+15-MAR-98                                                                                                                                                                                               
+09-JUL-98                                                                                                                                                                                               
+24-MAR-98                                                                                                                                                                                               
+
+SQL> SELECT HIRE_DATE FROM EMPLOYEES WHERE SUBSTR(HIRE_DATE ,-2) = 98;
+
+HIRE_DATE                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+15-MAR-98                                                                                                                                                                                               
+09-JUL-98                                                                                                                                                                                               
+24-MAR-98                                                                                                                                                                                               
+
+SQL> SELECT HIRE_DATE FROM EMPLOYEES WHERE SUBSTR(HIRE_DATE , 8) = 98;
+
+HIRE_DATE                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+15-MAR-98                                                                                                                                                                                               
+09-JUL-98                                                                                                                                                                                               
+24-MAR-98                                                                                                                                                                                               
+
+SQL> SELECT HIRE_DATE FROM EMPLOYEES WHERE INSTR(HIRE_DATE ,98) = 8;
+
+HIRE_DATE                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+15-MAR-98                                                                                                                                                                                               
+09-JUL-98                                                                                                                                                                                               
+24-MAR-98                                                                                                                                                                                               
+
+SQL> SELECT HIRE_DATE FROM EMPLOYEES WHERE INSTR(HIRE_DATE ,98) > 0;
+
+HIRE_DATE                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+15-MAR-98                                                                                                                                                                                               
+09-JUL-98                                                                                                                                                                                               
+24-MAR-98                                                                                                                                                                                               
+
+SQL> SELECT HIRE_DATE FROM EMPLOYEES WHERE INSTR(HIRE_DATE ,98) <> 0;
+
+HIRE_DATE                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+15-MAR-98                                                                                                                                                                                               
+09-JUL-98                                                                                                                                                                                               
+24-MAR-98                                                                                                                                                                                               
+
+SQL> REM DISPLAY THOSE WHOSE LAST_NAME SPELLING CONTAINS 'o'
+SQL> 
+SQL> SELECT LAST_NAME FROM EMPLOYEES WHERE INSTR(LAST_NAME ,'o') > 0;
+
+LAST_NAME                                                                                                                                                                                               
+---------------                                                                                                                                                                                         
+Kochhar                                                                                                                                                                                                 
+Hunold                                                                                                                                                                                                  
+Lorentz                                                                                                                                                                                                 
+Mourgos                                                                                                                                                                                                 
+Matos                                                                                                                                                                                                   
+Zlotkey                                                                                                                                                                                                 
+Taylor                                                                                                                                                                                                  
+
+7 rows selected.
+
+SQL> REM CHARACTER FUNCTIONS : UPPER LOWER INITCAP CONCAT LPAD RPAD LTRIM RTRIM TRIM LENGTH TRANSLATE REPLACE SUBSTR INSTR
+SQL> 
+SQL> SELECT * FROM EMPLOYEES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        100 Steven          King            SKING      515.123.4567         17-JUL-87 AD_PRES         24000                                      90                                                     
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-89 AD_VP           17000                       100            90                                                     
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-93 AD_VP           17000                       100            90                                                     
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-90 IT_PROG          9000                       102            60                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas                     650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-94 AC_MGR          12000                       101           110                                                     
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110                                                     
+
+20 rows selected.
+
+SQL> REM 1 DISPLAY THOSE WHO WERE HIRED IN MAY MONTH OF ANY YEAR
+SQL> 
+SQL> REM 2 DISPLAY THOSE PHONE_NUMBER WHICH HAS 3 TIMES . (DOT)
+SQL> 
+SQL> 
+SQL> 
+SQL> REM 1 DISPLAY THOSE WHO WERE HIRED IN MAY MONTH OF ANY YEAR
+SQL> 
+SQL> SELECT HIRE_DATE FROM EMPLOYEES WHERE INSTR(HIRE_dATE,'MAY') > 0;
+
+HIRE_DATE                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+21-MAY-91                                                                                                                                                                                               
+11-MAY-96                                                                                                                                                                                               
+24-MAY-99                                                                                                                                                                                               
+
+SQL> REM 2 DISPLAY THOSE PHONE_NUMBER WHICH HAS 3 TIMES . (DOT)
+SQL> 
+SQL> SELECT PHONE_NUMBER FROM EMPLOYEES WHERE INSTR(PHONE_NUMBER,'.',1,3) FROM EMPLOYEES;
+SELECT PHONE_NUMBER FROM EMPLOYEES WHERE INSTR(PHONE_NUMBER,'.',1,3) FROM EMPLOYEES
+                                                                     *
+ERROR at line 1:
+ORA-00920: invalid relational operator 
+
+
+SQL> SELECT PHONE_NUMBER FROM EMPLOYEES WHERE INSTR(PHONE_NUMBER,'.',1,3) > 0;
+
+PHONE_NUMBER                                                                                                                                                                                            
+--------------------                                                                                                                                                                                    
+011.44.1344.429018                                                                                                                                                                                      
+011.44.1644.429267                                                                                                                                                                                      
+011.44.1644.429265                                                                                                                                                                                      
+011.44.1644.429263                                                                                                                                                                                      
+
+SQL> REM NUMBER FUNCTIONS :
+SQL> 
+SQL> REM NUMBER FUNCTIONS : POWER SQRT   MOD   FLOOR CEIL    TRUNC ROUND
+SQL> 
+SQL> 
+SQL> REM POWER : IT TAKES TWO ARGUMENTS.
+SQL> 
+SQL> REM IF SECOND ARGUMENT IS POSITIVE INTEGER, IT RETURNS RAISED TO VALUE.
+SQL> 
+SQL> REM IF SECOND ARGUMENT IS FRACTIONAL/DECIMAL, IT RETURNS ROOT VALUE.
+SQL> 
+SQL> 
+SQL> SELECT POWER(25,2) FROM DUAL;
+
+POWER(25,2)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+        625                                                                                                                                                                                             
+
+SQL> SELECT POWER(25,1/2) FROM DUAL;
+
+POWER(25,1/2)                                                                                                                                                                                           
+-------------                                                                                                                                                                                           
+            5                                                                                                                                                                                           
+
+SQL> SELECT POWER(25,.5) FROM DUAL;
+
+POWER(25,.5)                                                                                                                                                                                            
+------------                                                                                                                                                                                            
+           5                                                                                                                                                                                            
+
+SQL> SELECT POWER(5.23,2) FROM DUAL;
+
+POWER(5.23,2)                                                                                                                                                                                           
+-------------                                                                                                                                                                                           
+      27.3529                                                                                                                                                                                           
+
+SQL> SELECT POWER(5.23,2.56) FROM DUAL;
+
+POWER(5.23,2.56)                                                                                                                                                                                        
+----------------                                                                                                                                                                                        
+      69.0819079                                                                                                                                                                                        
+
+SQL> REM IF SECOND ARGUMENT IS LESS THAN 1, IT WILL RETURN ROOT VALUE.
+SQL> 
+SQL> SELECT POWER(2,3) , POWER(27,1/3) FROM DUAL;
+
+POWER(2,3) POWER(27,1/3)                                                                                                                                                                                
+---------- -------------                                                                                                                                                                                
+         8             3                                                                                                                                                                                
+
+SQL> 
+SQL> 
+SQL> SELECT POWER(POWER(3,4),.5) FROM DUAL;
+
+POWER(POWER(3,4),.5)                                                                                                                                                                                    
+--------------------                                                                                                                                                                                    
+                   9                                                                                                                                                                                    
+
+SQL> REM SQRT : IT IS USED TO FIND SQUARE ROOT OF POSITIVE NUMBER.
+SQL> 
+SQL> SELECT POWER(-5,2) FROM DUAL;
+
+POWER(-5,2)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+         25                                                                                                                                                                                             
+
+SQL> SELECT POWER(-5,3) FROM DUAL;
+
+POWER(-5,3)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+       -125                                                                                                                                                                                             
+
+SQL> REM SQRT : IT IS USED TO FIND SQUARE ROOT OF POSITIVE NUMBER.
+SQL> 
+SQL> SELECT SQRT(144) FROM DUAL;
+
+ SQRT(144)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+        12                                                                                                                                                                                              
+
+SQL> SELECT SQRT(729) FROM DUAL;
+
+ SQRT(729)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+        27                                                                                                                                                                                              
+
+SQL> SELECT SQRT(324) FROM DUAL;
+
+ SQRT(324)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+        18                                                                                                                                                                                              
+
+SQL> SELECT SQRT(325) FROM DUAL;
+
+ SQRT(325)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+18.0277564                                                                                                                                                                                              
+
+SQL> SELECT * FROM EMPLOYEES OFFSET POWER(169,1/2) ROWS;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-94 AC_MGR          12000                       101           110                                                     
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110                                                     
+
+8 rows selected.
+
+SQL> SELECT POWER(169) FROM DUAL;
+SELECT POWER(169) FROM DUAL
+       *
+ERROR at line 1:
+ORA-00909: invalid number of arguments 
+
+
+SQL> SELECT POWER(169,1/2) FROM DUAL;
+
+POWER(169,1/2)                                                                                                                                                                                          
+--------------                                                                                                                                                                                          
+            13                                                                                                                                                                                          
+
+SQL> SELECT * FROM EMPLOYEES OFFSET SQRT(169) ROWS;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-94 AC_MGR          12000                       101           110                                                     
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110                                                     
+
+7 rows selected.
+
+SQL> SELECT POWER(SQRT(16),SQRT(9)) FROM DUAL;
+
+POWER(SQRT(16),SQRT(9))                                                                                                                                                                                 
+-----------------------                                                                                                                                                                                 
+                     64                                                                                                                                                                                 
+
+SQL> REM MOD : IT IS USED TO FIND MODULO/REMAINDER.
+SQL> 
+SQL> SELECT MOD(10,3) FROM DUAL;
+
+ MOD(10,3)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         1                                                                                                                                                                                              
+
+SQL> SELECT MOD(10,4) FROM DUAL;
+
+ MOD(10,4)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         2                                                                                                                                                                                              
+
+SQL> SELECT MOD(10,2) FROM DUAL;
+
+ MOD(10,2)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         0                                                                                                                                                                                              
+
+SQL> SELECT MOD(10,-3) FROM DUAL;
+
+MOD(10,-3)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         1                                                                                                                                                                                              
+
+SQL> SELECT MOD(-10,-3) FROM DUAL;
+
+MOD(-10,-3)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+         -1                                                                                                                                                                                             
+
+SQL> SELECT MOD(-10,3) FROM DUAL;
+
+MOD(-10,3)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+        -1                                                                                                                                                                                              
+
+SQL> SELECT MOD(-10.45,3) FROM DUAL;
+
+MOD(-10.45,3)                                                                                                                                                                                           
+-------------                                                                                                                                                                                           
+        -1.45                                                                                                                                                                                           
+
+SQL> SELECT MOD(-10.45,3.876) FROM DUAL;
+
+MOD(-10.45,3.876)                                                                                                                                                                                       
+-----------------                                                                                                                                                                                       
+           -2.698                                                                                                                                                                                       
+
+SQL> REM DISPLAY ONLY THOSE FIRST_NAME WHICH HAS EVEN LENGTH.
+SQL> 
+SQL> SELECT FIRST_NAME FROM EMPLOYEES WHERE MOD(LENGTH(FIRST_NAME),2) = 0;
+
+FIRST_NAME                                                                                                                                                                                              
+---------------                                                                                                                                                                                         
+Steven                                                                                                                                                                                                  
+Trenna                                                                                                                                                                                                  
+Curtis                                                                                                                                                                                                  
+Jonathon                                                                                                                                                                                                
+Kimerely                                                                                                                                                                                                
+Jennifer                                                                                                                                                                                                
+
+6 rows selected.
+
+SQL> REM FLOOR , CEIL :
+SQL> 
+SQL> 
+SQL> REM FLOOR : IT MAY RETURN SAME INTEGER OR PREVIOUS LOWER INTEGER.
+SQL> 
+SQL> REM CEIL : IT MAY RETURN SAME INTEGER OR NEXT HIGHER INTEGER.
+SQL> 
+SQL> 
+SQL> 
+SQL> SELECT FLOOR(4) , CEIL(4) FROM DUAL;
+
+  FLOOR(4)    CEIL(4)                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         4          4                                                                                                                                                                                   
+
+SQL> SELECT FLOOR(4.00000000000000000000000000000001) , CEIL(4.00000000000000000000000000000000001) FROM DUAL;
+
+FLOOR(4.00000000000000000000000000000001) CEIL(4.00000000000000000000000000000000001)                                                                                                                   
+----------------------------------------- -------------------------------------------                                                                                                                   
+                                        4                                           5                                                                                                                   
+
+SQL> SELECT FLOOR(4.999999999999999999999999999999999) , CEIL(4.999999999999999999999999999999999999) FROM DUAL;
+
+FLOOR(4.999999999999999999999999999999999) CEIL(4.999999999999999999999999999999999999)                                                                                                                 
+------------------------------------------ --------------------------------------------                                                                                                                 
+                                         4                                            5                                                                                                                 
+
+SQL> SELECT FLOOR(-2.4) , CEIL(-2.4) FROM DUAL;
+
+FLOOR(-2.4) CEIL(-2.4)                                                                                                                                                                                  
+----------- ----------                                                                                                                                                                                  
+         -3         -2                                                                                                                                                                                  
+
+SQL> SELECT POWER(CEIL(2.9),FLOOR(2.1)) FROM DUAL;
+
+POWER(CEIL(2.9),FLOOR(2.1))                                                                                                                                                                             
+---------------------------                                                                                                                                                                             
+                          9                                                                                                                                                                             
+
+SQL> SELECT POWER(FLOOR(2.9),CEIL(2.1)) FROM DUAL;
+
+POWER(FLOOR(2.9),CEIL(2.1))                                                                                                                                                                             
+---------------------------                                                                                                                                                                             
+                          8                                                                                                                                                                             
+
+SQL> SELECT POWER(SQRT(36),MOD(13,5)) FROM DUAL;
+
+POWER(SQRT(36),MOD(13,5))                                                                                                                                                                               
+-------------------------                                                                                                                                                                               
+                      216                                                                                                                                                                               
+
+SQL> REM TRUNC : IT WILL REMOVE SOME DIGITS AFTER DECIMAL POINT AND ADDITIONALLY IT MAY REPLACE SOME DIGITS TO ZERO WHICH ARE PLACED BEFORE DECIMAL POINT.
+SQL> 
+SQL> 
+SQL> SELECT 6384.29 , TRUNC(6384.29) FROM DUAL;
+
+   6384.29 TRUNC(6384.29)                                                                                                                                                                               
+---------- --------------                                                                                                                                                                               
+   6384.29           6384                                                                                                                                                                               
+
+SQL> 
+SQL> SELECT 6384.29 , TRUNC(6384.29 , 0) FROM DUAL;
+
+   6384.29 TRUNC(6384.29,0)                                                                                                                                                                             
+---------- ----------------                                                                                                                                                                             
+   6384.29             6384                                                                                                                                                                             
+
+SQL> SELECT 6384.29 , TRUNC(6384.29 , 1) FROM DUAL;
+
+   6384.29 TRUNC(6384.29,1)                                                                                                                                                                             
+---------- ----------------                                                                                                                                                                             
+   6384.29           6384.2                                                                                                                                                                             
+
+SQL> SELECT 6384.29 , TRUNC(6384.29 , 2) FROM DUAL;
+
+   6384.29 TRUNC(6384.29,2)                                                                                                                                                                             
+---------- ----------------                                                                                                                                                                             
+   6384.29          6384.29                                                                                                                                                                             
+
+SQL> SELECT 6384.29 , TRUNC(6384.29 , 3) FROM DUAL;
+
+   6384.29 TRUNC(6384.29,3)                                                                                                                                                                             
+---------- ----------------                                                                                                                                                                             
+   6384.29          6384.29                                                                                                                                                                             
+
+SQL> SELECT 6384.29 , TRUNC(6384.29 , -1) FROM DUAL;
+
+   6384.29 TRUNC(6384.29,-1)                                                                                                                                                                            
+---------- -----------------                                                                                                                                                                            
+   6384.29              6380                                                                                                                                                                            
+
+SQL> SELECT 6384.29 , TRUNC(6384.29 , -2) FROM DUAL;
+
+   6384.29 TRUNC(6384.29,-2)                                                                                                                                                                            
+---------- -----------------                                                                                                                                                                            
+   6384.29              6300                                                                                                                                                                            
+
+SQL> SELECT 6384.29 , TRUNC(6384.29 , -3) FROM DUAL;
+
+   6384.29 TRUNC(6384.29,-3)                                                                                                                                                                            
+---------- -----------------                                                                                                                                                                            
+   6384.29              6000                                                                                                                                                                            
+
+SQL> SELECT 6384.29 , TRUNC(6384.29 , -4) FROM DUAL;
+
+   6384.29 TRUNC(6384.29,-4)                                                                                                                                                                            
+---------- -----------------                                                                                                                                                                            
+   6384.29                 0                                                                                                                                                                            
+
+SQL> 
+SQL> 
+SQL> REM ROUND :
+SQL> 
+SQL> REM NUMBER SYSTEM : DECIMAL
+SQL> 
+SQL> REM BASE VALUE : 10
+SQL> 
+SQL> REM AVAILABLE DIGITS :  0 1 2 3 4 5 6 7 8 9
+SQL> 
+SQL> REM 538 :
+SQL> 
+SQL> 
+SQL> REM FIRST HALF : 0 1 2 3 4
+SQL> 
+SQL> REM SECOND HALF : 5 6 7 8 9
+SQL> 
+SQL> 
+SQL> REM IF DIGIT TO BE COMPARED FALLS IN FIRST HALF, NO CHANGE IN PREVIOUS DIGIT
+SQL> 
+SQL> REM IF DIGIT TO BE COMPARED FALLS IN SECOND HALF, ADD 1 TO PREVIOUS DIGIT
+SQL> 
+SQL> 
+SQL> SELECT 6384.29 , ROUND(6384.29) FROM DUAL;
+
+   6384.29 ROUND(6384.29)                                                                                                                                                                               
+---------- --------------                                                                                                                                                                               
+   6384.29           6384                                                                                                                                                                               
+
+SQL> SELECT 6384.92 , ROUND(6384.92) FROM DUAL;
+
+   6384.92 ROUND(6384.92)                                                                                                                                                                               
+---------- --------------                                                                                                                                                                               
+   6384.92           6385                                                                                                                                                                               
+
+SQL> SELECT 6384.29 , ROUND(6384.29 , 0) FROM DUAL;
+
+   6384.29 ROUND(6384.29,0)                                                                                                                                                                             
+---------- ----------------                                                                                                                                                                             
+   6384.29             6384                                                                                                                                                                             
+
+SQL> SELECT 6384.29 , ROUND(6384.29 , 1) FROM DUAL;
+
+   6384.29 ROUND(6384.29,1)                                                                                                                                                                             
+---------- ----------------                                                                                                                                                                             
+   6384.29           6384.3                                                                                                                                                                             
+
+SQL> SELECT 6384.29 , ROUND(6384.29 , 2) FROM DUAL;
+
+   6384.29 ROUND(6384.29,2)                                                                                                                                                                             
+---------- ----------------                                                                                                                                                                             
+   6384.29          6384.29                                                                                                                                                                             
+
+SQL> SELECT 6384.29 , ROUND(6384.29 , -1) FROM DUAL;
+
+   6384.29 ROUND(6384.29,-1)                                                                                                                                                                            
+---------- -----------------                                                                                                                                                                            
+   6384.29              6380                                                                                                                                                                            
+
+SQL> SELECT 6384.29 , ROUND(6384.29 , -2) FROM DUAL;
+
+   6384.29 ROUND(6384.29,-2)                                                                                                                                                                            
+---------- -----------------                                                                                                                                                                            
+   6384.29              6400                                                                                                                                                                            
+
+SQL> SELECT 6384.29 , ROUND(6384.29 , -3) FROM DUAL;
+
+   6384.29 ROUND(6384.29,-3)                                                                                                                                                                            
+---------- -----------------                                                                                                                                                                            
+   6384.29              6000                                                                                                                                                                            
+
+SQL> SELECT 6384.29 , ROUND(6384.29 , -4) FROM DUAL;
+
+   6384.29 ROUND(6384.29,-4)                                                                                                                                                                            
+---------- -----------------                                                                                                                                                                            
+   6384.29             10000                                                                                                                                                                            
+
+SQL> SELECT POWER(ROUND(2.5),CEIL(2.5)) FROM DUAL;
+
+POWER(ROUND(2.5),CEIL(2.5))                                                                                                                                                                             
+---------------------------                                                                                                                                                                             
+                         27                                                                                                                                                                             
+
+SQL> SPOOL OFF

@@ -1,0 +1,10 @@
+DECLARE
+	num NUMBER(5) := &Number;
+BEGIN
+	IF MOD(num,2) = 0 THEN 
+		DBMS_OUTPUT.PUT_LINE('EVEN');
+	ELSE
+		DBMS_OUTPUT.PUT_LINE('ODD');
+	END IF;
+END;
+/

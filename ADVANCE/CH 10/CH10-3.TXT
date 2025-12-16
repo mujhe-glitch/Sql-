@@ -1,0 +1,594 @@
+SQL> 
+SQL> REM RELATION TYPES :
+SQL> 
+SQL> REM PARENT TABLE : THE TABLE WHICH HOLDS REFERRED PRIMARY KEY/REFERRED UNIQUE KEY IS CALLED PARENT TABLE.
+SQL> 
+SQL> REM CHILD TABLE : THE TABLE WHICH TAKE REFERENCE OF SAME OR OTHER TABLE COLUMN. (WHICH CONTAINS REFERENCES CONSTRAINT)
+SQL> 
+SQL> 
+SQL> REM RELATION TYPES : 1 DEFAULT/NO ACTION   2 CASCADE  3 SET NULL
+SQL> 
+SQL> REM RELATION TYPE MATTERS ONLY WHEN WE PERFORM DELETE OPERATION ON PARENT TABLE.
+SQL> 
+SQL> 
+SQL> REM RELATIONSHIP TYPE IS SPECIFIED IN CHILD TABLE AS A PART OF REFERENCES CONSTRAINT.
+SQL> 
+SQL> 
+SQL> 
+SQL> REM DEFAULT/NOACTION : IT WILL NOT ALLOW US TO DELETE PARENT ROW IF IT'S CORRESPONDING CHILD ROW EXIST.
+SQL> 
+SQL> REM CASCADE : IT WILL FIRST DELETE ALL CORRESPONDING CHILD ROWS AND THEN WILL DELETE PARENT ROW(S).
+SQL> 
+SQL> REM SET NULL : IT WILL FIRST UPDATE REFERENCE COLUMN OF CORRESPONDING CHILD ROWS WITH NULL, THEN IT WILL DELETE PARENT ROW(S).
+SQL> 
+SQL> 
+SQL> 
+SQL> DROP TABLE C1;
+
+Table dropped.
+
+SQL> DROP TABLE C2;
+
+Table dropped.
+
+SQL> DROP TABLE C3;
+
+Table dropped.
+
+SQL> DROP TABLE P1;
+
+Table dropped.
+
+SQL> DROP TABLE P2;
+
+Table dropped.
+
+SQL> DROP TABLE P3;
+
+Table dropped.
+
+SQL> CREATE TABLE P1 (NO NUMBER , NM VARCHAR(10));
+
+Table created.
+
+SQL> CREATE TABLE P2 (NO NUMBER , NM VARCHAR(10));
+
+Table created.
+
+SQL> CREATE TABLE P3 (NO NUMBER , NM VARCHAR(10));
+
+Table created.
+
+SQL> CREATE TABLE C1 (NO NUMBER , AMT NUMBER REFERENCES P1);
+CREATE TABLE C1 (NO NUMBER , AMT NUMBER REFERENCES P1)
+                                                   *
+ERROR at line 1:
+ORA-02268: referenced table does not have a primary key 
+
+
+SQL> DROP TABLE P1;
+
+Table dropped.
+
+SQL> DROP TABLE P2;
+
+Table dropped.
+
+SQL> DROP TABLE P3;
+
+Table dropped.
+
+SQL> CREATE TABLE P1 (NO NUMBER PRIMARY KEY, NM VARCHAR(10));
+
+Table created.
+
+SQL> CREATE TABLE P2 (NO NUMBER PRIMARY KEY, NM VARCHAR(10));
+
+Table created.
+
+SQL> CREATE TABLE P3 (NO NUMBER PRIMARY KEY, NM VARCHAR(10));
+
+Table created.
+
+SQL> CREATE TABLE C1 (NO NUMBER , AMT NUMBER REFERENCES P1);
+
+Table created.
+
+SQL> CREATE TABLE C2 (NO NUMBER , AMT NUMBER REFERENCES P2 ON DELETE CASCADE);
+
+Table created.
+
+SQL> CREATE TABLE C3 (NO NUMBER , AMT NUMBER REFERENCES P3 ON DELETE SET NULL);
+
+Table created.
+
+SQL> INSERT INTO P1 VALUES (1,'GANESH');
+
+1 row created.
+
+SQL> INSERT INTO P1 VALUES (2,'RIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO P1 VALUES (3,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO P2 SELECT * FROM P1;
+
+3 rows created.
+
+SQL> INSERT INTO P3 SELECT * FROM P1;
+
+3 rows created.
+
+SQL> INSERT INTO C1 VALUES (1,10000);
+INSERT INTO C1 VALUES (1,10000)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (SCOTT.SYS_C0056953) violated - parent key not found 
+
+
+SQL> DROP TABLE C1;
+
+Table dropped.
+
+SQL> DROP TABLE C2;
+
+Table dropped.
+
+SQL> DROP TABLE C3;
+
+Table dropped.
+
+SQL> CREATE TABLE C1 (NO NUMBER REFERENCES P1, AMT NUMBER);
+
+Table created.
+
+SQL> CREATE TABLE C2 (NO NUMBER REFERENCES P2 ON DELETE CASCADE, AMT NUMBER);
+
+Table created.
+
+SQL> CREATE TABLE C3 (NO NUMBER REFERENCES P3 ON DELETE SET NULL, AMT NUMBER);
+
+Table created.
+
+SQL> SELECT * FROM P1;
+
+        NO NM                                                                                                                                                                                           
+---------- ----------                                                                                                                                                                                   
+         1 GANESH                                                                                                                                                                                       
+         2 RIDDHI                                                                                                                                                                                       
+         3 SIDDHI                                                                                                                                                                                       
+
+SQL> SELECT * FROM P2;
+
+        NO NM                                                                                                                                                                                           
+---------- ----------                                                                                                                                                                                   
+         1 GANESH                                                                                                                                                                                       
+         2 RIDDHI                                                                                                                                                                                       
+         3 SIDDHI                                                                                                                                                                                       
+
+SQL> SELECT * FROM P3;
+
+        NO NM                                                                                                                                                                                           
+---------- ----------                                                                                                                                                                                   
+         1 GANESH                                                                                                                                                                                       
+         2 RIDDHI                                                                                                                                                                                       
+         3 SIDDHI                                                                                                                                                                                       
+
+SQL> INSERT INTO C1 VALUES (1,10000);
+
+1 row created.
+
+SQL> INSERT INTO C1 VALUES (2,20000);
+
+1 row created.
+
+SQL> INSERT INTO C1 VALUES (2,30000);
+
+1 row created.
+
+SQL> INSERT INTO C2 SELECT * FROM C1;
+
+3 rows created.
+
+SQL> INSERT INTO C3 SELECT * FROM C1;
+
+3 rows created.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> REM WE CAN GET CONSTRAINT INFO USING : 1 USER_CONSTRAINTS 2 USER_CONS_COLUMNS
+SQL> 
+SQL> DESC USER_CONSTRAINTS
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ OWNER                                                                                                                      VARCHAR2(128)
+ CONSTRAINT_NAME                                                                                                            VARCHAR2(128)
+ CONSTRAINT_TYPE                                                                                                            VARCHAR2(1)
+ TABLE_NAME                                                                                                                 VARCHAR2(128)
+ SEARCH_CONDITION                                                                                                           LONG
+ SEARCH_CONDITION_VC                                                                                                        VARCHAR2(4000)
+ R_OWNER                                                                                                                    VARCHAR2(128)
+ R_CONSTRAINT_NAME                                                                                                          VARCHAR2(128)
+ DELETE_RULE                                                                                                                VARCHAR2(9)
+ STATUS                                                                                                                     VARCHAR2(8)
+ DEFERRABLE                                                                                                                 VARCHAR2(14)
+ DEFERRED                                                                                                                   VARCHAR2(9)
+ VALIDATED                                                                                                                  VARCHAR2(13)
+ GENERATED                                                                                                                  VARCHAR2(14)
+ BAD                                                                                                                        VARCHAR2(3)
+ RELY                                                                                                                       VARCHAR2(4)
+ LAST_CHANGE                                                                                                                DATE
+ INDEX_OWNER                                                                                                                VARCHAR2(128)
+ INDEX_NAME                                                                                                                 VARCHAR2(128)
+ INVALID                                                                                                                    VARCHAR2(7)
+ VIEW_RELATED                                                                                                               VARCHAR2(14)
+ ORIGIN_CON_ID                                                                                                              NUMBER
+
+SQL> DESC USER_CONS_COLUMNS
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ OWNER                                                                                                             NOT NULL VARCHAR2(128)
+ CONSTRAINT_NAME                                                                                                   NOT NULL VARCHAR2(128)
+ TABLE_NAME                                                                                                        NOT NULL VARCHAR2(128)
+ COLUMN_NAME                                                                                                                VARCHAR2(4000)
+ POSITION                                                                                                                   NUMBER
+
+SQL> COL TABLE_NAME FORMAT A20
+SQL> COL COLUMN_NAME FORMAT A20
+SQL> COL COSTRAINT_NAME FORMAT A20
+SQL> COL R_COSTRAINT_NAME FORMAT A20
+SQL> 
+SQL> SELECT TABLE_NAME , COLUMN_NAME , CONSTRAINT_TYPE , CONSTRAINT_NAME , R_CONSTRAINT_NAME , DELETE_RULE FROM USER_CONSTRAINTS NATURAL JOIN USER_CONS_COLUMNS WHERE TABLE_NAME IN ('P1','C1');
+
+TABLE_NAME           COLUMN_NAME          C CONSTRAINT_NAME                                                                                                                                             
+-------------------- -------------------- - --------------------------------------------------------------------------------------------------------------------------------                            
+R_CONSTRAINT_NAME                                                                                                                DELETE_RU                                                              
+-------------------------------------------------------------------------------------------------------------------------------- ---------                                                              
+P1                   NO                   P SYS_C0056950                                                                                                                                                
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+C1                   NO                   R SYS_C0056956                                                                                                                                                
+SYS_C0056950                                                                                                                     NO ACTION                                                              
+                                                                                                                                                                                                        
+
+SQL> COL CONSTRAINT NAME FORMAT A20
+SP2-0158: unknown COLUMN option "NAME"
+SQL> 
+SQL> COL CONSTRAINT_NAME FORMAT A20
+SQL> 
+SQL> SELECT TABLE_NAME , COLUMN_NAME , CONSTRAINT_TYPE , CONSTRAINT_NAME , R_CONSTRAINT_NAME , DELETE_RULE FROM USER_CONSTRAINTS NATURAL JOIN USER_CONS_COLUMNS WHERE TABLE_NAME IN ('P1','C1');
+
+TABLE_NAME           COLUMN_NAME          C CONSTRAINT_NAME      R_CONSTRAINT_NAME                                                                                                                      
+-------------------- -------------------- - -------------------- --------------------------------------------------------------------------------------------------------------------------------       
+DELETE_RU                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+P1                   NO                   P SYS_C0056950                                                                                                                                                
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+C1                   NO                   R SYS_C0056956         SYS_C0056950                                                                                                                           
+NO ACTION                                                                                                                                                                                               
+                                                                                                                                                                                                        
+
+SQL> COL R_R_COSTRAINT_NAME FORMAT A20
+SQL> 
+SQL> SELECT TABLE_NAME , COLUMN_NAME , CONSTRAINT_TYPE , CONSTRAINT_NAME , R_CONSTRAINT_NAME , DELETE_RULE FROM USER_CONSTRAINTS NATURAL JOIN USER_CONS_COLUMNS WHERE TABLE_NAME IN ('P1','C1');
+
+TABLE_NAME           COLUMN_NAME          C CONSTRAINT_NAME      R_CONSTRAINT_NAME                                                                                                                      
+-------------------- -------------------- - -------------------- --------------------------------------------------------------------------------------------------------------------------------       
+DELETE_RU                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+P1                   NO                   P SYS_C0056950                                                                                                                                                
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+C1                   NO                   R SYS_C0056956         SYS_C0056950                                                                                                                           
+NO ACTION                                                                                                                                                                                               
+                                                                                                                                                                                                        
+
+SQL> COL R_COMSTRAINT_NAME FORMAT A20
+SQL> 
+SQL> SELECT TABLE_NAME , COLUMN_NAME , CONSTRAINT_TYPE , CONSTRAINT_NAME , R_CONSTRAINT_NAME , DELETE_RULE FROM USER_CONSTRAINTS NATURAL JOIN USER_CONS_COLUMNS WHERE TABLE_NAME IN ('P1','C1');
+
+TABLE_NAME           COLUMN_NAME          C CONSTRAINT_NAME      R_CONSTRAINT_NAME                                                                                                                      
+-------------------- -------------------- - -------------------- --------------------------------------------------------------------------------------------------------------------------------       
+DELETE_RU                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+P1                   NO                   P SYS_C0056950                                                                                                                                                
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+C1                   NO                   R SYS_C0056956         SYS_C0056950                                                                                                                           
+NO ACTION                                                                                                                                                                                               
+                                                                                                                                                                                                        
+
+SQL> COL R_CONSTRAINT_NAME FORMAT A20
+SQL> 
+SQL> SELECT TABLE_NAME , COLUMN_NAME , CONSTRAINT_TYPE , CONSTRAINT_NAME , R_CONSTRAINT_NAME , DELETE_RULE FROM USER_CONSTRAINTS NATURAL JOIN USER_CONS_COLUMNS WHERE TABLE_NAME IN ('P1','C1');
+
+TABLE_NAME           COLUMN_NAME          C CONSTRAINT_NAME      R_CONSTRAINT_NAME    DELETE_RU                                                                                                         
+-------------------- -------------------- - -------------------- -------------------- ---------                                                                                                         
+P1                   NO                   P SYS_C0056950                                                                                                                                                
+C1                   NO                   R SYS_C0056956         SYS_C0056950         NO ACTION                                                                                                         
+
+SQL> REM DEFAULT/NOACTION : IT WILL NOT ALLOW US TO DELETE PARENT ROW IF IT'S CORRESPONDING CHILD ROW EXIST.
+SQL> 
+SQL> SELECT * FROM P1;
+
+        NO NM                                                                                                                                                                                           
+---------- ----------                                                                                                                                                                                   
+         1 GANESH                                                                                                                                                                                       
+         2 RIDDHI                                                                                                                                                                                       
+         3 SIDDHI                                                                                                                                                                                       
+
+SQL> SELECT * FROM C1;
+
+        NO        AMT                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         1      10000                                                                                                                                                                                   
+         2      20000                                                                                                                                                                                   
+         2      30000                                                                                                                                                                                   
+
+SQL> DELETE P1 WHERE NO = 2;
+DELETE P1 WHERE NO = 2
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (SCOTT.SYS_C0056956) violated - child record found 
+
+
+SQL> REM CASCADE : IT WILL FIRST DELETE ALL CORRESPONDING CHILD ROWS AND THEN WILL DELETE PARENT ROW(S).
+SQL> 
+SQL> SELECT TABLE_NAME , COLUMN_NAME , CONSTRAINT_TYPE , CONSTRAINT_NAME , R_CONSTRAINT_NAME , DELETE_RULE FROM USER_CONSTRAINTS NATURAL JOIN USER_CONS_COLUMNS WHERE TABLE_NAME IN ('P2','C2');
+
+TABLE_NAME           COLUMN_NAME          C CONSTRAINT_NAME      R_CONSTRAINT_NAME    DELETE_RU                                                                                                         
+-------------------- -------------------- - -------------------- -------------------- ---------                                                                                                         
+P2                   NO                   P SYS_C0056951                                                                                                                                                
+C2                   NO                   R SYS_C0056957         SYS_C0056951         CASCADE                                                                                                           
+
+SQL> SELECT * FROM P2;
+
+        NO NM                                                                                                                                                                                           
+---------- ----------                                                                                                                                                                                   
+         1 GANESH                                                                                                                                                                                       
+         2 RIDDHI                                                                                                                                                                                       
+         3 SIDDHI                                                                                                                                                                                       
+
+SQL> SELECT * FROM C2;
+
+        NO        AMT                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         1      10000                                                                                                                                                                                   
+         2      20000                                                                                                                                                                                   
+         2      30000                                                                                                                                                                                   
+
+SQL> DELETE P2 WHERE NO = 2;
+
+1 row deleted.
+
+SQL> SELECT * FROM P2;
+
+        NO NM                                                                                                                                                                                           
+---------- ----------                                                                                                                                                                                   
+         1 GANESH                                                                                                                                                                                       
+         3 SIDDHI                                                                                                                                                                                       
+
+SQL> SELECT * FROM C2;
+
+        NO        AMT                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         1      10000                                                                                                                                                                                   
+
+SQL> REM SET NULL : IT WILL FIRST UPDATE REFERENCE COLUMN OF CORRESPONDING CHILD ROWS WITH NULL, THEN IT WILL DELETE PARENT ROW(S).
+SQL> 
+SQL> SELECT TABLE_NAME , COLUMN_NAME , CONSTRAINT_TYPE , CONSTRAINT_NAME , R_CONSTRAINT_NAME , DELETE_RULE FROM USER_CONSTRAINTS NATURAL JOIN USER_CONS_COLUMNS WHERE TABLE_NAME IN ('P3','C3');
+
+TABLE_NAME           COLUMN_NAME          C CONSTRAINT_NAME      R_CONSTRAINT_NAME    DELETE_RU                                                                                                         
+-------------------- -------------------- - -------------------- -------------------- ---------                                                                                                         
+P3                   NO                   P SYS_C0056952                                                                                                                                                
+C3                   NO                   R SYS_C0056958         SYS_C0056952         SET NULL                                                                                                          
+
+SQL> SELECT * FROM P3;
+
+        NO NM                                                                                                                                                                                           
+---------- ----------                                                                                                                                                                                   
+         1 GANESH                                                                                                                                                                                       
+         2 RIDDHI                                                                                                                                                                                       
+         3 SIDDHI                                                                                                                                                                                       
+
+SQL> SELECT * FROM C3;
+
+        NO        AMT                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         1      10000                                                                                                                                                                                   
+         2      20000                                                                                                                                                                                   
+         2      30000                                                                                                                                                                                   
+
+SQL> DELETE P3 WHERE NO = 2;
+
+1 row deleted.
+
+SQL> SELECT * FROM P3;
+
+        NO NM                                                                                                                                                                                           
+---------- ----------                                                                                                                                                                                   
+         1 GANESH                                                                                                                                                                                       
+         3 SIDDHI                                                                                                                                                                                       
+
+SQL> SELECT * FROM C3;
+
+        NO        AMT                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         1      10000                                                                                                                                                                                   
+                20000                                                                                                                                                                                   
+                30000                                                                                                                                                                                   
+
+SQL> --  SELECT TABLE_NAME , COLUMN_NAME , CONSTRAINT_TYPE , CONSTRAINT_NAME , R_CONSTRAINT_NAME , DELETE_RULE FROM USER_CONSTRAINTS NATURAL JOIN USER_CONS_COLUMNS WHERE TABLE_NAME IN ('P3','C3');
+SQL> 
+SQL> REM COL TABLE_NAME FORMAT A20
+SQL> 
+SQL> REM 1 P1 , C1 : NO ACTION
+SQL> 
+SQL> REM 2 P2 , C2 : CASCADE
+SQL> 
+SQL> REM 3 P3 , C3 : SET NULL
+SQL> 
+SQL> 
+SQL> 
+SQL> REM USER DEFINED CONSTRAINT NAMING CONVENSION : USERNAME_TABLENAME_COLUMNNAME_CONSTRAINTTYPE#NUMBER
+SQL> 
+SQL> 
+SQL> DROP TABLE C1;
+
+Table dropped.
+
+SQL> DROP TABLE C2;
+
+Table dropped.
+
+SQL> DROP TABLE C3;
+
+Table dropped.
+
+SQL> DROP TABLE P1;
+
+Table dropped.
+
+SQL> DROP TABLE P2;
+
+Table dropped.
+
+SQL> DROP TABLE P3;
+
+Table dropped.
+
+SQL> CREATE TABLE P1(NO NUMBER CONSTRAINT SCOTT_P1_NO_PK PRIMARY KEY, NM VARCHAR(10) CONSTRAINT SCOTT_P1_NM_CH#1 CHECK(NM=UPPER(NM)));
+
+Table created.
+
+SQL> INSERT INTO P1 VALUES (1,'GANESH');
+
+1 row created.
+
+SQL> INSERT INTO P1 VALUES (1,'RIDDHI');
+INSERT INTO P1 VALUES (1,'RIDDHI')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SCOTT.SCOTT_P1_NO_PK) violated 
+
+
+SQL> INSERT INTO P1 VALUES (NULL,'RIDDHI');
+INSERT INTO P1 VALUES (NULL,'RIDDHI')
+                       *
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("SCOTT"."P1"."NO") 
+
+
+SQL> INSERT INTO P1 VALUES (2,'RidhHI');
+INSERT INTO P1 VALUES (2,'RidhHI')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SCOTT_P1_NM_CH#1) violated 
+
+
+SQL> DESC USER_CONSTRAINTS
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ OWNER                                                                                                                      VARCHAR2(128)
+ CONSTRAINT_NAME                                                                                                            VARCHAR2(128)
+ CONSTRAINT_TYPE                                                                                                            VARCHAR2(1)
+ TABLE_NAME                                                                                                                 VARCHAR2(128)
+ SEARCH_CONDITION                                                                                                           LONG
+ SEARCH_CONDITION_VC                                                                                                        VARCHAR2(4000)
+ R_OWNER                                                                                                                    VARCHAR2(128)
+ R_CONSTRAINT_NAME                                                                                                          VARCHAR2(128)
+ DELETE_RULE                                                                                                                VARCHAR2(9)
+ STATUS                                                                                                                     VARCHAR2(8)
+ DEFERRABLE                                                                                                                 VARCHAR2(14)
+ DEFERRED                                                                                                                   VARCHAR2(9)
+ VALIDATED                                                                                                                  VARCHAR2(13)
+ GENERATED                                                                                                                  VARCHAR2(14)
+ BAD                                                                                                                        VARCHAR2(3)
+ RELY                                                                                                                       VARCHAR2(4)
+ LAST_CHANGE                                                                                                                DATE
+ INDEX_OWNER                                                                                                                VARCHAR2(128)
+ INDEX_NAME                                                                                                                 VARCHAR2(128)
+ INVALID                                                                                                                    VARCHAR2(7)
+ VIEW_RELATED                                                                                                               VARCHAR2(14)
+ ORIGIN_CON_ID                                                                                                              NUMBER
+
+SQL> SELECT SEARCH_CONDITION FROM USER_CONSTRAINTS WHERE CONSTRAINT_NAME = 'SCOTT_P1_NM_CH#1';
+
+SEARCH_CONDITION                                                                                                                                                                                        
+--------------------------------------------------------------------------------                                                                                                                        
+NM=UPPER(NM)                                                                                                                                                                                            
+
+SQL> REM DEPT : DID , DNM
+SQL> 
+SQL> REM EMP : EID , ENM , MID , DID
+SQL> 
+SQL> 
+SQL> REM USER DEFINED CONSTRAINT NAME
+SQL> 
+SQL> REM PK , CK , RK , UK
+SQL> 
+SQL> REM USERNAME_TABLENAME_COLUMNNAME_CONSTRAINTTYPE#NUMBER
+SQL> 
+SQL> REM 1 PRIMARY KEY CONSTRAINT IS ALLOWED ONCE PER TABLE.
+SQL> 
+SQL> REM 2 NOT NULL AND UNIQUE ARE ALLOWED ONCE PER COLUMN.
+SQL> 
+SQL> REM 3 CHECK AND REFERENCES ARE ALLOWED MULTIPLE TIMES PER COLUMN.
+SQL> 
+SQL> 
+SQL> 
+SQL> DROP TABLE EMP;
+
+Table dropped.
+
+SQL> DROP TABLE DEPT;
+
+Table dropped.
+
+SQL> 
+SQL> CREATE TABLE DEPT (DID NUMBER(2) CONSTRAINT SCOTT_DEPT_DID_PK PRIMARY KEY,
+  2                     DNM VARCHAR(10) CONSTRAINT SCOTT_DEPT_DNM_CK CHECK(DNM = UPPER(DNM)));
+
+Table created.
+
+SQL> CREATE TABLE EMP (EID NUMBER(4) CONSTRAINT SCOTT_EMP_EID_PK PRIMARY KEY,
+  2                    ENM VARCHAR(10) CONSTRAINT SCOTT_EMP_ENM_CK#1 CHECK(ENM = INITCAP(ENM)),
+  3                    MID NUMBER(4) CONSTRAINT SCOTT_EMP_MID_RK REFERENCES EMP(EID),
+  4                    DID NUMBER(4) CONSTRAINT SCOTT_EMP_DID_RK REFERENCES DEPT(DID));
+
+Table created.
+
+SQL> 
+SQL> --  SELECT TABLE_NAME , COLUMN_NAME , CONSTRAINT_TYPE , CONSTRAINT_NAME , R_CONSTRAINT_NAME , DELETE_RULE , SEARCH_CONDITION FROM USER_CONSTRAINTS NATURAL JOIN USER_CONS_COLUMNS WHERE TABLE_NAME IN ('DEPT','EMP')
+SQL> 
+SQL> 
+SQL> SELECT TABLE_NAME , COLUMN_NAME , CONSTRAINT_TYPE , CONSTRAINT_NAME , R_CONSTRAINT_NAME , DELETE_RULE , SEARCH_CONDITION FROM USER_CONSTRAINTS NATURAL JOIN USER_CONS_COLUMNS WHERE TABLE_NAME IN ('DEPT','EMP')
+  2  
+SQL> 
+SQL> COL SEARCH_CONDITION FORMAT A50
+SQL> 
+SQL> SELECT TABLE_NAME , COLUMN_NAME , CONSTRAINT_TYPE , CONSTRAINT_NAME , R_CONSTRAINT_NAME , DELETE_RULE , SEARCH_CONDITION FROM USER_CONSTRAINTS NATURAL JOIN USER_CONS_COLUMNS WHERE TABLE_NAME IN ('DEPT','EMP') ORDER BY 1;
+
+TABLE_NAME           COLUMN_NAME          C CONSTRAINT_NAME      R_CONSTRAINT_NAME    DELETE_RU SEARCH_CONDITION                                                                                        
+-------------------- -------------------- - -------------------- -------------------- --------- --------------------------------------------------                                                      
+DEPT                 DNM                  C SCOTT_DEPT_DNM_CK                                   DNM = UPPER(DNM)                                                                                        
+DEPT                 DID                  P SCOTT_DEPT_DID_PK                                                                                                                                           
+EMP                  DID                  R SCOTT_EMP_DID_RK     SCOTT_DEPT_DID_PK    NO ACTION                                                                                                         
+EMP                  MID                  R SCOTT_EMP_MID_RK     SCOTT_EMP_EID_PK     NO ACTION                                                                                                         
+EMP                  ENM                  C SCOTT_EMP_ENM_CK#1                                  ENM = INITCAP(ENM)                                                                                      
+EMP                  EID                  P SCOTT_EMP_EID_PK                                                                                                                                            
+
+6 rows selected.
+
+SQL> REM TYPES OF CONSTRAINT NAMING : 1 SYSTEM GENERATED : SYS_Cnnnnnnn
+SQL> 
+SQL> REM 2 USER DEFINED : USERNAME_TABLENAME_COLUMNNAME_CONSTRAINTTYPE#NUMBER
+SQL> 
+SQL> 
+SQL> SPOOL OFF

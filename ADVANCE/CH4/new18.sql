@@ -1,0 +1,67 @@
+DECLARE
+	N1 NUMBER := &n1;
+	N2 NUMBER := &n2;
+	N3 NUMBER := &n3;
+	S NUMBER := NULL;
+	M NUMBER := NULL;
+	H NUMBER := NULL;
+BEGIN 
+	IF N1 > N2 AND N1 > N3 THEN 
+		H:= N1;
+		IF N2 > N3 THEN	
+			M := N2;
+			S := N3;
+		ELSE	
+			M := N3;
+			S := N2;
+		END IF;
+	ELSIF N2 > N1 AND N2 > N3 THEN 
+		H:= N2;
+		IF N1 > N3 THEN	
+			M := N1;
+			S := N3;
+		ELSE	
+			M := N3;
+			S := N1;
+		END IF;
+	ELSIF N3 > N1 AND N3 > N2 THEN 
+		H:= N3;
+		IF N1 > N2 THEN	
+			M := N1;
+			S := N2;
+		ELSE	
+			M := N2;
+			S := N1;
+		END IF;
+	ELSIF N1=N2 AND N2=N3 AND N3=N1 THEN 
+		S := N1;
+	ELSIF N1=N2 OR N1=N3 THEN 
+		IF N1>N3 AND N2>N3 THEN
+			H := N1;
+			S := N3;
+		ELSIF N1>N2 AND N3>N2 THEN
+			H := N1;
+			S := N2;
+		END IF;	
+	ELSIF N2=N1 OR N2=N3 THEN 
+		IF N2>N3 AND N1>N3 THEN
+			H := N2;
+			S := N3;
+		ELSIF N2>N1 AND N3>N1 THEN
+			H := N2;
+			S := N1;
+		END IF;	
+	ELSIF N3=N1 OR N3=N2 THEN 
+		IF N3>N2 AND N1>N2 THEN
+			H := N3;
+			S := N2;
+		ELSIF N3>N1 AND N2>N1 THEN
+			H := N3;
+			S := N1;
+		END IF;	
+	END IF;
+	DBMS_OUTPUT.PUT_LINE('SMALLEST='||S);
+	DBMS_OUTPUT.PUT_LINE('MIDDLE='||M);
+	DBMS_OUTPUT.PUT_LINE('HIGHEST='||H);	
+END;
+/

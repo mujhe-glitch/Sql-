@@ -1,0 +1,751 @@
+SQL> 
+SQL> REM  IF HIRE DATE IS IN FIRST HALF OF MONTH, COMPANY PAYS ON NEXT MONTH'S FIRST DATE OTHER WISE NEXT TO NEXT MONTH'S FIRST DATE. DISPLAY LAST_NAME , HIRE_DATE AND FIRST_SALARY_DATE.
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(ROUND(HIRE_DATE,'MONTH')) FMSD FROM EMPLOYEES;
+SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(ROUND(HIRE_DATE,'MONTH')) FMSD FROM EMPLOYEES
+                                *
+ERROR at line 1:
+ORA-00909: invalid number of arguments 
+
+
+SQL> SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(ROUND(HIRE_DATE,'MONTH'),1) FMSD FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE FMSD                                                                                                                                                                          
+--------------- --------- ---------                                                                                                                                                                     
+Steven          17-JUL-87 01-SEP-87                                                                                                                                                                     
+Neena           21-SEP-89 01-NOV-89                                                                                                                                                                     
+Lex             13-JAN-93 01-FEB-93                                                                                                                                                                     
+Alexander       03-JAN-90 01-FEB-90                                                                                                                                                                     
+Bruce           21-MAY-91 01-JUL-91                                                                                                                                                                     
+Diana           07-FEB-99 01-MAR-99                                                                                                                                                                     
+Kevin           16-NOV-99 01-JAN-00                                                                                                                                                                     
+Trenna          17-OCT-95 01-DEC-95                                                                                                                                                                     
+Curtis          29-JAN-97 01-MAR-97                                                                                                                                                                     
+Randall         15-MAR-98 01-APR-98                                                                                                                                                                     
+Peter           09-JUL-98 01-AUG-98                                                                                                                                                                     
+Eleni           29-JAN-00 01-MAR-00                                                                                                                                                                     
+Ellen           11-MAY-96 01-JUN-96                                                                                                                                                                     
+Jonathon        24-MAR-98 01-MAY-98                                                                                                                                                                     
+Kimerely        24-MAY-99 01-JUL-99                                                                                                                                                                     
+Jennifer        17-SEP-87 01-NOV-87                                                                                                                                                                     
+Michael         17-FEB-96 01-APR-96                                                                                                                                                                     
+Pat             17-AUG-97 01-OCT-97                                                                                                                                                                     
+Shelley         07-JUN-94 01-JUL-94                                                                                                                                                                     
+William         07-JUN-94 01-JUL-94                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> REM 15. DISPLAY FIRST_NAME , SALARY , DATE_YEAR = ONLY DATE AND YEAR VALUE FROM HIRE_DATE (DON'T USE SUBSTR FUNCTION). DISPLAY ONLY THOSE ROWS WHICH FINDS ANY DIGIT OF DATE_YEAR COLUMN IN SALARY COLUMN.
+SQL> 
+SQL> SELECT FIRST_NAME , SALARY , TRASLATE(HIRE_DATE,'#-QWERTYUIOPASDFGHJKLZXCVBNM','#') FROM EMPLOYEES;
+SELECT FIRST_NAME , SALARY , TRASLATE(HIRE_DATE,'#-QWERTYUIOPASDFGHJKLZXCVBNM','#') FROM EMPLOYEES
+                             *
+ERROR at line 1:
+ORA-00904: "TRASLATE": invalid identifier 
+
+
+SQL> SELECT FIRST_NAME , SALARY , TRANSLATE(HIRE_DATE,'#-QWERTYUIOPASDFGHJKLZXCVBNM','#') FROM EMPLOYEES;
+
+FIRST_NAME          SALARY TRANSLATE(HIRE_DATE,'#-QWERTYUIOPASDFGHJKLZXCVBNM','#')                                                                                                                      
+--------------- ---------- ------------------------------------------------------------------------                                                                                                     
+Steven               24000 1787                                                                                                                                                                         
+Neena                17000 2189                                                                                                                                                                         
+Lex                  17000 1393                                                                                                                                                                         
+Alexander             9000 0390                                                                                                                                                                         
+Bruce                 6000 2191                                                                                                                                                                         
+Diana                 4200 0799                                                                                                                                                                         
+Kevin                 5800 1699                                                                                                                                                                         
+Trenna                3500 1795                                                                                                                                                                         
+Curtis                3100 2997                                                                                                                                                                         
+Randall               2600 1598                                                                                                                                                                         
+Peter                 2500 0998                                                                                                                                                                         
+Eleni                10500 2900                                                                                                                                                                         
+Ellen                11000 1196                                                                                                                                                                         
+Jonathon              8600 2498                                                                                                                                                                         
+Kimerely              7000 2499                                                                                                                                                                         
+Jennifer              4400 1787                                                                                                                                                                         
+Michael              13000 1796                                                                                                                                                                         
+Pat                   6000 1797                                                                                                                                                                         
+Shelley              12000 0794                                                                                                                                                                         
+William               8300 0794                                                                                                                                                                         
+
+20 rows selected.
+
+SQL> SELECT FIRST_NAME , SALARY , TRANSLATE(HIRE_DATE,'#-QWERTYUIOPASDFGHJKLZXCVBNM','#') FROM EMPLOYEES
+  2  WHERE LENGTH(SALARY) <> LENGTH(TRANSLATE(SALARY,TRANSLATE(HIRE_DATE,'#-QWERTYUIOPASDFGHJKLZXCVBNM','#'),'#');
+WHERE LENGTH(SALARY) <> LENGTH(TRANSLATE(SALARY,TRANSLATE(HIRE_DATE,'#-QWERTYUIOPASDFGHJKLZXCVBNM','#'),'#')
+                                                                                                           *
+ERROR at line 2:
+ORA-00907: missing right parenthesis 
+
+
+SQL> SELECT FIRST_NAME , SALARY , TRANSLATE(HIRE_DATE,'#-QWERTYUIOPASDFGHJKLZXCVBNM','#') FROM EMPLOYEES
+  2  WHERE LENGTH(SALARY) <> LENGTH(TRANSLATE(SALARY,TRANSLATE(HIRE_DATE,'#-QWERTYUIOPASDFGHJKLZXCVBNM','#'),'#'));
+
+FIRST_NAME          SALARY TRANSLATE(HIRE_DATE,'#-QWERTYUIOPASDFGHJKLZXCVBNM','#')                                                                                                                      
+--------------- ---------- ------------------------------------------------------------------------                                                                                                     
+Neena                17000 2189                                                                                                                                                                         
+Alexander             9000 0390                                                                                                                                                                         
+Trenna                3500 1795                                                                                                                                                                         
+Eleni                10500 2900                                                                                                                                                                         
+Jonathon              8600 2498                                                                                                                                                                         
+
+SQL> REM 4. DISPLAY FIRST_NAME AND PART OF IT AS SECOND COLUMN. IT SHOULD START WITH FIRST VOWEL AND END ON LAST VOWEL IF IT HAS MORE THAN ONE. (CHAPTER 4)
+SQL> 
+SQL> 
+SQL> SELECT FIRST_NAME , RTRIM(LTRIM(FIRST_NAME,'QWRTYPSDFGHJKLZXCVBNMqwrtypsdfghjklzxcvbnm'),'qwrtypsdfghjklzxcvbnm')
+  2  FROM EMPLOYEES
+  3  WHERE LENGTH(FIRST_NAME) - LENGTH(TRANSLATE(FIRST_NAME,'#AEIOUaeiou','#')) >= 2;
+
+FIRST_NAME      RTRIM(LTRIM(FIR                                                                                                                                                                         
+--------------- ---------------                                                                                                                                                                         
+Steven          eve                                                                                                                                                                                     
+Neena           eena                                                                                                                                                                                    
+Alexander       Alexande                                                                                                                                                                                
+Bruce           uce                                                                                                                                                                                     
+Diana           iana                                                                                                                                                                                    
+Kevin           evi                                                                                                                                                                                     
+Trenna          enna                                                                                                                                                                                    
+Curtis          urti                                                                                                                                                                                    
+Randall         anda                                                                                                                                                                                    
+Peter           ete                                                                                                                                                                                     
+Eleni           Eleni                                                                                                                                                                                   
+Ellen           Elle                                                                                                                                                                                    
+Jonathon        onatho                                                                                                                                                                                  
+Kimerely        imere                                                                                                                                                                                   
+Jennifer        ennife                                                                                                                                                                                  
+Michael         ichae                                                                                                                                                                                   
+Shelley         elle                                                                                                                                                                                    
+William         illia                                                                                                                                                                                   
+
+18 rows selected.
+
+SQL> REM DISPLAY FIRST_NAME , LAST_NAME , HIRE_DATE. FIRST_NAME SHOULD HAVE ATLEAST 2 'e' ALPHABET OR LAST_NAME SHOULD HAVE 'o' ALPHABET. DISPLAY ONLY LAST 6 HIRED EMPLOYEES' INFO.
+SQL> 
+SQL> SELECT FIRST_NAME , LAST_NAME , HIRE_DATE
+  2  FROM EMPLOYEES
+  3  WHERE FIRST_NAME LIKE '%e%e%' OR LAST_NAME LIKE '%o%'
+  4  ORDER BY HIRE_DATE DESC
+  5  FETCH FIRST 6 ROWS ONLY;
+
+FIRST_NAME      LAST_NAME       HIRE_DATE                                                                                                                                                               
+--------------- --------------- ---------                                                                                                                                                               
+Eleni           Zlotkey         29-JAN-00                                                                                                                                                               
+Kevin           Mourgos         16-NOV-99                                                                                                                                                               
+Kimerely        Grant           24-MAY-99                                                                                                                                                               
+Diana           Lorentz         07-FEB-99                                                                                                                                                               
+Peter           Vargas          09-JUL-98                                                                                                                                                               
+Jonathon        Taylor          24-MAR-98                                                                                                                                                               
+
+6 rows selected.
+
+SQL> REM DISPLAY FIRST_NAME , SALARY , COMMISSION_PCT , HIRE_DATE. EMPLOYEE SHOULD NOT GET ANY COMMISSION AND SHOULD BE HIRED IN FIRST QUARTER OF ANY YEAR. DISPLAY ALL OTHER THAN FIRST TWO HIGHEST PAID EMPLOYEES.
+SQL> 
+SQL> SELECT FIRST_NAME , SALARY, COMMISSION_PCT , HIRE_DATE
+  2  FROM EMPLOYEES
+  3  WHERE COMMISSION_PCT IS NOT NULL AND SUBSTR(TRUNC(HIRE_DATE,'Q'),4,3) = 'JAN'
+  4  ORDER BY SALARY DESC
+  5  OFFSET 2 ROWS;
+
+no rows selected
+
+SQL> SELECT FIRST_NAME , SALARY, COMMISSION_PCT , HIRE_DATE
+  2  FROM EMPLOYEES
+  3  WHERE COMMISSION_PCT IS NULL AND SUBSTR(TRUNC(HIRE_DATE,'Q'),4,3) = 'JAN'
+  4  ORDER BY SALARY DESC
+  5  OFFSET 2 ROWS;
+
+FIRST_NAME          SALARY COMMISSION_PCT HIRE_DATE                                                                                                                                                     
+--------------- ---------- -------------- ---------                                                                                                                                                     
+Alexander             9000                03-JAN-90                                                                                                                                                     
+Diana                 4200                07-FEB-99                                                                                                                                                     
+Curtis                3100                29-JAN-97                                                                                                                                                     
+Randall               2600                15-MAR-98                                                                                                                                                     
+
+SQL> REM COMPANY MAKE EMPLOYEE PERMANENT AFTER 3 YEARS AND 3 QUARTERS OF JOINING DATE. DISPLAY FIRST_NAME , HIRE_DATE , PERMANENT_DATE.
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(HIRE_DATE,12*3+3) FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE ADD_MONTH                                                                                                                                                                     
+--------------- --------- ---------                                                                                                                                                                     
+Steven          17-JUL-87 17-OCT-90                                                                                                                                                                     
+Neena           21-SEP-89 21-DEC-92                                                                                                                                                                     
+Lex             13-JAN-93 13-APR-96                                                                                                                                                                     
+Alexander       03-JAN-90 03-APR-93                                                                                                                                                                     
+Bruce           21-MAY-91 21-AUG-94                                                                                                                                                                     
+Diana           07-FEB-99 07-MAY-02                                                                                                                                                                     
+Kevin           16-NOV-99 16-FEB-03                                                                                                                                                                     
+Trenna          17-OCT-95 17-JAN-99                                                                                                                                                                     
+Curtis          29-JAN-97 29-APR-00                                                                                                                                                                     
+Randall         15-MAR-98 15-JUN-01                                                                                                                                                                     
+Peter           09-JUL-98 09-OCT-01                                                                                                                                                                     
+Eleni           29-JAN-00 29-APR-03                                                                                                                                                                     
+Ellen           11-MAY-96 11-AUG-99                                                                                                                                                                     
+Jonathon        24-MAR-98 24-JUN-01                                                                                                                                                                     
+Kimerely        24-MAY-99 24-AUG-02                                                                                                                                                                     
+Jennifer        17-SEP-87 17-DEC-90                                                                                                                                                                     
+Michael         17-FEB-96 17-MAY-99                                                                                                                                                                     
+Pat             17-AUG-97 17-NOV-00                                                                                                                                                                     
+Shelley         07-JUN-94 07-SEP-97                                                                                                                                                                     
+William         07-JUN-94 07-SEP-97                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(HIRE_DATE,12*3+3*3) FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE ADD_MONTH                                                                                                                                                                     
+--------------- --------- ---------                                                                                                                                                                     
+Steven          17-JUL-87 17-APR-91                                                                                                                                                                     
+Neena           21-SEP-89 21-JUN-93                                                                                                                                                                     
+Lex             13-JAN-93 13-OCT-96                                                                                                                                                                     
+Alexander       03-JAN-90 03-OCT-93                                                                                                                                                                     
+Bruce           21-MAY-91 21-FEB-95                                                                                                                                                                     
+Diana           07-FEB-99 07-NOV-02                                                                                                                                                                     
+Kevin           16-NOV-99 16-AUG-03                                                                                                                                                                     
+Trenna          17-OCT-95 17-JUL-99                                                                                                                                                                     
+Curtis          29-JAN-97 29-OCT-00                                                                                                                                                                     
+Randall         15-MAR-98 15-DEC-01                                                                                                                                                                     
+Peter           09-JUL-98 09-APR-02                                                                                                                                                                     
+Eleni           29-JAN-00 29-OCT-03                                                                                                                                                                     
+Ellen           11-MAY-96 11-FEB-00                                                                                                                                                                     
+Jonathon        24-MAR-98 24-DEC-01                                                                                                                                                                     
+Kimerely        24-MAY-99 24-FEB-03                                                                                                                                                                     
+Jennifer        17-SEP-87 17-JUN-91                                                                                                                                                                     
+Michael         17-FEB-96 17-NOV-99                                                                                                                                                                     
+Pat             17-AUG-97 17-MAY-01                                                                                                                                                                     
+Shelley         07-JUN-94 07-MAR-98                                                                                                                                                                     
+William         07-JUN-94 07-MAR-98                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> RE, 42. COMPANY INCREMENTS ON 1ST APRIL AFTER COMPLETION OF 2 YEARS. DISPLAY LAST_NAME , FIRST_NAME , INCREMENT_DATE.
+SP2-0734: unknown command beginning "RE, 42. CO..." - rest of line ignored.
+SQL> 
+SQL> REM 42. COMPANY INCREMENTS ON 1ST APRIL AFTER COMPLETION OF 2 YEARS. DISPLAY LAST_NAME , FIRST_NAME , INCREMENT_DATE.
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , TRUNCSELECT FIRST_NAME , SALARY, COMMISSION_PCT , HIRE_DATEADD_MONTHS(HIRE_DATE,12*2)
+  2  FROM EMPLOYEES
+  3  WHERE COMMISSION_PCT IS NULL AND SUBSTR(TRUNC(HIRE_DATE,'Q'),4,3) = 'JAN'
+  4  ORDER BY SALARY DESC
+  5  OFFSET 2 ROWS
+  6  
+SQL> 
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , TRUNCSELECT FIRST_NAME , SALARY, COMMISSION_PCT , HIRE_DATEADD_MONTHS(HIRE_DATE,12*2)
+  2  FROM EMPLOYEES
+  3  WHERE COMMISSION_PCT IS NULL AND HIRE_DATE LIKE '%JAN%' OR HIRE_DATE LIKE '%FEB%' OR HIRE_DATE LIKE '%MAR%'
+  4  ORDER BY SALARY DESC
+  5  OFFSET 2 ROWS;
+SELECT FIRST_NAME , HIRE_DATE , TRUNCSELECT FIRST_NAME , SALARY, COMMISSION_PCT , HIRE_DATEADD_MONTHS(HIRE_DATE,12*2)
+                                                                                  *
+ERROR at line 1:
+ORA-00904: "HIRE_DATEADD_MONTHS": invalid identifier 
+
+
+SQL> SELECT FIRST_NAME , SALARY, COMMISSION_PCT , HIRE_DATEADD_MONTHS(HIRE_DATE,12*2)
+  2  
+SQL> SELECT FIRST_NAME , SALARY, COMMISSION_PCT , HIRE_DATEADD_MONTHS(HIRE_DATE,12*2)
+  2  FROM EMPLOYEES
+  3  WHERE COMMISSION_PCT IS NULL AND HIRE_DATE LIKE '%JAN%' OR HIRE_DATE LIKE '%FEB%' OR HIRE_DATE LIKE '%MAR%'
+  4  ORDER BY SALARY DESC
+  5  OFFSET 2 ROWS;
+SELECT FIRST_NAME , SALARY, COMMISSION_PCT , HIRE_DATEADD_MONTHS(HIRE_DATE,12*2)
+                                             *
+ERROR at line 1:
+ORA-00904: "HIRE_DATEADD_MONTHS": invalid identifier 
+
+
+SQL> SELECT FIRST_NAME , SALARY, COMMISSION_PCT , HIRE_DATE
+  2  FROM EMPLOYEES
+  3  WHERE COMMISSION_PCT IS NULL AND HIRE_DATE LIKE '%JAN%' OR HIRE_DATE LIKE '%FEB%' OR HIRE_DATE LIKE '%MAR%'
+  4  ORDER BY SALARY DESC
+  5  OFFSET 2 ROWS;
+
+FIRST_NAME          SALARY COMMISSION_PCT HIRE_DATE                                                                                                                                                     
+--------------- ---------- -------------- ---------                                                                                                                                                     
+Alexander             9000                03-JAN-90                                                                                                                                                     
+Jonathon              8600             .3 24-MAR-98                                                                                                                                                     
+Diana                 4200                07-FEB-99                                                                                                                                                     
+Curtis                3100                29-JAN-97                                                                                                                                                     
+Randall               2600                15-MAR-98                                                                                                                                                     
+
+SQL> SELECT FIRST_NAME , SALARY, COMMISSION_PCT , HIRE_DATE
+  2  FROM EMPLOYEES
+  3  WHERE COMMISSION_PCT IS NULL AND (HIRE_DATE LIKE '%JAN%' OR HIRE_DATE LIKE '%FEB%' OR HIRE_DATE LIKE '%MAR%')
+  4  ORDER BY SALARY DESC
+  5  OFFSET 2 ROWS;
+
+FIRST_NAME          SALARY COMMISSION_PCT HIRE_DATE                                                                                                                                                     
+--------------- ---------- -------------- ---------                                                                                                                                                     
+Alexander             9000                03-JAN-90                                                                                                                                                     
+Diana                 4200                07-FEB-99                                                                                                                                                     
+Curtis                3100                29-JAN-97                                                                                                                                                     
+Randall               2600                15-MAR-98                                                                                                                                                     
+
+SQL> REM 42. COMPANY INCREMENTS ON 1ST APRIL AFTER COMPLETION OF 2 YEARS. DISPLAY LAST_NAME , FIRST_NAME , INCREMENT_DATE.
+SQL> 
+SQL> SELECT LAST_NAME , FIRST_NAME , HIRE_DATE , ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3) INCR_DATE
+  2  FROM EMPLOYEES;
+
+LAST_NAME       FIRST_NAME      HIRE_DATE INCR_DATE                                                                                                                                                     
+--------------- --------------- --------- ---------                                                                                                                                                     
+King            Steven          17-JUL-87 01-APR-89                                                                                                                                                     
+Kochhar         Neena           21-SEP-89 01-APR-91                                                                                                                                                     
+De Haan         Lex             13-JAN-93 01-APR-95                                                                                                                                                     
+Hunold          Alexander       03-JAN-90 01-APR-92                                                                                                                                                     
+Ernst           Bruce           21-MAY-91 01-APR-93                                                                                                                                                     
+Lorentz         Diana           07-FEB-99 01-APR-01                                                                                                                                                     
+Mourgos         Kevin           16-NOV-99 01-APR-01                                                                                                                                                     
+Rajs            Trenna          17-OCT-95 01-APR-97                                                                                                                                                     
+Davies          Curtis          29-JAN-97 01-APR-99                                                                                                                                                     
+Matos           Randall         15-MAR-98 01-APR-00                                                                                                                                                     
+Vargas          Peter           09-JUL-98 01-APR-00                                                                                                                                                     
+Zlotkey         Eleni           29-JAN-00 01-APR-02                                                                                                                                                     
+Abel            Ellen           11-MAY-96 01-APR-98                                                                                                                                                     
+Taylor          Jonathon        24-MAR-98 01-APR-00                                                                                                                                                     
+Grant           Kimerely        24-MAY-99 01-APR-01                                                                                                                                                     
+Whalen          Jennifer        17-SEP-87 01-APR-89                                                                                                                                                     
+Hartstein       Michael         17-FEB-96 01-APR-98                                                                                                                                                     
+Fay             Pat             17-AUG-97 01-APR-99                                                                                                                                                     
+Higgins         Shelley         07-JUN-94 01-APR-96                                                                                                                                                     
+Gietz           William         07-JUN-94 01-APR-96                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SELECT LAST_NAME , FIRST_NAME , HIRE_DATE , MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE)
+  2  FROM EMPLOYEES;
+
+LAST_NAME       FIRST_NAME      HIRE_DATE MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE)                                                                                          
+--------------- --------------- --------- --------------------------------------------------------------------                                                                                          
+King            Steven          17-JUL-87                                                            20.483871                                                                                          
+Kochhar         Neena           21-SEP-89                                                           18.3548387                                                                                          
+De Haan         Lex             13-JAN-93                                                           26.6129032                                                                                          
+Hunold          Alexander       03-JAN-90                                                           26.9354839                                                                                          
+Ernst           Bruce           21-MAY-91                                                           22.3548387                                                                                          
+Lorentz         Diana           07-FEB-99                                                           25.8064516                                                                                          
+Mourgos         Kevin           16-NOV-99                                                            16.516129                                                                                          
+Rajs            Trenna          17-OCT-95                                                            17.483871                                                                                          
+Davies          Curtis          29-JAN-97                                                           26.0967742                                                                                          
+Matos           Randall         15-MAR-98                                                           24.5483871                                                                                          
+Vargas          Peter           09-JUL-98                                                           20.7419355                                                                                          
+Zlotkey         Eleni           29-JAN-00                                                           26.0967742                                                                                          
+Abel            Ellen           11-MAY-96                                                           22.6774194                                                                                          
+Taylor          Jonathon        24-MAR-98                                                           24.2580645                                                                                          
+Grant           Kimerely        24-MAY-99                                                           22.2580645                                                                                          
+Whalen          Jennifer        17-SEP-87                                                            18.483871                                                                                          
+Hartstein       Michael         17-FEB-96                                                            25.483871                                                                                          
+Fay             Pat             17-AUG-97                                                            19.483871                                                                                          
+Higgins         Shelley         07-JUN-94                                                           21.8064516                                                                                          
+Gietz           William         07-JUN-94                                                           21.8064516                                                                                          
+
+20 rows selected.
+
+SQL> REM COMPANY DECLARES 20% BONUS ON YEARLY SALARY. EMPLOYEE WILL GET BONUS IN PROPORTION OF NO. OF DAYS WORKED IN HIRE YEAR. DISPLAY FIRST_NAME , HIRE_DATE , NO. OF DAYS WORKED IN HIRE YEAR, SALARY AND BONUS.
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12)-HIRE_DATE DAYS_WORKED FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE DAYS_WORKED                                                                                                                                                                   
+--------------- --------- -----------                                                                                                                                                                   
+Steven          17-JUL-87         168                                                                                                                                                                   
+Neena           21-SEP-89         102                                                                                                                                                                   
+Lex             13-JAN-93         353                                                                                                                                                                   
+Alexander       03-JAN-90         363                                                                                                                                                                   
+Bruce           21-MAY-91         225                                                                                                                                                                   
+Diana           07-FEB-99         328                                                                                                                                                                   
+Kevin           16-NOV-99          46                                                                                                                                                                   
+Trenna          17-OCT-95          76                                                                                                                                                                   
+Curtis          29-JAN-97         337                                                                                                                                                                   
+Randall         15-MAR-98         292                                                                                                                                                                   
+Peter           09-JUL-98         176                                                                                                                                                                   
+Eleni           29-JAN-00         338                                                                                                                                                                   
+Ellen           11-MAY-96         235                                                                                                                                                                   
+Jonathon        24-MAR-98         283                                                                                                                                                                   
+Kimerely        24-MAY-99         222                                                                                                                                                                   
+Jennifer        17-SEP-87         106                                                                                                                                                                   
+Michael         17-FEB-96         319                                                                                                                                                                   
+Pat             17-AUG-97         137                                                                                                                                                                   
+Shelley         07-JUN-94         208                                                                                                                                                                   
+William         07-JUN-94         208                                                                                                                                                                   
+
+20 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12)-HIRE_DATE DAYS_WORKED ,
+  2  ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12) - HIRE_DATE DAYS_IN_YEAR FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE DAYS_WORKED DAYS_IN_YEAR                                                                                                                                                      
+--------------- --------- ----------- ------------                                                                                                                                                      
+Steven          17-JUL-87         168          168                                                                                                                                                      
+Neena           21-SEP-89         102          102                                                                                                                                                      
+Lex             13-JAN-93         353          353                                                                                                                                                      
+Alexander       03-JAN-90         363          363                                                                                                                                                      
+Bruce           21-MAY-91         225          225                                                                                                                                                      
+Diana           07-FEB-99         328          328                                                                                                                                                      
+Kevin           16-NOV-99          46           46                                                                                                                                                      
+Trenna          17-OCT-95          76           76                                                                                                                                                      
+Curtis          29-JAN-97         337          337                                                                                                                                                      
+Randall         15-MAR-98         292          292                                                                                                                                                      
+Peter           09-JUL-98         176          176                                                                                                                                                      
+Eleni           29-JAN-00         338          338                                                                                                                                                      
+Ellen           11-MAY-96         235          235                                                                                                                                                      
+Jonathon        24-MAR-98         283          283                                                                                                                                                      
+Kimerely        24-MAY-99         222          222                                                                                                                                                      
+Jennifer        17-SEP-87         106          106                                                                                                                                                      
+Michael         17-FEB-96         319          319                                                                                                                                                      
+Pat             17-AUG-97         137          137                                                                                                                                                      
+Shelley         07-JUN-94         208          208                                                                                                                                                      
+William         07-JUN-94         208          208                                                                                                                                                      
+
+20 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12)-HIRE_DATE DAYS_WORKED ,
+  2  ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12) - TRUNC(HIRE_DATE,'RRRR') DAYS_IN_YEAR FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE DAYS_WORKED DAYS_IN_YEAR                                                                                                                                                      
+--------------- --------- ----------- ------------                                                                                                                                                      
+Steven          17-JUL-87         168          365                                                                                                                                                      
+Neena           21-SEP-89         102          365                                                                                                                                                      
+Lex             13-JAN-93         353          365                                                                                                                                                      
+Alexander       03-JAN-90         363          365                                                                                                                                                      
+Bruce           21-MAY-91         225          365                                                                                                                                                      
+Diana           07-FEB-99         328          365                                                                                                                                                      
+Kevin           16-NOV-99          46          365                                                                                                                                                      
+Trenna          17-OCT-95          76          365                                                                                                                                                      
+Curtis          29-JAN-97         337          365                                                                                                                                                      
+Randall         15-MAR-98         292          365                                                                                                                                                      
+Peter           09-JUL-98         176          365                                                                                                                                                      
+Eleni           29-JAN-00         338          366                                                                                                                                                      
+Ellen           11-MAY-96         235          366                                                                                                                                                      
+Jonathon        24-MAR-98         283          365                                                                                                                                                      
+Kimerely        24-MAY-99         222          365                                                                                                                                                      
+Jennifer        17-SEP-87         106          365                                                                                                                                                      
+Michael         17-FEB-96         319          366                                                                                                                                                      
+Pat             17-AUG-97         137          365                                                                                                                                                      
+Shelley         07-JUN-94         208          365                                                                                                                                                      
+William         07-JUN-94         208          365                                                                                                                                                      
+
+20 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12)-HIRE_DATE DAYS_WORKED ,
+  2  ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12) - TRUNC(HIRE_DATE,'RRRR') DAYS_IN_YEAR,
+  3  (SALARY * 12 * .2) / (ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12) - TRUNC(HIRE_DATE,'RRRR')) * (ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12)-HIRE_DATE)
+  4  FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE DAYS_WORKED DAYS_IN_YEAR (SALARY*12*.2)/(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12)-TRUNC(HIRE_DATE,'RRRR'))*(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12)-HIRE_DATE)                   
+--------------- --------- ----------- ------------ ----------------------------------------------------------------------------------------------------------------------------------                   
+Steven          17-JUL-87         168          365                                                                                                                         26511.7808                   
+Neena           21-SEP-89         102          365                                                                                                                         11401.6438                   
+Lex             13-JAN-93         353          365                                                                                                                         39458.6301                   
+Alexander       03-JAN-90         363          365                                                                                                                         21481.6438                   
+Bruce           21-MAY-91         225          365                                                                                                                         8876.71233                   
+Diana           07-FEB-99         328          365                                                                                                                         9058.19178                   
+Kevin           16-NOV-99          46          365                                                                                                                         1754.30137                   
+Trenna          17-OCT-95          76          365                                                                                                                          1749.0411                   
+Curtis          29-JAN-97         337          365                                                                                                                         6869.26027                   
+Randall         15-MAR-98         292          365                                                                                                                               4992                   
+Peter           09-JUL-98         176          365                                                                                                                         2893.15068                   
+Eleni           29-JAN-00         338          366                                                                                                                         23272.1311                   
+Ellen           11-MAY-96         235          366                                                                                                                         16950.8197                   
+Jonathon        24-MAR-98         283          365                                                                                                                         16003.0685                   
+Kimerely        24-MAY-99         222          365                                                                                                                         10218.0822                   
+Jennifer        17-SEP-87         106          365                                                                                                                         3066.73973                   
+Michael         17-FEB-96         319          366                                                                                                                         27193.4426                   
+Pat             17-AUG-97         137          365                                                                                                                         5404.93151                   
+Shelley         07-JUN-94         208          365                                                                                                                         16412.0548                   
+William         07-JUN-94         208          365                                                                                                                         11351.6712                   
+
+20 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12)-HIRE_DATE DAYS_WORKED ,
+  2  ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12) - TRUNC(HIRE_DATE,'RRRR') DAYS_IN_YEAR,
+  3  (SALARY * 12 * .2) / (ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12) - TRUNC(HIRE_DATE,'RRRR')) * (ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12)-HIRE_DATE) BONUS
+  4  FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE DAYS_WORKED DAYS_IN_YEAR      BONUS                                                                                                                                           
+--------------- --------- ----------- ------------ ----------                                                                                                                                           
+Steven          17-JUL-87         168          365 26511.7808                                                                                                                                           
+Neena           21-SEP-89         102          365 11401.6438                                                                                                                                           
+Lex             13-JAN-93         353          365 39458.6301                                                                                                                                           
+Alexander       03-JAN-90         363          365 21481.6438                                                                                                                                           
+Bruce           21-MAY-91         225          365 8876.71233                                                                                                                                           
+Diana           07-FEB-99         328          365 9058.19178                                                                                                                                           
+Kevin           16-NOV-99          46          365 1754.30137                                                                                                                                           
+Trenna          17-OCT-95          76          365  1749.0411                                                                                                                                           
+Curtis          29-JAN-97         337          365 6869.26027                                                                                                                                           
+Randall         15-MAR-98         292          365       4992                                                                                                                                           
+Peter           09-JUL-98         176          365 2893.15068                                                                                                                                           
+Eleni           29-JAN-00         338          366 23272.1311                                                                                                                                           
+Ellen           11-MAY-96         235          366 16950.8197                                                                                                                                           
+Jonathon        24-MAR-98         283          365 16003.0685                                                                                                                                           
+Kimerely        24-MAY-99         222          365 10218.0822                                                                                                                                           
+Jennifer        17-SEP-87         106          365 3066.73973                                                                                                                                           
+Michael         17-FEB-96         319          366 27193.4426                                                                                                                                           
+Pat             17-AUG-97         137          365 5404.93151                                                                                                                                           
+Shelley         07-JUN-94         208          365 16412.0548                                                                                                                                           
+William         07-JUN-94         208          365 11351.6712                                                                                                                                           
+
+20 rows selected.
+
+SQL> SELECT FIRST_NAME , SALARY , SALARY * 12 , HIRE_DATE , ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12)-HIRE_DATE DAYS_WORKED ,
+  2  ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12) - TRUNC(HIRE_DATE,'RRRR') DAYS_IN_YEAR,
+  3  (SALARY * 12 * .2) / (ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12) - TRUNC(HIRE_DATE,'RRRR')) * (ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12)-HIRE_DATE) BONUS
+  4  FROM EMPLOYEES;
+
+FIRST_NAME          SALARY  SALARY*12 HIRE_DATE DAYS_WORKED DAYS_IN_YEAR      BONUS                                                                                                                     
+--------------- ---------- ---------- --------- ----------- ------------ ----------                                                                                                                     
+Steven               24000     288000 17-JUL-87         168          365 26511.7808                                                                                                                     
+Neena                17000     204000 21-SEP-89         102          365 11401.6438                                                                                                                     
+Lex                  17000     204000 13-JAN-93         353          365 39458.6301                                                                                                                     
+Alexander             9000     108000 03-JAN-90         363          365 21481.6438                                                                                                                     
+Bruce                 6000      72000 21-MAY-91         225          365 8876.71233                                                                                                                     
+Diana                 4200      50400 07-FEB-99         328          365 9058.19178                                                                                                                     
+Kevin                 5800      69600 16-NOV-99          46          365 1754.30137                                                                                                                     
+Trenna                3500      42000 17-OCT-95          76          365  1749.0411                                                                                                                     
+Curtis                3100      37200 29-JAN-97         337          365 6869.26027                                                                                                                     
+Randall               2600      31200 15-MAR-98         292          365       4992                                                                                                                     
+Peter                 2500      30000 09-JUL-98         176          365 2893.15068                                                                                                                     
+Eleni                10500     126000 29-JAN-00         338          366 23272.1311                                                                                                                     
+Ellen                11000     132000 11-MAY-96         235          366 16950.8197                                                                                                                     
+Jonathon              8600     103200 24-MAR-98         283          365 16003.0685                                                                                                                     
+Kimerely              7000      84000 24-MAY-99         222          365 10218.0822                                                                                                                     
+Jennifer              4400      52800 17-SEP-87         106          365 3066.73973                                                                                                                     
+Michael              13000     156000 17-FEB-96         319          366 27193.4426                                                                                                                     
+Pat                   6000      72000 17-AUG-97         137          365 5404.93151                                                                                                                     
+Shelley              12000     144000 07-JUN-94         208          365 16412.0548                                                                                                                     
+William               8300      99600 07-JUN-94         208          365 11351.6712                                                                                                                     
+
+20 rows selected.
+
+SQL> REM 15. DISPLAY DEPARTMENT_ID WISE , MANAGER_ID WISE NO. OF EMPLOYEES WORKING. DISPLAY ONLY THOSE GROUPS WHOSE LOWEST SALARY IS HIGHER THAN 6000.
+SQL> 
+SQL> SELECT DEPARTMENT_ID , MANAGER_ID , COUNT(*)
+  2  FROM EMPLOYEES
+  3  GROUP BY DEPATMENT_ID , MANAGER_ID
+  4  HAVING MIN(SALARY) > 6000;
+GROUP BY DEPATMENT_ID , MANAGER_ID
+         *
+ERROR at line 3:
+ORA-00904: "DEPATMENT_ID": invalid identifier 
+
+
+SQL> SELECT DEPARTMENT_ID , MANAGER_ID , COUNT(*)
+  2  FROM EMPLOYEES
+  3  GROUP BY DEPARTMENT_ID , MANAGER_ID
+  4  HAVING MIN(SALARY) > 6000;
+
+DEPARTMENT_ID MANAGER_ID   COUNT(*)                                                                                                                                                                     
+------------- ---------- ----------                                                                                                                                                                     
+           80        149          2                                                                                                                                                                     
+                     149          1                                                                                                                                                                     
+          110        205          1                                                                                                                                                                     
+           90        100          2                                                                                                                                                                     
+           90                     1                                                                                                                                                                     
+           60        102          1                                                                                                                                                                     
+           80        100          1                                                                                                                                                                     
+           20        100          1                                                                                                                                                                     
+          110        101          1                                                                                                                                                                     
+
+9 rows selected.
+
+SQL> SELECT 24/2.5 FROM DUAL;
+
+    24/2.5                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+       9.6                                                                                                                                                                                              
+
+SQL> SELECT LAST_NAME , FIRST_NAME , HIRE_DATE , MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE) ,
+  2  ROUND(MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE)/9.6) FROM EMPLOYEES;
+
+LAST_NAME       FIRST_NAME      HIRE_DATE MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE) ROUND(MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE)/9.6)          
+--------------- --------------- --------- -------------------------------------------------------------------- -------------------------------------------------------------------------------          
+King            Steven          17-JUL-87                                                            20.483871                                                                               2          
+Kochhar         Neena           21-SEP-89                                                           18.3548387                                                                               2          
+De Haan         Lex             13-JAN-93                                                           26.6129032                                                                               3          
+Hunold          Alexander       03-JAN-90                                                           26.9354839                                                                               3          
+Ernst           Bruce           21-MAY-91                                                           22.3548387                                                                               2          
+Lorentz         Diana           07-FEB-99                                                           25.8064516                                                                               3          
+Mourgos         Kevin           16-NOV-99                                                            16.516129                                                                               2          
+Rajs            Trenna          17-OCT-95                                                            17.483871                                                                               2          
+Davies          Curtis          29-JAN-97                                                           26.0967742                                                                               3          
+Matos           Randall         15-MAR-98                                                           24.5483871                                                                               3          
+Vargas          Peter           09-JUL-98                                                           20.7419355                                                                               2          
+Zlotkey         Eleni           29-JAN-00                                                           26.0967742                                                                               3          
+Abel            Ellen           11-MAY-96                                                           22.6774194                                                                               2          
+Taylor          Jonathon        24-MAR-98                                                           24.2580645                                                                               3          
+Grant           Kimerely        24-MAY-99                                                           22.2580645                                                                               2          
+Whalen          Jennifer        17-SEP-87                                                            18.483871                                                                               2          
+Hartstein       Michael         17-FEB-96                                                            25.483871                                                                               3          
+Fay             Pat             17-AUG-97                                                            19.483871                                                                               2          
+Higgins         Shelley         07-JUN-94                                                           21.8064516                                                                               2          
+Gietz           William         07-JUN-94                                                           21.8064516                                                                               2          
+
+20 rows selected.
+
+SQL> SELECT LAST_NAME , FIRST_NAME , HIRE_DATE , MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE) MONTHS,
+  2  ROUND(MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE)/9.6) DIGIT FROM EMPLOYEES;
+
+LAST_NAME       FIRST_NAME      HIRE_DATE     MONTHS      DIGIT                                                                                                                                         
+--------------- --------------- --------- ---------- ----------                                                                                                                                         
+King            Steven          17-JUL-87  20.483871          2                                                                                                                                         
+Kochhar         Neena           21-SEP-89 18.3548387          2                                                                                                                                         
+De Haan         Lex             13-JAN-93 26.6129032          3                                                                                                                                         
+Hunold          Alexander       03-JAN-90 26.9354839          3                                                                                                                                         
+Ernst           Bruce           21-MAY-91 22.3548387          2                                                                                                                                         
+Lorentz         Diana           07-FEB-99 25.8064516          3                                                                                                                                         
+Mourgos         Kevin           16-NOV-99  16.516129          2                                                                                                                                         
+Rajs            Trenna          17-OCT-95  17.483871          2                                                                                                                                         
+Davies          Curtis          29-JAN-97 26.0967742          3                                                                                                                                         
+Matos           Randall         15-MAR-98 24.5483871          3                                                                                                                                         
+Vargas          Peter           09-JUL-98 20.7419355          2                                                                                                                                         
+Zlotkey         Eleni           29-JAN-00 26.0967742          3                                                                                                                                         
+Abel            Ellen           11-MAY-96 22.6774194          2                                                                                                                                         
+Taylor          Jonathon        24-MAR-98 24.2580645          3                                                                                                                                         
+Grant           Kimerely        24-MAY-99 22.2580645          2                                                                                                                                         
+Whalen          Jennifer        17-SEP-87  18.483871          2                                                                                                                                         
+Hartstein       Michael         17-FEB-96  25.483871          3                                                                                                                                         
+Fay             Pat             17-AUG-97  19.483871          2                                                                                                                                         
+Higgins         Shelley         07-JUN-94 21.8064516          2                                                                                                                                         
+Gietz           William         07-JUN-94 21.8064516          2                                                                                                                                         
+
+20 rows selected.
+
+SQL> SELECT LAST_NAME , FIRST_NAME , HIRE_DATE , MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE) MONTHS,
+  2  MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE)/9.6 DIGIT FROM EMPLOYEES;
+
+LAST_NAME       FIRST_NAME      HIRE_DATE     MONTHS      DIGIT                                                                                                                                         
+--------------- --------------- --------- ---------- ----------                                                                                                                                         
+King            Steven          17-JUL-87  20.483871 2.13373656                                                                                                                                         
+Kochhar         Neena           21-SEP-89 18.3548387 1.91196237                                                                                                                                         
+De Haan         Lex             13-JAN-93 26.6129032 2.77217742                                                                                                                                         
+Hunold          Alexander       03-JAN-90 26.9354839 2.80577957                                                                                                                                         
+Ernst           Bruce           21-MAY-91 22.3548387 2.32862903                                                                                                                                         
+Lorentz         Diana           07-FEB-99 25.8064516 2.68817204                                                                                                                                         
+Mourgos         Kevin           16-NOV-99  16.516129 1.72043011                                                                                                                                         
+Rajs            Trenna          17-OCT-95  17.483871 1.82123656                                                                                                                                         
+Davies          Curtis          29-JAN-97 26.0967742 2.71841398                                                                                                                                         
+Matos           Randall         15-MAR-98 24.5483871 2.55712366                                                                                                                                         
+Vargas          Peter           09-JUL-98 20.7419355 2.16061828                                                                                                                                         
+Zlotkey         Eleni           29-JAN-00 26.0967742 2.71841398                                                                                                                                         
+Abel            Ellen           11-MAY-96 22.6774194 2.36223118                                                                                                                                         
+Taylor          Jonathon        24-MAR-98 24.2580645 2.52688172                                                                                                                                         
+Grant           Kimerely        24-MAY-99 22.2580645 2.31854839                                                                                                                                         
+Whalen          Jennifer        17-SEP-87  18.483871 1.92540323                                                                                                                                         
+Hartstein       Michael         17-FEB-96  25.483871 2.65456989                                                                                                                                         
+Fay             Pat             17-AUG-97  19.483871 2.02956989                                                                                                                                         
+Higgins         Shelley         07-JUN-94 21.8064516 2.27150538                                                                                                                                         
+Gietz           William         07-JUN-94 21.8064516 2.27150538                                                                                                                                         
+
+20 rows selected.
+
+SQL> SELECT LAST_NAME , FIRST_NAME , HIRE_DATE , MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE) MONTHS,
+  2  5 - MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE)/9.6 DIGIT FROM EMPLOYEES;
+
+LAST_NAME       FIRST_NAME      HIRE_DATE     MONTHS      DIGIT                                                                                                                                         
+--------------- --------------- --------- ---------- ----------                                                                                                                                         
+King            Steven          17-JUL-87  20.483871 2.86626344                                                                                                                                         
+Kochhar         Neena           21-SEP-89 18.3548387 3.08803763                                                                                                                                         
+De Haan         Lex             13-JAN-93 26.6129032 2.22782258                                                                                                                                         
+Hunold          Alexander       03-JAN-90 26.9354839 2.19422043                                                                                                                                         
+Ernst           Bruce           21-MAY-91 22.3548387 2.67137097                                                                                                                                         
+Lorentz         Diana           07-FEB-99 25.8064516 2.31182796                                                                                                                                         
+Mourgos         Kevin           16-NOV-99  16.516129 3.27956989                                                                                                                                         
+Rajs            Trenna          17-OCT-95  17.483871 3.17876344                                                                                                                                         
+Davies          Curtis          29-JAN-97 26.0967742 2.28158602                                                                                                                                         
+Matos           Randall         15-MAR-98 24.5483871 2.44287634                                                                                                                                         
+Vargas          Peter           09-JUL-98 20.7419355 2.83938172                                                                                                                                         
+Zlotkey         Eleni           29-JAN-00 26.0967742 2.28158602                                                                                                                                         
+Abel            Ellen           11-MAY-96 22.6774194 2.63776882                                                                                                                                         
+Taylor          Jonathon        24-MAR-98 24.2580645 2.47311828                                                                                                                                         
+Grant           Kimerely        24-MAY-99 22.2580645 2.68145161                                                                                                                                         
+Whalen          Jennifer        17-SEP-87  18.483871 3.07459677                                                                                                                                         
+Hartstein       Michael         17-FEB-96  25.483871 2.34543011                                                                                                                                         
+Fay             Pat             17-AUG-97  19.483871 2.97043011                                                                                                                                         
+Higgins         Shelley         07-JUN-94 21.8064516 2.72849462                                                                                                                                         
+Gietz           William         07-JUN-94 21.8064516 2.72849462                                                                                                                                         
+
+20 rows selected.
+
+SQL> SELECT LAST_NAME , FIRST_NAME , HIRE_DATE , MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE) MONTHS,
+  2  TRUNC(5 - MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE)/9.6) DIGIT FROM EMPLOYEES;
+
+LAST_NAME       FIRST_NAME      HIRE_DATE     MONTHS      DIGIT                                                                                                                                         
+--------------- --------------- --------- ---------- ----------                                                                                                                                         
+King            Steven          17-JUL-87  20.483871          2                                                                                                                                         
+Kochhar         Neena           21-SEP-89 18.3548387          3                                                                                                                                         
+De Haan         Lex             13-JAN-93 26.6129032          2                                                                                                                                         
+Hunold          Alexander       03-JAN-90 26.9354839          2                                                                                                                                         
+Ernst           Bruce           21-MAY-91 22.3548387          2                                                                                                                                         
+Lorentz         Diana           07-FEB-99 25.8064516          2                                                                                                                                         
+Mourgos         Kevin           16-NOV-99  16.516129          3                                                                                                                                         
+Rajs            Trenna          17-OCT-95  17.483871          3                                                                                                                                         
+Davies          Curtis          29-JAN-97 26.0967742          2                                                                                                                                         
+Matos           Randall         15-MAR-98 24.5483871          2                                                                                                                                         
+Vargas          Peter           09-JUL-98 20.7419355          2                                                                                                                                         
+Zlotkey         Eleni           29-JAN-00 26.0967742          2                                                                                                                                         
+Abel            Ellen           11-MAY-96 22.6774194          2                                                                                                                                         
+Taylor          Jonathon        24-MAR-98 24.2580645          2                                                                                                                                         
+Grant           Kimerely        24-MAY-99 22.2580645          2                                                                                                                                         
+Whalen          Jennifer        17-SEP-87  18.483871          3                                                                                                                                         
+Hartstein       Michael         17-FEB-96  25.483871          2                                                                                                                                         
+Fay             Pat             17-AUG-97  19.483871          2                                                                                                                                         
+Higgins         Shelley         07-JUN-94 21.8064516          2                                                                                                                                         
+Gietz           William         07-JUN-94 21.8064516          2                                                                                                                                         
+
+20 rows selected.
+
+SQL> SELECT LAST_NAME , FIRST_NAME , HIRE_DATE ,
+  2  ADD_MONTHS(HIRE_DATE,12*TRUNC(5 - MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE)/9.6)) FROM EMPLOYEES;
+
+LAST_NAME       FIRST_NAME      HIRE_DATE ADD_MONTH                                                                                                                                                     
+--------------- --------------- --------- ---------                                                                                                                                                     
+King            Steven          17-JUL-87 17-JUL-89                                                                                                                                                     
+Kochhar         Neena           21-SEP-89 21-SEP-92                                                                                                                                                     
+De Haan         Lex             13-JAN-93 13-JAN-95                                                                                                                                                     
+Hunold          Alexander       03-JAN-90 03-JAN-92                                                                                                                                                     
+Ernst           Bruce           21-MAY-91 21-MAY-93                                                                                                                                                     
+Lorentz         Diana           07-FEB-99 07-FEB-01                                                                                                                                                     
+Mourgos         Kevin           16-NOV-99 16-NOV-02                                                                                                                                                     
+Rajs            Trenna          17-OCT-95 17-OCT-98                                                                                                                                                     
+Davies          Curtis          29-JAN-97 29-JAN-99                                                                                                                                                     
+Matos           Randall         15-MAR-98 15-MAR-00                                                                                                                                                     
+Vargas          Peter           09-JUL-98 09-JUL-00                                                                                                                                                     
+Zlotkey         Eleni           29-JAN-00 29-JAN-02                                                                                                                                                     
+Abel            Ellen           11-MAY-96 11-MAY-98                                                                                                                                                     
+Taylor          Jonathon        24-MAR-98 24-MAR-00                                                                                                                                                     
+Grant           Kimerely        24-MAY-99 24-MAY-01                                                                                                                                                     
+Whalen          Jennifer        17-SEP-87 17-SEP-90                                                                                                                                                     
+Hartstein       Michael         17-FEB-96 17-FEB-98                                                                                                                                                     
+Fay             Pat             17-AUG-97 17-AUG-99                                                                                                                                                     
+Higgins         Shelley         07-JUN-94 07-JUN-96                                                                                                                                                     
+Gietz           William         07-JUN-94 07-JUN-96                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SELECT LAST_NAME , FIRST_NAME , HIRE_DATE ,
+  2  ADD_MONTHS(TRUNC(ADD_MONTHS(HIRE_DATE,12*TRUNC(5 - MONTHS_BETWEEN(ADD_MONTHS(TRUNC(HIRE_DATE,'RRRR'),12*2+3),HIRE_DATE)/9.6)),'RRRR'),3) FROM EMPLOYEES;
+
+LAST_NAME       FIRST_NAME      HIRE_DATE ADD_MONTH                                                                                                                                                     
+--------------- --------------- --------- ---------                                                                                                                                                     
+King            Steven          17-JUL-87 01-APR-89                                                                                                                                                     
+Kochhar         Neena           21-SEP-89 01-APR-92                                                                                                                                                     
+De Haan         Lex             13-JAN-93 01-APR-95                                                                                                                                                     
+Hunold          Alexander       03-JAN-90 01-APR-92                                                                                                                                                     
+Ernst           Bruce           21-MAY-91 01-APR-93                                                                                                                                                     
+Lorentz         Diana           07-FEB-99 01-APR-01                                                                                                                                                     
+Mourgos         Kevin           16-NOV-99 01-APR-02                                                                                                                                                     
+Rajs            Trenna          17-OCT-95 01-APR-98                                                                                                                                                     
+Davies          Curtis          29-JAN-97 01-APR-99                                                                                                                                                     
+Matos           Randall         15-MAR-98 01-APR-00                                                                                                                                                     
+Vargas          Peter           09-JUL-98 01-APR-00                                                                                                                                                     
+Zlotkey         Eleni           29-JAN-00 01-APR-02                                                                                                                                                     
+Abel            Ellen           11-MAY-96 01-APR-98                                                                                                                                                     
+Taylor          Jonathon        24-MAR-98 01-APR-00                                                                                                                                                     
+Grant           Kimerely        24-MAY-99 01-APR-01                                                                                                                                                     
+Whalen          Jennifer        17-SEP-87 01-APR-90                                                                                                                                                     
+Hartstein       Michael         17-FEB-96 01-APR-98                                                                                                                                                     
+Fay             Pat             17-AUG-97 01-APR-99                                                                                                                                                     
+Higgins         Shelley         07-JUN-94 01-APR-96                                                                                                                                                     
+Gietz           William         07-JUN-94 01-APR-96                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SPOOL OFF

@@ -1,0 +1,1076 @@
+SQL> 
+SQL> REM TO_DATE : FOR CALCULATION
+SQL> 
+SQL> SELECT FIRST_NAME , SYSDATE - HIRE_DATE DAYS_WORKED FROM EMPLOYEES;
+
+FIRST_NAME      DAYS_WORKED                                                                                                                                                                             
+--------------- -----------                                                                                                                                                                             
+Steven           13584.7696                                                                                                                                                                             
+Neena            12787.7696                                                                                                                                                                             
+Lex              11577.7696                                                                                                                                                                             
+Alexander        12683.7696                                                                                                                                                                             
+Bruce            12180.7696                                                                                                                                                                             
+Diana            9361.76963                                                                                                                                                                             
+Kevin            9079.76963                                                                                                                                                                             
+Trenna           10570.7696                                                                                                                                                                             
+Curtis           10100.7696                                                                                                                                                                             
+Randall          9690.76963                                                                                                                                                                             
+Peter            9574.76963                                                                                                                                                                             
+Eleni            9005.76963                                                                                                                                                                             
+Ellen            10363.7696                                                                                                                                                                             
+Jonathon         9681.76963                                                                                                                                                                             
+Kimerely         9255.76963                                                                                                                                                                             
+Jennifer         13522.7696                                                                                                                                                                             
+Michael          10447.7696                                                                                                                                                                             
+Pat              9900.76963                                                                                                                                                                             
+Shelley          11067.7696                                                                                                                                                                             
+William          11067.7696                                                                                                                                                                             
+
+20 rows selected.
+
+SQL> SELECT FIRST_NAME , TRUNC(SYSDATE - HIRE_DATE) COMPLETED_DAYS_WORKED FROM EMPLOYEES;
+
+FIRST_NAME      COMPLETED_DAYS_WORKED                                                                                                                                                                   
+--------------- ---------------------                                                                                                                                                                   
+Steven                          13584                                                                                                                                                                   
+Neena                           12787                                                                                                                                                                   
+Lex                             11577                                                                                                                                                                   
+Alexander                       12683                                                                                                                                                                   
+Bruce                           12180                                                                                                                                                                   
+Diana                            9361                                                                                                                                                                   
+Kevin                            9079                                                                                                                                                                   
+Trenna                          10570                                                                                                                                                                   
+Curtis                          10100                                                                                                                                                                   
+Randall                          9690                                                                                                                                                                   
+Peter                            9574                                                                                                                                                                   
+Eleni                            9005                                                                                                                                                                   
+Ellen                           10363                                                                                                                                                                   
+Jonathon                         9681                                                                                                                                                                   
+Kimerely                         9255                                                                                                                                                                   
+Jennifer                        13522                                                                                                                                                                   
+Michael                         10447                                                                                                                                                                   
+Pat                              9900                                                                                                                                                                   
+Shelley                         11067                                                                                                                                                                   
+William                         11067                                                                                                                                                                   
+
+20 rows selected.
+
+SQL> CONN SCOTT/TIGER
+Connected.
+SQL> 
+SQL> SELECT '15-AUG-47' - '31-MAY-44' "DAYS" FROM DUAL;
+SELECT '15-AUG-47' - '31-MAY-44' "DAYS" FROM DUAL
+       *
+ERROR at line 1:
+ORA-01722: invalid number 
+
+
+SQL> SELECT TO_DATE('15-AUG-47') - TO_DATE('31-MAY-44') "DAYS" FROM DUAL;
+
+      DAYS                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      1171                                                                                                                                                                                              
+
+SQL> REM TO_DATE SYNTAX : TO_DATE('VALUE','FORMAT')
+SQL> 
+SQL> REM 1 DEFAULT : FORMAT OPTIONAL
+SQL> 
+SQL> REM 2 COMPATIBLE : FORMAT OPTIONAL :DD/MON/RR  DD/MON\RR  DD/MONRR  DDMONRR  DDMOnThrr    ddmoNTHrr
+SQL> 
+SQL> REM 3 INCOMPATIBLE : COMPULSORY/MANDATORY : DD-MM-RR   RR-MON-DD  MON-DD-RR  MON-RR-DD
+SQL> 
+SQL> 
+SQL> SELECT TO_DATE('15-augUST-47') - TO_DATE('31MAY44') "DAYS" FROM DUAL;
+
+      DAYS                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      1171                                                                                                                                                                                              
+
+SQL> SELECT TO_DATE('15augUST1947') - TO_DATE('31MAY1944') "DAYS" FROM DUAL;
+
+      DAYS                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      1171                                                                                                                                                                                              
+
+SQL> SELECT TO_DATE('15-08-1947') - TO_DATE('31-05-1944') "DAYS" FROM DUAL;
+SELECT TO_DATE('15-08-1947') - TO_DATE('31-05-1944') "DAYS" FROM DUAL
+               *
+ERROR at line 1:
+ORA-01843: not a valid month 
+
+
+SQL> REM DD : DATE
+SQL> 
+SQL> REM MM , MON , MONTH : MONTH
+SQL> 
+SQL> REM RR  , YY , RRRR , YYYY : YEAR
+SQL> 
+SQL> SELECT TO_DATE('15-08-1947','DD-MM-RRRR') - TO_DATE('05-1944-31','MM-YYYY-DD') "DAYS" FROM DUAL;
+
+      DAYS                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      1171                                                                                                                                                                                              
+
+SQL> REM YY CENTURY : 2000 TO 2099 :
+SQL> 
+SQL> REM RR CENTURY : CURRENT YEAR : 2024 : 2000 TO 2049 , PREVIOUS : 1950 TO 1999 : RR CENTURY : 1950 TO 2049
+SQL> 
+SQL> REM 12-MAY-98 -> 12-MAY-1998
+SQL> 
+SQL> REM 30-AUG-05 -> 30-AUG-2005
+SQL> 
+SQL> 
+SQL> 
+SQL> REM 1 13-MAR-73  , 15-JANUARY-71 (DAYS)
+SQL> 
+SQL> REM 2 30-08-2005 , 20-JAN-2002 (WEEKS)
+SQL> 
+SQL> 
+SQL> 
+SQL> REM 1 13-MAR-73  , 15-JANUARY-71 (DAYS)
+SQL> 
+SQL> SELECT TO_DATE('13-MAR-73') - TO_DATE('15-JANUARY-71') FROM DUAL;
+
+TO_DATE('13-MAR-73')-TO_DATE('15-JANUARY-71')                                                                                                                                                           
+---------------------------------------------                                                                                                                                                           
+                                          788                                                                                                                                                           
+
+SQL> REM 2 30-08-2005 , 20-JAN-2002 (WEEKS)
+SQL> 
+SQL> SELECT (TO_DATE('30-08-2005','DD-MM-RRRR') - TO_DATE('20-JAN-2002'))/7 WEEKS FROM DUAL;
+
+     WEEKS                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+188.285714                                                                                                                                                                                              
+
+SQL> SELECT TRUNC((TO_DATE('30-08-2005','DD-MM-RRRR') - TO_DATE('20-JAN-2002'))/7) WEEKS FROM DUAL;
+
+     WEEKS                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+       188                                                                                                                                                                                              
+
+SQL> REM TO_CHAR : TO CONVERT NUMBER/DATE VALUE INTO CHARACTER TYPE
+SQL> 
+SQL> REM PURPOSE : TO DISPLAY NUMBER/DATE TYPE VALUE IN USER DEFINED/NON-DEFAULT FORMAT
+SQL> 
+SQL> REM TO_CHAR : FOR CONVERTING NUMBER VALUE INTO CHARACTER TYPE
+SQL> 
+SQL> REM LIST OF VALID NUMBER FORMAT CHARACTERS : 9 0   . ,   D G   $ L U   S MI PR   EEEE or eeee    V
+SQL> 
+SQL> 
+SQL> 
+SQL> SELECT SALARY FROM EMPLOYEES;
+
+    SALARY                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+     24000                                                                                                                                                                                              
+     17000                                                                                                                                                                                              
+     17000                                                                                                                                                                                              
+      9000                                                                                                                                                                                              
+      6000                                                                                                                                                                                              
+      4200                                                                                                                                                                                              
+      5800                                                                                                                                                                                              
+      3500                                                                                                                                                                                              
+      3100                                                                                                                                                                                              
+      2600                                                                                                                                                                                              
+      2500                                                                                                                                                                                              
+     10500                                                                                                                                                                                              
+     11000                                                                                                                                                                                              
+      8600                                                                                                                                                                                              
+      7000                                                                                                                                                                                              
+      4400                                                                                                                                                                                              
+     13000                                                                                                                                                                                              
+      6000                                                                                                                                                                                              
+     12000                                                                                                                                                                                              
+      8300                                                                                                                                                                                              
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99999') FROM EMPLOYEES;
+
+    SALARY TO_CHA                                                                                                                                                                                       
+---------- ------                                                                                                                                                                                       
+     24000  24000                                                                                                                                                                                       
+     17000  17000                                                                                                                                                                                       
+     17000  17000                                                                                                                                                                                       
+      9000   9000                                                                                                                                                                                       
+      6000   6000                                                                                                                                                                                       
+      4200   4200                                                                                                                                                                                       
+      5800   5800                                                                                                                                                                                       
+      3500   3500                                                                                                                                                                                       
+      3100   3100                                                                                                                                                                                       
+      2600   2600                                                                                                                                                                                       
+      2500   2500                                                                                                                                                                                       
+     10500  10500                                                                                                                                                                                       
+     11000  11000                                                                                                                                                                                       
+      8600   8600                                                                                                                                                                                       
+      7000   7000                                                                                                                                                                                       
+      4400   4400                                                                                                                                                                                       
+     13000  13000                                                                                                                                                                                       
+      6000   6000                                                                                                                                                                                       
+     12000  12000                                                                                                                                                                                       
+      8300   8300                                                                                                                                                                                       
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'00000') FROM EMPLOYEES;
+
+    SALARY TO_CHA                                                                                                                                                                                       
+---------- ------                                                                                                                                                                                       
+     24000  24000                                                                                                                                                                                       
+     17000  17000                                                                                                                                                                                       
+     17000  17000                                                                                                                                                                                       
+      9000  09000                                                                                                                                                                                       
+      6000  06000                                                                                                                                                                                       
+      4200  04200                                                                                                                                                                                       
+      5800  05800                                                                                                                                                                                       
+      3500  03500                                                                                                                                                                                       
+      3100  03100                                                                                                                                                                                       
+      2600  02600                                                                                                                                                                                       
+      2500  02500                                                                                                                                                                                       
+     10500  10500                                                                                                                                                                                       
+     11000  11000                                                                                                                                                                                       
+      8600  08600                                                                                                                                                                                       
+      7000  07000                                                                                                                                                                                       
+      4400  04400                                                                                                                                                                                       
+     13000  13000                                                                                                                                                                                       
+      6000  06000                                                                                                                                                                                       
+     12000  12000                                                                                                                                                                                       
+      8300  08300                                                                                                                                                                                       
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'00990') FROM EMPLOYEES;
+
+    SALARY TO_CHA                                                                                                                                                                                       
+---------- ------                                                                                                                                                                                       
+     24000  24000                                                                                                                                                                                       
+     17000  17000                                                                                                                                                                                       
+     17000  17000                                                                                                                                                                                       
+      9000  09000                                                                                                                                                                                       
+      6000  06000                                                                                                                                                                                       
+      4200  04200                                                                                                                                                                                       
+      5800  05800                                                                                                                                                                                       
+      3500  03500                                                                                                                                                                                       
+      3100  03100                                                                                                                                                                                       
+      2600  02600                                                                                                                                                                                       
+      2500  02500                                                                                                                                                                                       
+     10500  10500                                                                                                                                                                                       
+     11000  11000                                                                                                                                                                                       
+      8600  08600                                                                                                                                                                                       
+      7000  07000                                                                                                                                                                                       
+      4400  04400                                                                                                                                                                                       
+     13000  13000                                                                                                                                                                                       
+      6000  06000                                                                                                                                                                                       
+     12000  12000                                                                                                                                                                                       
+      8300  08300                                                                                                                                                                                       
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'90990') FROM EMPLOYEES;
+
+    SALARY TO_CHA                                                                                                                                                                                       
+---------- ------                                                                                                                                                                                       
+     24000  24000                                                                                                                                                                                       
+     17000  17000                                                                                                                                                                                       
+     17000  17000                                                                                                                                                                                       
+      9000   9000                                                                                                                                                                                       
+      6000   6000                                                                                                                                                                                       
+      4200   4200                                                                                                                                                                                       
+      5800   5800                                                                                                                                                                                       
+      3500   3500                                                                                                                                                                                       
+      3100   3100                                                                                                                                                                                       
+      2600   2600                                                                                                                                                                                       
+      2500   2500                                                                                                                                                                                       
+     10500  10500                                                                                                                                                                                       
+     11000  11000                                                                                                                                                                                       
+      8600   8600                                                                                                                                                                                       
+      7000   7000                                                                                                                                                                                       
+      4400   4400                                                                                                                                                                                       
+     13000  13000                                                                                                                                                                                       
+      6000   6000                                                                                                                                                                                       
+     12000  12000                                                                                                                                                                                       
+      8300   8300                                                                                                                                                                                       
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'90440') FROM EMPLOYEES;
+SELECT SALARY , TO_CHAR(SALARY,'90440') FROM EMPLOYEES
+                               *
+ERROR at line 1:
+ORA-01481: invalid number format model 
+
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99999.99') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(S                                                                                                                                                                                    
+---------- ---------                                                                                                                                                                                    
+     24000  24000.00                                                                                                                                                                                    
+     17000  17000.00                                                                                                                                                                                    
+     17000  17000.00                                                                                                                                                                                    
+      9000   9000.00                                                                                                                                                                                    
+      6000   6000.00                                                                                                                                                                                    
+      4200   4200.00                                                                                                                                                                                    
+      5800   5800.00                                                                                                                                                                                    
+      3500   3500.00                                                                                                                                                                                    
+      3100   3100.00                                                                                                                                                                                    
+      2600   2600.00                                                                                                                                                                                    
+      2500   2500.00                                                                                                                                                                                    
+     10500  10500.00                                                                                                                                                                                    
+     11000  11000.00                                                                                                                                                                                    
+      8600   8600.00                                                                                                                                                                                    
+      7000   7000.00                                                                                                                                                                                    
+      4400   4400.00                                                                                                                                                                                    
+     13000  13000.00                                                                                                                                                                                    
+      6000   6000.00                                                                                                                                                                                    
+     12000  12000.00                                                                                                                                                                                    
+      8300   8300.00                                                                                                                                                                                    
+
+20 rows selected.
+
+SQL> REM LIST OF VALID NUMBER FORMAT CHARACTERS : 9 0   . ,   D G   $ L U   S MI PR   EEEE or eeee    V
+SQL> 
+SQL> 
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99,999') FROM EMPLOYEES;
+
+    SALARY TO_CHAR                                                                                                                                                                                      
+---------- -------                                                                                                                                                                                      
+     24000  24,000                                                                                                                                                                                      
+     17000  17,000                                                                                                                                                                                      
+     17000  17,000                                                                                                                                                                                      
+      9000   9,000                                                                                                                                                                                      
+      6000   6,000                                                                                                                                                                                      
+      4200   4,200                                                                                                                                                                                      
+      5800   5,800                                                                                                                                                                                      
+      3500   3,500                                                                                                                                                                                      
+      3100   3,100                                                                                                                                                                                      
+      2600   2,600                                                                                                                                                                                      
+      2500   2,500                                                                                                                                                                                      
+     10500  10,500                                                                                                                                                                                      
+     11000  11,000                                                                                                                                                                                      
+      8600   8,600                                                                                                                                                                                      
+      7000   7,000                                                                                                                                                                                      
+      4400   4,400                                                                                                                                                                                      
+     13000  13,000                                                                                                                                                                                      
+      6000   6,000                                                                                                                                                                                      
+     12000  12,000                                                                                                                                                                                      
+      8300   8,300                                                                                                                                                                                      
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99999^99') FROM EMPLOYEES;
+SELECT SALARY , TO_CHAR(SALARY,'99999^99') FROM EMPLOYEES
+                               *
+ERROR at line 1:
+ORA-01481: invalid number format model 
+
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99#999') FROM EMPLOYEES;
+SELECT SALARY , TO_CHAR(SALARY,'99#999') FROM EMPLOYEES
+                               *
+ERROR at line 1:
+ORA-01481: invalid number format model 
+
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99G999D99') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SA                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+     24000  24,000.00                                                                                                                                                                                   
+     17000  17,000.00                                                                                                                                                                                   
+     17000  17,000.00                                                                                                                                                                                   
+      9000   9,000.00                                                                                                                                                                                   
+      6000   6,000.00                                                                                                                                                                                   
+      4200   4,200.00                                                                                                                                                                                   
+      5800   5,800.00                                                                                                                                                                                   
+      3500   3,500.00                                                                                                                                                                                   
+      3100   3,100.00                                                                                                                                                                                   
+      2600   2,600.00                                                                                                                                                                                   
+      2500   2,500.00                                                                                                                                                                                   
+     10500  10,500.00                                                                                                                                                                                   
+     11000  11,000.00                                                                                                                                                                                   
+      8600   8,600.00                                                                                                                                                                                   
+      7000   7,000.00                                                                                                                                                                                   
+      4400   4,400.00                                                                                                                                                                                   
+     13000  13,000.00                                                                                                                                                                                   
+      6000   6,000.00                                                                                                                                                                                   
+     12000  12,000.00                                                                                                                                                                                   
+      8300   8,300.00                                                                                                                                                                                   
+
+20 rows selected.
+
+SQL> ALTER SESSION SET NLS_NUMERIC_CHARACTERS = '^#';
+
+Session altered.
+
+SQL> SELECT * FROM NLS_SESSION_PARAMETERS;
+
+PARAMETER                                                                                                                                                                                               
+------------------------------------------------------------------------------------------------------------------------                                                                                
+VALUE                                                                                                                                                                                                   
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+NLS_LANGUAGE                                                                                                                                                                                            
+AMERICAN                                                                                                                                                                                                
+                                                                                                                                                                                                        
+NLS_TERRITORY                                                                                                                                                                                           
+AMERICA                                                                                                                                                                                                 
+                                                                                                                                                                                                        
+NLS_CURRENCY                                                                                                                                                                                            
+$                                                                                                                                                                                                       
+                                                                                                                                                                                                        
+NLS_ISO_CURRENCY                                                                                                                                                                                        
+AMERICA                                                                                                                                                                                                 
+                                                                                                                                                                                                        
+NLS_NUMERIC_CHARACTERS                                                                                                                                                                                  
+^#                                                                                                                                                                                                      
+                                                                                                                                                                                                        
+NLS_CALENDAR                                                                                                                                                                                            
+GREGORIAN                                                                                                                                                                                               
+                                                                                                                                                                                                        
+NLS_DATE_FORMAT                                                                                                                                                                                         
+
+PARAMETER                                                                                                                                                                                               
+------------------------------------------------------------------------------------------------------------------------                                                                                
+VALUE                                                                                                                                                                                                   
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DD-MON-RR                                                                                                                                                                                               
+                                                                                                                                                                                                        
+NLS_DATE_LANGUAGE                                                                                                                                                                                       
+AMERICAN                                                                                                                                                                                                
+                                                                                                                                                                                                        
+NLS_SORT                                                                                                                                                                                                
+BINARY                                                                                                                                                                                                  
+                                                                                                                                                                                                        
+NLS_TIME_FORMAT                                                                                                                                                                                         
+HH.MI.SSXFF AM                                                                                                                                                                                          
+                                                                                                                                                                                                        
+NLS_TIMESTAMP_FORMAT                                                                                                                                                                                    
+DD-MON-RR HH.MI.SSXFF AM                                                                                                                                                                                
+                                                                                                                                                                                                        
+NLS_TIME_TZ_FORMAT                                                                                                                                                                                      
+HH.MI.SSXFF AM TZR                                                                                                                                                                                      
+                                                                                                                                                                                                        
+NLS_TIMESTAMP_TZ_FORMAT                                                                                                                                                                                 
+DD-MON-RR HH.MI.SSXFF AM TZR                                                                                                                                                                            
+
+PARAMETER                                                                                                                                                                                               
+------------------------------------------------------------------------------------------------------------------------                                                                                
+VALUE                                                                                                                                                                                                   
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                                                                                                                                        
+NLS_DUAL_CURRENCY                                                                                                                                                                                       
+$                                                                                                                                                                                                       
+                                                                                                                                                                                                        
+NLS_COMP                                                                                                                                                                                                
+BINARY                                                                                                                                                                                                  
+                                                                                                                                                                                                        
+NLS_LENGTH_SEMANTICS                                                                                                                                                                                    
+BYTE                                                                                                                                                                                                    
+                                                                                                                                                                                                        
+NLS_NCHAR_CONV_EXCP                                                                                                                                                                                     
+FALSE                                                                                                                                                                                                   
+                                                                                                                                                                                                        
+
+17 rows selected.
+
+SQL> COL PARAMETER FORMAT A30
+SQL> COL VALUE FORMAT A30
+SQL> 
+SQL> SELECT * FROM NLS_SESSION_PARAMETERS;
+
+PARAMETER                      VALUE                                                                                                                                                                    
+------------------------------ ------------------------------                                                                                                                                           
+NLS_LANGUAGE                   AMERICAN                                                                                                                                                                 
+NLS_TERRITORY                  AMERICA                                                                                                                                                                  
+NLS_CURRENCY                   $                                                                                                                                                                        
+NLS_ISO_CURRENCY               AMERICA                                                                                                                                                                  
+NLS_NUMERIC_CHARACTERS         ^#                                                                                                                                                                       
+NLS_CALENDAR                   GREGORIAN                                                                                                                                                                
+NLS_DATE_FORMAT                DD-MON-RR                                                                                                                                                                
+NLS_DATE_LANGUAGE              AMERICAN                                                                                                                                                                 
+NLS_SORT                       BINARY                                                                                                                                                                   
+NLS_TIME_FORMAT                HH.MI.SSXFF AM                                                                                                                                                           
+NLS_TIMESTAMP_FORMAT           DD-MON-RR HH.MI.SSXFF AM                                                                                                                                                 
+NLS_TIME_TZ_FORMAT             HH.MI.SSXFF AM TZR                                                                                                                                                       
+NLS_TIMESTAMP_TZ_FORMAT        DD-MON-RR HH.MI.SSXFF AM TZR                                                                                                                                             
+NLS_DUAL_CURRENCY              $                                                                                                                                                                        
+NLS_COMP                       BINARY                                                                                                                                                                   
+NLS_LENGTH_SEMANTICS           BYTE                                                                                                                                                                     
+NLS_NCHAR_CONV_EXCP            FALSE                                                                                                                                                                    
+
+17 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99G999D99') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SA                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+     24000  24#000^00                                                                                                                                                                                   
+     17000  17#000^00                                                                                                                                                                                   
+     17000  17#000^00                                                                                                                                                                                   
+      9000   9#000^00                                                                                                                                                                                   
+      6000   6#000^00                                                                                                                                                                                   
+      4200   4#200^00                                                                                                                                                                                   
+      5800   5#800^00                                                                                                                                                                                   
+      3500   3#500^00                                                                                                                                                                                   
+      3100   3#100^00                                                                                                                                                                                   
+      2600   2#600^00                                                                                                                                                                                   
+      2500   2#500^00                                                                                                                                                                                   
+     10500  10#500^00                                                                                                                                                                                   
+     11000  11#000^00                                                                                                                                                                                   
+      8600   8#600^00                                                                                                                                                                                   
+      7000   7#000^00                                                                                                                                                                                   
+      4400   4#400^00                                                                                                                                                                                   
+     13000  13#000^00                                                                                                                                                                                   
+      6000   6#000^00                                                                                                                                                                                   
+     12000  12#000^00                                                                                                                                                                                   
+      8300   8#300^00                                                                                                                                                                                   
+
+20 rows selected.
+
+SQL> REM LIST OF VALID NUMBER FORMAT CHARACTERS : 9 0   . ,   D G   $ L U   S MI PR   EEEE or eeee    V
+SQL> 
+SQL> 
+SQL> SELECT SALARY , TO_CHAR(SALARY,'$99999.99') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SA                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+     24000  $24000.00                                                                                                                                                                                   
+     17000  $17000.00                                                                                                                                                                                   
+     17000  $17000.00                                                                                                                                                                                   
+      9000   $9000.00                                                                                                                                                                                   
+      6000   $6000.00                                                                                                                                                                                   
+      4200   $4200.00                                                                                                                                                                                   
+      5800   $5800.00                                                                                                                                                                                   
+      3500   $3500.00                                                                                                                                                                                   
+      3100   $3100.00                                                                                                                                                                                   
+      2600   $2600.00                                                                                                                                                                                   
+      2500   $2500.00                                                                                                                                                                                   
+     10500  $10500.00                                                                                                                                                                                   
+     11000  $11000.00                                                                                                                                                                                   
+      8600   $8600.00                                                                                                                                                                                   
+      7000   $7000.00                                                                                                                                                                                   
+      4400   $4400.00                                                                                                                                                                                   
+     13000  $13000.00                                                                                                                                                                                   
+      6000   $6000.00                                                                                                                                                                                   
+     12000  $12000.00                                                                                                                                                                                   
+      8300   $8300.00                                                                                                                                                                                   
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99999.99$') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SA                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+     24000  $24000.00                                                                                                                                                                                   
+     17000  $17000.00                                                                                                                                                                                   
+     17000  $17000.00                                                                                                                                                                                   
+      9000   $9000.00                                                                                                                                                                                   
+      6000   $6000.00                                                                                                                                                                                   
+      4200   $4200.00                                                                                                                                                                                   
+      5800   $5800.00                                                                                                                                                                                   
+      3500   $3500.00                                                                                                                                                                                   
+      3100   $3100.00                                                                                                                                                                                   
+      2600   $2600.00                                                                                                                                                                                   
+      2500   $2500.00                                                                                                                                                                                   
+     10500  $10500.00                                                                                                                                                                                   
+     11000  $11000.00                                                                                                                                                                                   
+      8600   $8600.00                                                                                                                                                                                   
+      7000   $7000.00                                                                                                                                                                                   
+      4400   $4400.00                                                                                                                                                                                   
+     13000  $13000.00                                                                                                                                                                                   
+      6000   $6000.00                                                                                                                                                                                   
+     12000  $12000.00                                                                                                                                                                                   
+      8300   $8300.00                                                                                                                                                                                   
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99$999.99') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SA                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+     24000  $24000.00                                                                                                                                                                                   
+     17000  $17000.00                                                                                                                                                                                   
+     17000  $17000.00                                                                                                                                                                                   
+      9000   $9000.00                                                                                                                                                                                   
+      6000   $6000.00                                                                                                                                                                                   
+      4200   $4200.00                                                                                                                                                                                   
+      5800   $5800.00                                                                                                                                                                                   
+      3500   $3500.00                                                                                                                                                                                   
+      3100   $3100.00                                                                                                                                                                                   
+      2600   $2600.00                                                                                                                                                                                   
+      2500   $2500.00                                                                                                                                                                                   
+     10500  $10500.00                                                                                                                                                                                   
+     11000  $11000.00                                                                                                                                                                                   
+      8600   $8600.00                                                                                                                                                                                   
+      7000   $7000.00                                                                                                                                                                                   
+      4400   $4400.00                                                                                                                                                                                   
+     13000  $13000.00                                                                                                                                                                                   
+      6000   $6000.00                                                                                                                                                                                   
+     12000  $12000.00                                                                                                                                                                                   
+      8300   $8300.00                                                                                                                                                                                   
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'L99999.99') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SALARY,'L99                                                                                                                                                                          
+---------- -------------------                                                                                                                                                                          
+     24000           $24000.00                                                                                                                                                                          
+     17000           $17000.00                                                                                                                                                                          
+     17000           $17000.00                                                                                                                                                                          
+      9000            $9000.00                                                                                                                                                                          
+      6000            $6000.00                                                                                                                                                                          
+      4200            $4200.00                                                                                                                                                                          
+      5800            $5800.00                                                                                                                                                                          
+      3500            $3500.00                                                                                                                                                                          
+      3100            $3100.00                                                                                                                                                                          
+      2600            $2600.00                                                                                                                                                                          
+      2500            $2500.00                                                                                                                                                                          
+     10500           $10500.00                                                                                                                                                                          
+     11000           $11000.00                                                                                                                                                                          
+      8600            $8600.00                                                                                                                                                                          
+      7000            $7000.00                                                                                                                                                                          
+      4400            $4400.00                                                                                                                                                                          
+     13000           $13000.00                                                                                                                                                                          
+      6000            $6000.00                                                                                                                                                                          
+     12000           $12000.00                                                                                                                                                                          
+      8300            $8300.00                                                                                                                                                                          
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'U99999.99') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SALARY,'U99                                                                                                                                                                          
+---------- -------------------                                                                                                                                                                          
+     24000           $24000.00                                                                                                                                                                          
+     17000           $17000.00                                                                                                                                                                          
+     17000           $17000.00                                                                                                                                                                          
+      9000            $9000.00                                                                                                                                                                          
+      6000            $6000.00                                                                                                                                                                          
+      4200            $4200.00                                                                                                                                                                          
+      5800            $5800.00                                                                                                                                                                          
+      3500            $3500.00                                                                                                                                                                          
+      3100            $3100.00                                                                                                                                                                          
+      2600            $2600.00                                                                                                                                                                          
+      2500            $2500.00                                                                                                                                                                          
+     10500           $10500.00                                                                                                                                                                          
+     11000           $11000.00                                                                                                                                                                          
+      8600            $8600.00                                                                                                                                                                          
+      7000            $7000.00                                                                                                                                                                          
+      4400            $4400.00                                                                                                                                                                          
+     13000           $13000.00                                                                                                                                                                          
+      6000            $6000.00                                                                                                                                                                          
+     12000           $12000.00                                                                                                                                                                          
+      8300            $8300.00                                                                                                                                                                          
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99999.99L') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SALARY,'999                                                                                                                                                                          
+---------- -------------------                                                                                                                                                                          
+     24000           24000.00$                                                                                                                                                                          
+     17000           17000.00$                                                                                                                                                                          
+     17000           17000.00$                                                                                                                                                                          
+      9000            9000.00$                                                                                                                                                                          
+      6000            6000.00$                                                                                                                                                                          
+      4200            4200.00$                                                                                                                                                                          
+      5800            5800.00$                                                                                                                                                                          
+      3500            3500.00$                                                                                                                                                                          
+      3100            3100.00$                                                                                                                                                                          
+      2600            2600.00$                                                                                                                                                                          
+      2500            2500.00$                                                                                                                                                                          
+     10500           10500.00$                                                                                                                                                                          
+     11000           11000.00$                                                                                                                                                                          
+      8600            8600.00$                                                                                                                                                                          
+      7000            7000.00$                                                                                                                                                                          
+      4400            4400.00$                                                                                                                                                                          
+     13000           13000.00$                                                                                                                                                                          
+      6000            6000.00$                                                                                                                                                                          
+     12000           12000.00$                                                                                                                                                                          
+      8300            8300.00$                                                                                                                                                                          
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99999.99U') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SALARY,'999                                                                                                                                                                          
+---------- -------------------                                                                                                                                                                          
+     24000           24000.00$                                                                                                                                                                          
+     17000           17000.00$                                                                                                                                                                          
+     17000           17000.00$                                                                                                                                                                          
+      9000            9000.00$                                                                                                                                                                          
+      6000            6000.00$                                                                                                                                                                          
+      4200            4200.00$                                                                                                                                                                          
+      5800            5800.00$                                                                                                                                                                          
+      3500            3500.00$                                                                                                                                                                          
+      3100            3100.00$                                                                                                                                                                          
+      2600            2600.00$                                                                                                                                                                          
+      2500            2500.00$                                                                                                                                                                          
+     10500           10500.00$                                                                                                                                                                          
+     11000           11000.00$                                                                                                                                                                          
+      8600            8600.00$                                                                                                                                                                          
+      7000            7000.00$                                                                                                                                                                          
+      4400            4400.00$                                                                                                                                                                          
+     13000           13000.00$                                                                                                                                                                          
+      6000            6000.00$                                                                                                                                                                          
+     12000           12000.00$                                                                                                                                                                          
+      8300            8300.00$                                                                                                                                                                          
+
+20 rows selected.
+
+SQL> SELECT * FROM NLS_SESSION_PARAMETERS;
+
+PARAMETER                      VALUE                                                                                                                                                                    
+------------------------------ ------------------------------                                                                                                                                           
+NLS_LANGUAGE                   AMERICAN                                                                                                                                                                 
+NLS_TERRITORY                  AMERICA                                                                                                                                                                  
+NLS_CURRENCY                   $                                                                                                                                                                        
+NLS_ISO_CURRENCY               AMERICA                                                                                                                                                                  
+NLS_NUMERIC_CHARACTERS         ^#                                                                                                                                                                       
+NLS_CALENDAR                   GREGORIAN                                                                                                                                                                
+NLS_DATE_FORMAT                DD-MON-RR                                                                                                                                                                
+NLS_DATE_LANGUAGE              AMERICAN                                                                                                                                                                 
+NLS_SORT                       BINARY                                                                                                                                                                   
+NLS_TIME_FORMAT                HH.MI.SSXFF AM                                                                                                                                                           
+NLS_TIMESTAMP_FORMAT           DD-MON-RR HH.MI.SSXFF AM                                                                                                                                                 
+NLS_TIME_TZ_FORMAT             HH.MI.SSXFF AM TZR                                                                                                                                                       
+NLS_TIMESTAMP_TZ_FORMAT        DD-MON-RR HH.MI.SSXFF AM TZR                                                                                                                                             
+NLS_DUAL_CURRENCY              $                                                                                                                                                                        
+NLS_COMP                       BINARY                                                                                                                                                                   
+NLS_LENGTH_SEMANTICS           BYTE                                                                                                                                                                     
+NLS_NCHAR_CONV_EXCP            FALSE                                                                                                                                                                    
+
+17 rows selected.
+
+SQL> ALTER SESSION SET NLS_NUMERIC_CHARCTERS = 'Rs.';
+ALTER SESSION SET NLS_NUMERIC_CHARCTERS = 'Rs.'
+*
+ERROR at line 1:
+ORA-00922: missing or invalid option 
+
+
+SQL> ALTER SESSION SET NLS_CURRENCY = 'Rs.';
+
+Session altered.
+
+SQL> ALTER SESSION SET NLS_DUAL_CURRENCY = '';
+
+Session altered.
+
+SQL> 
+SQL> SELECT SALARY , TO_CHAR(SALARY,'L99999.99') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SALARY,'L99                                                                                                                                                                          
+---------- -------------------                                                                                                                                                                          
+     24000         Rs.24000.00                                                                                                                                                                          
+     17000         Rs.17000.00                                                                                                                                                                          
+     17000         Rs.17000.00                                                                                                                                                                          
+      9000          Rs.9000.00                                                                                                                                                                          
+      6000          Rs.6000.00                                                                                                                                                                          
+      4200          Rs.4200.00                                                                                                                                                                          
+      5800          Rs.5800.00                                                                                                                                                                          
+      3500          Rs.3500.00                                                                                                                                                                          
+      3100          Rs.3100.00                                                                                                                                                                          
+      2600          Rs.2600.00                                                                                                                                                                          
+      2500          Rs.2500.00                                                                                                                                                                          
+     10500         Rs.10500.00                                                                                                                                                                          
+     11000         Rs.11000.00                                                                                                                                                                          
+      8600          Rs.8600.00                                                                                                                                                                          
+      7000          Rs.7000.00                                                                                                                                                                          
+      4400          Rs.4400.00                                                                                                                                                                          
+     13000         Rs.13000.00                                                                                                                                                                          
+      6000          Rs.6000.00                                                                                                                                                                          
+     12000         Rs.12000.00                                                                                                                                                                          
+      8300          Rs.8300.00                                                                                                                                                                          
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'U99999.99') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SALARY,'U99                                                                                                                                                                          
+---------- -------------------                                                                                                                                                                          
+     24000          24000.00                                                                                                                                                                           
+     17000          17000.00                                                                                                                                                                           
+     17000          17000.00                                                                                                                                                                           
+      9000           9000.00                                                                                                                                                                           
+      6000           6000.00                                                                                                                                                                           
+      4200           4200.00                                                                                                                                                                           
+      5800           5800.00                                                                                                                                                                           
+      3500           3500.00                                                                                                                                                                           
+      3100           3100.00                                                                                                                                                                           
+      2600           2600.00                                                                                                                                                                           
+      2500           2500.00                                                                                                                                                                           
+     10500          10500.00                                                                                                                                                                           
+     11000          11000.00                                                                                                                                                                           
+      8600           8600.00                                                                                                                                                                           
+      7000           7000.00                                                                                                                                                                           
+      4400           4400.00                                                                                                                                                                           
+     13000          13000.00                                                                                                                                                                           
+      6000           6000.00                                                                                                                                                                           
+     12000          12000.00                                                                                                                                                                           
+      8300           8300.00                                                                                                                                                                           
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99999.99L') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SALARY,'999                                                                                                                                                                          
+---------- -------------------                                                                                                                                                                          
+     24000         24000.00Rs.                                                                                                                                                                          
+     17000         17000.00Rs.                                                                                                                                                                          
+     17000         17000.00Rs.                                                                                                                                                                          
+      9000          9000.00Rs.                                                                                                                                                                          
+      6000          6000.00Rs.                                                                                                                                                                          
+      4200          4200.00Rs.                                                                                                                                                                          
+      5800          5800.00Rs.                                                                                                                                                                          
+      3500          3500.00Rs.                                                                                                                                                                          
+      3100          3100.00Rs.                                                                                                                                                                          
+      2600          2600.00Rs.                                                                                                                                                                          
+      2500          2500.00Rs.                                                                                                                                                                          
+     10500         10500.00Rs.                                                                                                                                                                          
+     11000         11000.00Rs.                                                                                                                                                                          
+      8600          8600.00Rs.                                                                                                                                                                          
+      7000          7000.00Rs.                                                                                                                                                                          
+      4400          4400.00Rs.                                                                                                                                                                          
+     13000         13000.00Rs.                                                                                                                                                                          
+      6000          6000.00Rs.                                                                                                                                                                          
+     12000         12000.00Rs.                                                                                                                                                                          
+      8300          8300.00Rs.                                                                                                                                                                          
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99999.99U') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SALARY,'999                                                                                                                                                                          
+---------- -------------------                                                                                                                                                                          
+     24000          24000.00                                                                                                                                                                           
+     17000          17000.00                                                                                                                                                                           
+     17000          17000.00                                                                                                                                                                           
+      9000           9000.00                                                                                                                                                                           
+      6000           6000.00                                                                                                                                                                           
+      4200           4200.00                                                                                                                                                                           
+      5800           5800.00                                                                                                                                                                           
+      3500           3500.00                                                                                                                                                                           
+      3100           3100.00                                                                                                                                                                           
+      2600           2600.00                                                                                                                                                                           
+      2500           2500.00                                                                                                                                                                           
+     10500          10500.00                                                                                                                                                                           
+     11000          11000.00                                                                                                                                                                           
+      8600           8600.00                                                                                                                                                                           
+      7000           7000.00                                                                                                                                                                           
+      4400           4400.00                                                                                                                                                                           
+     13000          13000.00                                                                                                                                                                           
+      6000           6000.00                                                                                                                                                                           
+     12000          12000.00                                                                                                                                                                           
+      8300           8300.00                                                                                                                                                                           
+
+20 rows selected.
+
+SQL> REM LIST OF VALID NUMBER FORMAT CHARACTERS : 9 0   . ,   D G   $ L U   S MI PR   EEEE or eeee    V
+SQL> 
+SQL> 
+SQL> SELECT * FROM POSNEGNO;
+
+        NO                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+        12                                                                                                                                                                                              
+                                                                                                                                                                                                        
+         0                                                                                                                                                                                              
+       -12                                                                                                                                                                                              
+
+SQL> SELECT NO , TO_CHAR(NO,'99') FROM POSNEGNO;
+
+        NO TO_                                                                                                                                                                                          
+---------- ---                                                                                                                                                                                          
+        12  12                                                                                                                                                                                          
+                                                                                                                                                                                                        
+         0   0                                                                                                                                                                                          
+       -12 -12                                                                                                                                                                                          
+
+SQL> SELECT NO , TO_CHAR(NO,'S99') FROM POSNEGNO;
+
+        NO TO_                                                                                                                                                                                          
+---------- ---                                                                                                                                                                                          
+        12 +12                                                                                                                                                                                          
+                                                                                                                                                                                                        
+         0  +0                                                                                                                                                                                          
+       -12 -12                                                                                                                                                                                          
+
+SQL> SELECT NO , TO_CHAR(NO,'99S') FROM POSNEGNO;
+
+        NO TO_                                                                                                                                                                                          
+---------- ---                                                                                                                                                                                          
+        12 12+                                                                                                                                                                                          
+                                                                                                                                                                                                        
+         0  0+                                                                                                                                                                                          
+       -12 12-                                                                                                                                                                                          
+
+SQL> SELECT NO , TO_CHAR(NO,'99MI') FROM POSNEGNO;
+
+        NO TO_                                                                                                                                                                                          
+---------- ---                                                                                                                                                                                          
+        12 12                                                                                                                                                                                           
+                                                                                                                                                                                                        
+         0  0                                                                                                                                                                                           
+       -12 12-                                                                                                                                                                                          
+
+SQL> SELECT NO , TO_CHAR(NO,'MI99') FROM POSNEGNO;
+SELECT NO , TO_CHAR(NO,'MI99') FROM POSNEGNO
+                       *
+ERROR at line 1:
+ORA-01481: invalid number format model 
+
+
+SQL> SELECT NO , TO_CHAR(NO,'99PR') FROM POSNEGNO;
+
+        NO TO_C                                                                                                                                                                                         
+---------- ----                                                                                                                                                                                         
+        12  12                                                                                                                                                                                          
+                                                                                                                                                                                                        
+         0   0                                                                                                                                                                                          
+       -12 <12>                                                                                                                                                                                         
+
+SQL> SELECT NO , TO_CHAR(NO,'PR99') FROM POSNEGNO;
+SELECT NO , TO_CHAR(NO,'PR99') FROM POSNEGNO
+                       *
+ERROR at line 1:
+ORA-01481: invalid number format model 
+
+
+SQL> REM LIST OF VALID NUMBER FORMAT CHARACTERS : 9 0   . ,   D G   $ L U   S MI PR   EEEE or eeee    V
+SQL> 
+SQL> 
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99.99EEEE') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SA                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+     24000   2.40E+04                                                                                                                                                                                   
+     17000   1.70E+04                                                                                                                                                                                   
+     17000   1.70E+04                                                                                                                                                                                   
+      9000   9.00E+03                                                                                                                                                                                   
+      6000   6.00E+03                                                                                                                                                                                   
+      4200   4.20E+03                                                                                                                                                                                   
+      5800   5.80E+03                                                                                                                                                                                   
+      3500   3.50E+03                                                                                                                                                                                   
+      3100   3.10E+03                                                                                                                                                                                   
+      2600   2.60E+03                                                                                                                                                                                   
+      2500   2.50E+03                                                                                                                                                                                   
+     10500   1.05E+04                                                                                                                                                                                   
+     11000   1.10E+04                                                                                                                                                                                   
+      8600   8.60E+03                                                                                                                                                                                   
+      7000   7.00E+03                                                                                                                                                                                   
+      4400   4.40E+03                                                                                                                                                                                   
+     13000   1.30E+04                                                                                                                                                                                   
+      6000   6.00E+03                                                                                                                                                                                   
+     12000   1.20E+04                                                                                                                                                                                   
+      8300   8.30E+03                                                                                                                                                                                   
+
+20 rows selected.
+
+SQL> REM EEEE = SCIENTIFIC NOTATION / EXPONENT FORMAT
+SQL> 
+SQL> REM 2.40E+04 = 2.4 * POWER(10,4)
+SQL> 
+SQL> SELECT 2.4 * POWER(10,4) FROM DUAL;
+
+2.4*POWER(10,4)                                                                                                                                                                                         
+---------------                                                                                                                                                                                         
+          24000                                                                                                                                                                                         
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99.99eeee') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SA                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+     24000   2.40E+04                                                                                                                                                                                   
+     17000   1.70E+04                                                                                                                                                                                   
+     17000   1.70E+04                                                                                                                                                                                   
+      9000   9.00E+03                                                                                                                                                                                   
+      6000   6.00E+03                                                                                                                                                                                   
+      4200   4.20E+03                                                                                                                                                                                   
+      5800   5.80E+03                                                                                                                                                                                   
+      3500   3.50E+03                                                                                                                                                                                   
+      3100   3.10E+03                                                                                                                                                                                   
+      2600   2.60E+03                                                                                                                                                                                   
+      2500   2.50E+03                                                                                                                                                                                   
+     10500   1.05E+04                                                                                                                                                                                   
+     11000   1.10E+04                                                                                                                                                                                   
+      8600   8.60E+03                                                                                                                                                                                   
+      7000   7.00E+03                                                                                                                                                                                   
+      4400   4.40E+03                                                                                                                                                                                   
+     13000   1.30E+04                                                                                                                                                                                   
+      6000   6.00E+03                                                                                                                                                                                   
+     12000   1.20E+04                                                                                                                                                                                   
+      8300   8.30E+03                                                                                                                                                                                   
+
+20 rows selected.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99.99Eeee') FROM EMPLOYEES;
+SELECT SALARY , TO_CHAR(SALARY,'99.99Eeee') FROM EMPLOYEES
+                               *
+ERROR at line 1:
+ORA-01481: invalid number format model 
+
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99.99eee') FROM EMPLOYEES;
+SELECT SALARY , TO_CHAR(SALARY,'99.99eee') FROM EMPLOYEES
+                               *
+ERROR at line 1:
+ORA-01481: invalid number format model 
+
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99.99eeeee') FROM EMPLOYEES;
+SELECT SALARY , TO_CHAR(SALARY,'99.99eeeee') FROM EMPLOYEES
+                               *
+ERROR at line 1:
+ORA-01481: invalid number format model 
+
+
+SQL> REM 345
+SQL> 
+SQL> SELECT 345 , TO_CHAR(345,'999V0000000') FROM DUAL;
+
+       345 TO_CHAR(345                                                                                                                                                                                  
+---------- -----------                                                                                                                                                                                  
+       345  3450000000                                                                                                                                                                                  
+
+SQL> SELECT 345 , TO_CHAR(345,'999V00000') FROM DUAL;
+
+       345 TO_CHAR(3                                                                                                                                                                                    
+---------- ---------                                                                                                                                                                                    
+       345  34500000                                                                                                                                                                                    
+
+SQL> SELECT 345 , TO_CHAR(345,'999V000') FROM DUAL;
+
+       345 TO_CHAR                                                                                                                                                                                      
+---------- -------                                                                                                                                                                                      
+       345  345000                                                                                                                                                                                      
+
+SQL> SELECT 345 , TO_CHAR(345,'999V999') FROM DUAL;
+
+       345 TO_CHAR                                                                                                                                                                                      
+---------- -------                                                                                                                                                                                      
+       345  345000                                                                                                                                                                                      
+
+SQL> SELECT 345 , TO_CHAR(345,'999V900') FROM DUAL;
+
+       345 TO_CHAR                                                                                                                                                                                      
+---------- -------                                                                                                                                                                                      
+       345  345000                                                                                                                                                                                      
+
+SQL> SELECT 345 , TO_CHAR(345,'000V900') FROM DUAL;
+
+       345 TO_CHAR                                                                                                                                                                                      
+---------- -------                                                                                                                                                                                      
+       345  345000                                                                                                                                                                                      
+
+SQL> SELECT 345 , TO_CHAR(345,'0000V900') FROM DUAL;
+
+       345 TO_CHAR(                                                                                                                                                                                     
+---------- --------                                                                                                                                                                                     
+       345  0345000                                                                                                                                                                                     
+
+SQL> REM LIST OF VALID NUMBER FORMAT CHARACTERS : 9 0   . ,   D G   $ L U   S MI PR   EEEE or eeee    V
+SQL> 
+SQL> 
+SQL> SPOOL OFF

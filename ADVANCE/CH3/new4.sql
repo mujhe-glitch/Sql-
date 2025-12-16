@@ -1,0 +1,9 @@
+DECLARE
+	n CHAR(10) := '&name';
+BEGIN
+	IF  UPPER(SUBSTR(n,1,1)) NOT IN ('A','E','I','O','U') THEN 
+		DBMS_OUTPUT.PUT_LINE('CONSONENT');
+	END IF;
+END;
+/
+	

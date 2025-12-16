@@ -1,0 +1,301 @@
+SQL> 
+SQL> REM PCM : PIVOT / CROSS TAB / MATRIX REPORT
+SQL> 
+SQL> REM DISPLAY AVERAGE SALARY PAID BY COMPANY
+SQL> 
+SQL> SELECT AVG(SALARY) FROM EMPLOYEES;
+
+AVG(SALARY)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+       8775                                                                                                                                                                                             
+
+SQL> REM DISPLAY AVERAGE SALARY PAID BY COMPANY TO EACH DEPARTMENT
+SQL> 
+SQL> SELECT DEPARTMENT_ID , AVG(SALARY) FROM EMPLOYEES GROUP BY DEPARTMENT_ID ORDER BY 1;
+
+DEPARTMENT_ID AVG(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+           10        4400                                                                                                                                                                               
+           20        9500                                                                                                                                                                               
+           50        3500                                                                                                                                                                               
+           60        6400                                                                                                                                                                               
+           80  10033.3333                                                                                                                                                                               
+           90  19333.3333                                                                                                                                                                               
+          110       10150                                                                                                                                                                               
+                     7000                                                                                                                                                                               
+
+8 rows selected.
+
+SQL> REM DISPLAY AVERAGE SALARY PAID BY COMPANY TO DEPARTMENTS 20 , 50 , 110
+SQL> 
+SQL> SELECT DEPARTMENT_ID , AVG(SALARY) FROM EMPLOYEES WHERE DEPARTMENT_ID IN (20,50,110) GROUP BY DEPARTMENT_ID ORDER BY 1;
+
+DEPARTMENT_ID AVG(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+           20        9500                                                                                                                                                                               
+           50        3500                                                                                                                                                                               
+          110       10150                                                                                                                                                                               
+
+SQL> SELECT DEPARTMENT_ID , AVG(SALARY) FROM EMPLOYEES HAVING DEPARTMENT_ID IN (20,50,110) GROUP BY DEPARTMENT_ID ORDER BY 1;
+
+DEPARTMENT_ID AVG(SALARY)                                                                                                                                                                               
+------------- -----------                                                                                                                                                                               
+           20        9500                                                                                                                                                                               
+           50        3500                                                                                                                                                                               
+          110       10150                                                                                                                                                                               
+
+SQL> REM DEPT_20_AVG_SAL    DEPT_50_AVG_SAL    DEPT_110_AVG_SAL
+SQL> REM ---------------    ---------------    ----------------
+>                   9500               3500               10150
+SQL> 
+SQL> 
+SQL> SELECT AVG(SALARY) DEPT_20_AVG_SAL , AVG(SALARY) DEPT_50_AVG_SAL , AVG(SALARY) DEPT_110_AVG_SAL FROM EMPLOYEES;
+
+DEPT_20_AVG_SAL DEPT_50_AVG_SAL DEPT_110_AVG_SAL                                                                                                                                                        
+--------------- --------------- ----------------                                                                                                                                                        
+           8775            8775             8775                                                                                                                                                        
+
+SQL> SELECT AVG(SALARY) DEPT_20_AVG_SAL , AVG(SALARY) DEPT_50_AVG_SAL , AVG(SALARY) DEPT_110_AVG_SAL FROM EMPLOYEES WHERE DEPARTMENT_ID IN (20,50,110);
+
+DEPT_20_AVG_SAL DEPT_50_AVG_SAL DEPT_110_AVG_SAL                                                                                                                                                        
+--------------- --------------- ----------------                                                                                                                                                        
+     6311.11111      6311.11111       6311.11111                                                                                                                                                        
+
+SQL> SELECT AVG(DECODE( DEPARTMENT_ID , 20 , SALARY)) DEPT_20_AVG_SAL ,
+  2         AVG(DECODE( DEPARTMENT_ID , 50 , SALARY)) DEPT_50_AVG_SAL ,
+  3         AVG(DECODE( DEPARTMENT_ID , 110 , SALARY)) DEPT_110_AVG_SAL
+  4  FROM EMPLOYEES;
+
+DEPT_20_AVG_SAL DEPT_50_AVG_SAL DEPT_110_AVG_SAL                                                                                                                                                        
+--------------- --------------- ----------------                                                                                                                                                        
+           9500            3500            10150                                                                                                                                                        
+
+SQL> SELECT * FROM EMPLOYEES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        100 Steven          King            SKING      515.123.4567         17-JUL-87 AD_PRES         24000                                      90                                                     
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-89 AD_VP           17000                       100            90                                                     
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-93 AD_VP           17000                       100            90                                                     
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-90 IT_PROG          9000                       102            60                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas                     650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-94 AC_MGR          12000                       101           110                                                     
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110                                                     
+
+20 rows selected.
+
+SQL> REM 1 MGR_100_MIN_SAL     MGR_124_MIN_SAL    MGR_149_MIN_SAL
+SQL> 
+SQL> REM 2 IT_PROG_SUM_SAL     ST_CLERK_AVG_SAL   SA_REP_MAX_SAL
+SQL> 
+SQL> REM 3 DEPT_80_AVG_SAL     DEPT_110_COUNT     DEPT_60_AVG_SAL
+SQL> 
+SQL> REM 4 MGR_101_MIN_SAL     AD_VP_SUM_SAL      DEPT_50_MAX_SAL
+SQL> 
+SQL> REM 5 HY_98_MIN_SAL       HY_99_MAX_SAL      HY_97_SUM_SAL
+SQL> 
+SQL> 
+SQL> REM 1 MGR_100_MIN_SAL     MGR_124_MIN_SAL    MGR_149_MIN_SAL
+SQL> 
+SQL> SELECT MIN(DECODE(MANAGER_ID , 100 , SALRAY)) MGR_100_MIN_SAL,
+  2         MIN(DECODE(MANAGER_ID , 124 , SALARY)) MGR_124_MIN_SAL,
+  3         MIN(DECODE(MANAGER_ID , 149 , SALARY)) MGR_149_MIN_SAL
+  4  FROM EMPLOYEES;
+SELECT MIN(DECODE(MANAGER_ID , 100 , SALRAY)) MGR_100_MIN_SAL,
+                                     *
+ERROR at line 1:
+ORA-00904: "SALRAY": invalid identifier 
+
+
+SQL> SELECT MIN(DECODE(MANAGER_ID , 100 , SALARY)) MGR_100_MIN_SAL,
+  2         MIN(DECODE(MANAGER_ID , 124 , SALARY)) MGR_124_MIN_SAL,
+  3         MIN(DECODE(MANAGER_ID , 149 , SALARY)) MGR_149_MIN_SAL
+  4  FROM EMPLOYEES;
+
+MGR_100_MIN_SAL MGR_124_MIN_SAL MGR_149_MIN_SAL                                                                                                                                                         
+--------------- --------------- ---------------                                                                                                                                                         
+           5800            2500            7000                                                                                                                                                         
+
+SQL> REM 2 IT_PROG_SUM_SAL     ST_CLERK_AVG_SAL   SA_REP_MAX_SAL
+SQL> 
+SQL> SELECT SUM(DECODE(JOB_ID , 'IT_PROG' , SALARY)) IT_PROG_SUM_SAL,
+  2         AVG(DECODE(JOB_ID , 'ST_CLERK' , SALARY)) ST_CLERK_AVG_SAL,
+  3         MAX(DECODE(JOB_ID , 'SA_REP' , SALARY)) SA_REP_MAX_SAL
+  4  FROM EMPLOYEES
+  5  ;
+
+IT_PROG_SUM_SAL ST_CLERK_AVG_SAL SA_REP_MAX_SAL                                                                                                                                                         
+--------------- ---------------- --------------                                                                                                                                                         
+          19200             2925          11000                                                                                                                                                         
+
+SQL> REM 3 DEPT_80_AVG_SAL     DEPT_110_COUNT     DEPT_60_AVG_SAL
+SQL> 
+SQL> SELECT AVG(DECODE(DEPARTMENT_ID , 80 , SALARY)) DEPT_80_AVG_SAL,
+  2         COUNT(DECODE( DEPARTMENT_ID , 110 , '*')) DEPT_110_COUNT,
+  3         AVG(DECODE(DEPARTMENT_ID , 60 , SALARY)) DEPT_60_AVG_SAL
+  4  FROM EMPLOYEES;
+
+DEPT_80_AVG_SAL DEPT_110_COUNT DEPT_60_AVG_SAL                                                                                                                                                          
+--------------- -------------- ---------------                                                                                                                                                          
+     10033.3333              2            6400                                                                                                                                                          
+
+SQL> REM 4 MGR_101_MIN_SAL     AD_VP_SUM_SAL      DEPT_50_MAX_SAL
+SQL> 
+SQL> SELECT MIN(DECODE(MANAGER_ID , 101 , SALARY)) MGR_101_MIN_SAL,
+  2         SUM(DECODE(JOB_ID , 'AD_VP' , SALARY)) AD_VP_SUM_SAL,
+  3         MAX(DECODE(DEPARTMENT_ID , 50 , SALARY)) DEPT_50_MAX_SAL
+  4  FROM EMPLOYEES;
+
+MGR_101_MIN_SAL AD_VP_SUM_SAL DEPT_50_MAX_SAL                                                                                                                                                           
+--------------- ------------- ---------------                                                                                                                                                           
+           4400         34000            5800                                                                                                                                                           
+
+SQL> REM 5 HY_98_MIN_SAL       HY_99_MAX_SAL      HY_97_SUM_SAL
+SQL> 
+SQL> SELECT MIN(DECODE(SUBSTR(HIRE_DATE,8),98,SALARY)) HY_98_MIN_SAL,
+  2         MAX(DECODE(SUBSTR(HIRE_DATE,-2),99,SALARY)) HY_99_MAX_SAL,
+  3         SUM(DECODE(TO_CHAR(HIRE_DATE,'YY'),97,SALARY)) HY_97_SUM_SAL
+  4  FROM EMPLOYEES;
+
+HY_98_MIN_SAL HY_99_MAX_SAL HY_97_SUM_SAL                                                                                                                                                               
+------------- ------------- -------------                                                                                                                                                               
+         2500          7000          9100                                                                                                                                                               
+
+SQL> SELECT * FROM EMPLOYEES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        100 Steven          King            SKING      515.123.4567         17-JUL-87 AD_PRES         24000                                      90                                                     
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-89 AD_VP           17000                       100            90                                                     
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-93 AD_VP           17000                       100            90                                                     
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-90 IT_PROG          9000                       102            60                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas                     650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-94 AC_MGR          12000                       101           110                                                     
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110                                                     
+
+20 rows selected.
+
+SQL> REM 1 Q1_MIN_SAL     Q2_AVG_SAL    Q3_MAX_SAL    Q4_SUM_SAL
+SQL> 
+SQL> REM 2 W1_COUNT       W2_SUM_SAL    W3_MAX_SAL    W4_AVG_SAL    W5_MIN_SAL
+SQL> 
+SQL> REM 3 FH_OF_YR_CNT   SH_OF_YR_CNT
+SQL> 
+SQL> REM 4 LMV_A_CNT      LMV_E_CNT     LMN_I_CNT     LMV_O_CNT     LMV_U_CNT
+SQL> 
+SQL> REM 5 RMV_A_MIN_SAL  RMV_E_AVG_SAL  RMV_I_MAX_SAL  RMV_O_SUM_SAL
+SQL> 
+SQL> 
+SQL> REM 1 Q1_MIN_SAL     Q2_AVG_SAL    Q3_MAX_SAL    Q4_SUM_SAL
+SQL> 
+SQL> SELECT MIN(DECODE(TO_CHAR(HIRE_DATE,'Q'),1,SALARY) Q1_MIN_SAL,
+  2         AVG(DECODE(TO_CHAR(HIRE_DATE,'Q'),2,SALARY) Q2_AVG_SAL,
+  3         MAX(DECODE(TO_CHAR(HIRE_DATE,'Q'),3,SALARY) Q3_MAX_SAL,
+  4         SUM(DECODE(TO_CHAR(HIRE_DATE,'Q'),4,SALARY) Q4_SUM_SAL
+  5  FROM EMPLOYEES;
+SELECT MIN(DECODE(TO_CHAR(HIRE_DATE,'Q'),1,SALARY) Q1_MIN_SAL,
+                                                   *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> SELECT MIN(DECODE(TO_CHAR(HIRE_DATE,'Q'),1,SALARY)) Q1_MIN_SAL,
+  2         AVG(DECODE(TO_CHAR(HIRE_DATE,'Q'),2,SALARY)) Q2_AVG_SAL,
+  3         MAX(DECODE(TO_CHAR(HIRE_DATE,'Q'),3,SALARY)) Q3_MAX_SAL,
+  4         SUM(DECODE(TO_CHAR(HIRE_DATE,'Q'),4,SALARY)) Q4_SUM_SAL
+  5  FROM EMPLOYEES;
+
+Q1_MIN_SAL Q2_AVG_SAL Q3_MAX_SAL Q4_SUM_SAL                                                                                                                                                             
+---------- ---------- ---------- ----------                                                                                                                                                             
+      2600       8860      24000       9300                                                                                                                                                             
+
+SQL> REM 2 W1_COUNT       W2_SUM_SAL    W3_MAX_SAL    W4_AVG_SAL    W5_MIN_SAL
+SQL> 
+SQL> SELECT COUNT(DECODE(TO_CHAR(HIRE_DATE,'W'),1,'*')) W1_COUNT,
+  2         COUNT(DECODE(TO_CHAR(HIRE_DATE,'W'),2,'A')) W2_COUNT,
+  3         COUNT(DECODE(TO_CHAR(HIRE_DATE,'W'),3,6)) W3_COUNT,
+  4         COUNT(DECODE(TO_CHAR(HIRE_DATE,'W'),4,SYSDATE)) W4_COUNT,
+  5         COUNT(DECODE(TO_CHAR(HIRE_DATE,'W'),5,CURRENT_DATE)) W5_COUNT
+  6  FROM EMPLOYEES;
+
+  W1_COUNT   W2_COUNT   W3_COUNT   W4_COUNT   W5_COUNT                                                                                                                                                  
+---------- ---------- ---------- ---------- ----------                                                                                                                                                  
+         4          3          9          2          2                                                                                                                                                  
+
+SQL> REM 3 FH_OF_YR_CNT   SH_OF_YR_CNT
+SQL> 
+SQL> SELECT COUNT(DECODE(CEIL(TO_CHAR(HIRE_DATE,'MM')/6)),1,'*') FH_OF_YR_CNT,
+  2         COUNT(DECODE(CEIL(TO_CHAR(HIRE_DATE,'MM')/6)),2,'*') SH_OF_YR_CNT
+  3  FROM EMPLOYEES;
+SELECT COUNT(DECODE(CEIL(TO_CHAR(HIRE_DATE,'MM')/6)),1,'*') FH_OF_YR_CNT,
+       *
+ERROR at line 1:
+ORA-00909: invalid number of arguments 
+
+
+SQL> SELECT COUNT(DECODE(CEIL(TO_CHAR(HIRE_DATE,'MM')/6),1,'*')) FH_OF_YR_CNT,
+  2         COUNT(DECODE(CEIL(TO_CHAR(HIRE_DATE,'MM')/6),2,'*')) SH_OF_YR_CNT
+  3  FROM EMPLOYEES;
+
+FH_OF_YR_CNT SH_OF_YR_CNT                                                                                                                                                                               
+------------ ------------                                                                                                                                                                               
+          13            7                                                                                                                                                                               
+
+SQL> REM 4 LMV_A_CNT      LMV_E_CNT     LMN_I_CNT     LMV_O_CNT     LMV_U_CNT
+SQL> 
+SQL> SELECT COUNT(DECODE(SUBSTR(LTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),1,1),'A','*')) LMV_A_CNT,
+  2         COUNT(DECODE(SUBSTR(LTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),1,1),'E','*')) LMV_E_CNT,
+  3         COUNT(DECODE(SUBSTR(LTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),1,1),'I','*')) LMV_I_CNT,
+  4         COUNT(DECODE(SUBSTR(LTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),1,1),'O','*')) LMV_O_CNT,
+  5         COUNT(DECODE(SUBSTR(LTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),1,1),'U','*')) LMV_U_CNT
+  6  FROM EMPLOYEES;
+
+ LMV_A_CNT  LMV_E_CNT  LMV_I_CNT  LMV_O_CNT  LMV_U_CNT                                                                                                                                                  
+---------- ---------- ---------- ---------- ----------                                                                                                                                                  
+         3         10          4          1          2                                                                                                                                                  
+
+SQL> REM 5 RMV_A_MIN_SAL  RMV_E_AVG_SAL  RMV_I_MAX_SAL  RMV_O_SUM_SAL
+SQL> 
+SQL> SELECT MIN(DECODE(SUBSTR(RTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),-1),'A',SALARY)) RMV_A_MIN_SAL,
+  2         AVG(DECODE(SUBSTR(RTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),-1),'E',SALARY)) RMV_E_AVG_SAL,
+  3         MAX(DECODE(SUBSTR(RTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),-1),'O',SALARY)) RMV_O_MAX_SAL,
+  4         SUM(DECODE(SUBSTR(RTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),-1),'U',SALARY)) RMV_U_SUM_SAL
+  5  
+SQL> 
+SQL> SELECT MIN(DECODE(SUBSTR(RTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),-1),'A',SALARY)) RMV_A_MIN_SAL,
+  2         AVG(DECODE(SUBSTR(RTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),-1),'E',SALARY)) RMV_E_AVG_SAL,
+  3         MAX(DECODE(SUBSTR(RTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),-1),'I',SALARY)) RMV_I_MAX_SAL,
+  4         SUM(DECODE(SUBSTR(RTRIM(UPPER(FIRST_NAME),'QWRTYPSDFGHJKLZXCVBNM'),-1),'O',SALARY)) RMV_O_SUM_SAL
+  5  FROM EMPLOYEES;
+
+RMV_A_MIN_SAL RMV_E_AVG_SAL RMV_I_MAX_SAL RMV_O_SUM_SAL                                                                                                                                                 
+------------- ------------- ------------- -------------                                                                                                                                                 
+         2600         10590         10500          8600                                                                                                                                                 
+
+SQL> SPOOL OFF

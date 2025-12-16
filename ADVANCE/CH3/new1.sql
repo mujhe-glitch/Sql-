@@ -1,0 +1,13 @@
+DECLARE
+	X NUMBER := 5;
+BEGIN
+	LOOP 
+		IF X=0 THEN 
+			EXIT;
+		ELSE
+			DBMS_OUTPUT.PUT_LINE(X);
+			X:= X-1;
+		END IF;
+	END LOOP;
+END;
+/

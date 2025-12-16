@@ -1,0 +1,15 @@
+DECLARE
+	FIRST NUMBER := &fno;
+	LAST NUMBER := &lno;
+BEGIN 
+	LOOP
+		DBMS_OUTPUT.PUT(FIRST || ' ');
+		EXIT WHEN FIRST = LAST;
+		FIRST := FIRST + 1;
+	END LOOP;
+	DBMS_OUTPUT.PUT_LINE(' ');	
+END;
+/
+		
+		
+	

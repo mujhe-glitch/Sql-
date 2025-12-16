@@ -1,0 +1,802 @@
+SQL> 
+SQL> SELECT SYSTIMESTAMP FROM DUAL;/
+  2  /
+SELECT SYSTIMESTAMP FROM DUAL;/
+                             *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> /
+SELECT SYSTIMESTAMP FROM DUAL;/
+                             *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> /
+SELECT SYSTIMESTAMP FROM DUAL;/
+                             *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> /
+SELECT SYSTIMESTAMP FROM DUAL;/
+                             *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> /
+SELECT SYSTIMESTAMP FROM DUAL;/
+                             *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> /
+SELECT SYSTIMESTAMP FROM DUAL;/
+                             *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> /
+SELECT SYSTIMESTAMP FROM DUAL;/
+                             *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> SELECT SYSTIMESTAMP FROM DUAL;
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.27.504000 PM +05:30                                                                                                                                                                     
+
+SQL> /
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.27.694000 PM +05:30                                                                                                                                                                     
+
+SQL> /
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.27.862000 PM +05:30                                                                                                                                                                     
+
+SQL> /
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.28.005000 PM +05:30                                                                                                                                                                     
+
+SQL> /
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.28.158000 PM +05:30                                                                                                                                                                     
+
+SQL> /
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.28.302000 PM +05:30                                                                                                                                                                     
+
+SQL> /
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.28.453000 PM +05:30                                                                                                                                                                     
+
+SQL> /
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.28.606000 PM +05:30                                                                                                                                                                     
+
+SQL> /
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.28.750000 PM +05:30                                                                                                                                                                     
+
+SQL> /
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.28.910000 PM +05:30                                                                                                                                                                     
+
+SQL> /
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.29.061000 PM +05:30                                                                                                                                                                     
+
+SQL> /
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.29.205000 PM +05:30                                                                                                                                                                     
+
+SQL> /
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.29.366000 PM +05:30                                                                                                                                                                     
+
+SQL> /
+
+SYSTIMESTAMP                                                                                                                                                                                            
+---------------------------------------------------------------------------                                                                                                                             
+11-JUN-25 02.17.29.518000 PM +05:30                                                                                                                                                                     
+
+SQL> SELECT SYSDATE , SYSDATE + 2 , SYSDATE -3 FROM DUAL;
+
+SYSDATE   SYSDATE+2 SYSDATE-3                                                                                                                                                                           
+--------- --------- ---------                                                                                                                                                                           
+11-JUN-25 13-JUN-25 08-JUN-25                                                                                                                                                                           
+
+SQL> ALTER SESSION SET NLS_DATE_FORMAT = 'DD-MON-RRRR HH:MI.SS AM DAY';
+
+Session altered.
+
+SQL> 
+SQL> SELECT SYSDATE , SYSDATE + 2 , SYSDATE -3 FROM DUAL;
+
+SYSDATE                           SYSDATE+2                         SYSDATE-3                                                                                                                           
+--------------------------------- --------------------------------- ---------------------------------                                                                                                   
+11-JUN-2025 02:26.23 PM WEDNESDAY 13-JUN-2025 02:26.23 PM FRIDAY    08-JUN-2025 02:26.23 PM SUNDAY                                                                                                      
+
+SQL> REM 1 DAY = 24 HOURS = 1440 MINUTES = 86400 SECONDS
+SQL> 
+SQL> SELECT SYSDATE , SYSDATE + 2 + (3/24) + (4/1440) + (55555/86400) FROM DUAL;
+
+SYSDATE                           SYSDATE+2+(3/24)+(4/1440)+(55555/                                                                                                                                     
+--------------------------------- ---------------------------------                                                                                                                                     
+11-JUN-2025 02:27.15 PM WEDNESDAY 14-JUN-2025 08:57.10 AM SATURDAY                                                                                                                                      
+
+SQL> SELECT SYSDATE , SYSDATE + 2 + (3/24) + (4/1440) + (5/86400) FROM DUAL;
+
+SYSDATE                           SYSDATE+2+(3/24)+(4/1440)+(5/8640                                                                                                                                     
+--------------------------------- ---------------------------------                                                                                                                                     
+11-JUN-2025 02:27.27 PM WEDNESDAY 13-JUN-2025 05:31.32 PM FRIDAY                                                                                                                                        
+
+SQL> SELECT SYSDATE , SYSDATE + TO_DSINTERVAL('2 3:4:5.0') FROM DUAL;
+
+SYSDATE                           SYSDATE+TO_DSINTERVAL('23:4:5.0')                                                                                                                                     
+--------------------------------- ---------------------------------                                                                                                                                     
+11-JUN-2025 02:28.22 PM WEDNESDAY 13-JUN-2025 05:32.27 PM FRIDAY                                                                                                                                        
+
+SQL> SELECT SYSDATE , ADD_MONTHS(SYSDATE,40) FROM DUAL;
+
+SYSDATE                           ADD_MONTHS(SYSDATE,40)                                                                                                                                                
+--------------------------------- ---------------------------------                                                                                                                                     
+11-JUN-2025 02:29.26 PM WEDNESDAY 11-OCT-2028 02:29.26 PM WEDNESDAY                                                                                                                                     
+
+SQL> SELECT SYSDATE , SYSDATE + TO_YMINTERVAL('3-4') FROM DUAL;
+
+SYSDATE                           SYSDATE+TO_YMINTERVAL('3-4')                                                                                                                                          
+--------------------------------- ---------------------------------                                                                                                                                     
+11-JUN-2025 02:29.46 PM WEDNESDAY 11-OCT-2028 02:29.46 PM WEDNESDAY                                                                                                                                     
+
+SQL> SELECT SYSDATE , SYSDATE + TO_YMINTERVAL('-3-4') FROM DUAL;
+
+SYSDATE                           SYSDATE+TO_YMINTERVAL('-3-4')                                                                                                                                         
+--------------------------------- ---------------------------------                                                                                                                                     
+11-JUN-2025 02:30.38 PM WEDNESDAY 11-FEB-2022 02:30.38 PM FRIDAY                                                                                                                                        
+
+SQL> SELECT SYSDATE , SYSDATE - TO_YMINTERVAL('3-4') FROM DUAL;
+
+SYSDATE                           SYSDATE-TO_YMINTERVAL('3-4')                                                                                                                                          
+--------------------------------- ---------------------------------                                                                                                                                     
+11-JUN-2025 02:30.52 PM WEDNESDAY 11-FEB-2022 02:30.52 PM FRIDAY                                                                                                                                        
+
+SQL> SELECT SYSDATE , SYSDATE - TO_YMINTERVAL('-3-4') FROM DUAL;
+
+SYSDATE                           SYSDATE-TO_YMINTERVAL('-3-4')                                                                                                                                         
+--------------------------------- ---------------------------------                                                                                                                                     
+11-JUN-2025 02:31.00 PM WEDNESDAY 11-OCT-2028 02:31.00 PM WEDNESDAY                                                                                                                                     
+
+SQL> 
+SQL> 
+SQL> REM CONSTRAINTS :
+SQL> 
+SQL> REM CONSTRAINTS : ARE DATA VALIDATION RULES.
+SQL> 
+SQL> REM LEVELS OF CONSTRAINT : 1 COLUMN 2 TABLE
+SQL> 
+SQL> REM COLUMN LEVEL CONSTRAINT CAN REFER SINGLE COLUMN ONLY.
+SQL> 
+SQL> REM TABLE LEVEL CONSTRAINT CAN REFER SINGLE OR MULTIPLE COLUMNS.
+SQL> 
+SQL> 
+SQL> 
+SQL> REM COLUMN LEVEL CONSTRAINTS :
+SQL> 
+SQL> REM TYPES OF COLUMN LEVEL CONSTRAINTS : 1 CHECK 2 NOT NULL 3 UNIQUE 4 PRIMARY KEY 5 REFERENCES
+SQL> 
+SQL> REM TYPES OF TABLE LEVEL CONSTRAINTS : 1 CHECK 2 UNIQUE 3 PRIMARY KEY 4 REFERENCES
+SQL> 
+SQL> 
+SQL> 
+SQL> REM TYPES OF COLUMN LEVEL CONSTRAINTS : 1 CHECK 2 NOT NULL 3 UNIQUE 4 PRIMARY KEY 5 REFERENCES
+SQL> 
+SQL> REM CHECK : IT WILL ALLOWS TO ATTACH SOME CONDITIONS TO THE COLUMN. THESE CONDITIONS WHLL CHECK THE VALUE WHEN WE INSERT/UPDATE ROWS TO THE TABLE.
+SQL> 
+SQL> REM NOT NULL : IT WILL NOT ALLOW US TO KEEP VALUE NULL IN THE COLUMN. VALUE INSERTION/UPDATION IS MANDATORY.
+SQL> 
+SQL> REM UNIQUE : IT WILL ALLOW ONLY UNION/DISTINCT/NON-DUPLICATE VALUES TO THE COLUMN.
+SQL> 
+SQL> REM PRIMARY KEY : IT IS COMBINATION OF NOT NULL AND UNIQUE. IT CAN BE USED SINGLE TIME PER TABLE.
+SQL> 
+SQL> REM REFERENCES : IT WILL ALLOW ONLY THOSE VALUES TO THE COLUMN WHICH ARE STORED IN REFERRED PRIMARY KEY/REFERRED UNIQUE COLUMN.
+SQL> 
+SQL> 
+SQL> 
+SQL> DROP TABLE STD5A;
+
+Table dropped.
+
+SQL> CREATE TABLE STD5A (RNO NUMBER(2), NM VARCHAR(20));
+
+Table created.
+
+SQL> REM NUMBER(2) : STORAGE RANGE : -99 TO +99
+SQL> 
+SQL> REM VARCHAR(10) : MAXIMUM CHARACTERS, ALL CASES
+SQL> 
+SQL> REM MAXIMUM 30 STUDENTS : 1 TO 30
+SQL> 
+SQL> INSERT INTO STD5A VALUES (1,'GANESH');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (2,'RIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (2,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (0,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (-1,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (NULL,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (30,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (99,'SHUBH');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (-99,'SHUBH');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (20,'Shubh');
+
+1 row created.
+
+SQL> SELECT * FROM STD5A;
+
+       RNO NM                                                                                                                                                                                           
+---------- --------------------                                                                                                                                                                         
+         1 GANESH                                                                                                                                                                                       
+         2 RIDDHI                                                                                                                                                                                       
+         2 SIDDHI                                                                                                                                                                                       
+         0 SIDDHI                                                                                                                                                                                       
+        -1 SIDDHI                                                                                                                                                                                       
+           SIDDHI                                                                                                                                                                                       
+        30 SIDDHI                                                                                                                                                                                       
+        99 SHUBH                                                                                                                                                                                        
+       -99 SHUBH                                                                                                                                                                                        
+        20 Shubh                                                                                                                                                                                        
+
+10 rows selected.
+
+SQL> REM CHECK : IT WILL ALLOWS TO ATTACH SOME CONDITIONS TO THE COLUMN. THESE CONDITIONS WHLL CHECK THE VALUE WHEN WE INSERT/UPDATE ROWS TO THE TABLE.
+SQL> 
+SQL> DROP TABLE STD5A;
+
+Table dropped.
+
+SQL> CREATE TABLE STD5A (RNO NUMBER(2) CHECK(RNO BETWEEN 1 AND 30) , NM VARCHAR(20) CHECK (NM=UPPER(NM)));
+
+Table created.
+
+SQL> REM MAXIMUM 30 STUDENTS : 1 TO 30
+SQL> 
+SQL> INSERT INTO STD5A VALUES (1,'GANESH');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (2,'RIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (2,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (0,'SIDDHI');
+INSERT INTO STD5A VALUES (0,'SIDDHI')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056927) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (-1,'SIDDHI');
+INSERT INTO STD5A VALUES (-1,'SIDDHI')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056927) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (NULL,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (30,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (99,'SHUBH');
+INSERT INTO STD5A VALUES (99,'SHUBH')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056927) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (-99,'SHUBH');
+INSERT INTO STD5A VALUES (-99,'SHUBH')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056927) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (20,'Shubh');
+INSERT INTO STD5A VALUES (20,'Shubh')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056928) violated 
+
+
+SQL> SELECT * FROM STD5A;
+
+       RNO NM                                                                                                                                                                                           
+---------- --------------------                                                                                                                                                                         
+         1 GANESH                                                                                                                                                                                       
+         2 RIDDHI                                                                                                                                                                                       
+         2 SIDDHI                                                                                                                                                                                       
+           SIDDHI                                                                                                                                                                                       
+        30 SIDDHI                                                                                                                                                                                       
+
+SQL> DROP TABLE STD5A;
+
+Table dropped.
+
+SQL> CREATE TABLE STD5A (RNO NUMBER(2) NOT NULL CHECK(RNO BETWEEN 1 AND 30) , NM VARCHAR(20) CHECK (NM=UPPER(NM)) NOT NULL);
+
+Table created.
+
+SQL> INSERT INTO STD5A VALUES (1,'GANESH');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (2,'RIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (2,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (0,'SIDDHI');
+INSERT INTO STD5A VALUES (0,'SIDDHI')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056931) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (-1,'SIDDHI');
+INSERT INTO STD5A VALUES (-1,'SIDDHI')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056931) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (NULL,'SIDDHI');
+INSERT INTO STD5A VALUES (NULL,'SIDDHI')
+                          *
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("SCOTT"."STD5A"."RNO") 
+
+
+SQL> INSERT INTO STD5A VALUES (30,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (99,'SHUBH');
+INSERT INTO STD5A VALUES (99,'SHUBH')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056931) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (-99,'SHUBH');
+INSERT INTO STD5A VALUES (-99,'SHUBH')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056931) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (20,'Shubh');
+INSERT INTO STD5A VALUES (20,'Shubh')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056932) violated 
+
+
+SQL> SELECT * FROM STD5A;
+
+       RNO NM                                                                                                                                                                                           
+---------- --------------------                                                                                                                                                                         
+         1 GANESH                                                                                                                                                                                       
+         2 RIDDHI                                                                                                                                                                                       
+         2 SIDDHI                                                                                                                                                                                       
+        30 SIDDHI                                                                                                                                                                                       
+
+SQL> DROP TABLE STD5A;
+
+Table dropped.
+
+SQL> CREATE TABLE STD5A (RNO NUMBER(2) UNIQUE NOT NULL CHECK(RNO BETWEEN 1 AND 30) , NM VARCHAR(20) CHECK (NM=UPPER(NM))NOT NULL );
+
+Table created.
+
+SQL> INSERT INTO STD5A VALUES (1,'GANESH');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (2,'RIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (2,'SIDDHI');
+INSERT INTO STD5A VALUES (2,'SIDDHI')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SCOTT.SYS_C0056937) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (0,'SIDDHI');
+INSERT INTO STD5A VALUES (0,'SIDDHI')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056935) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (-1,'SIDDHI');
+INSERT INTO STD5A VALUES (-1,'SIDDHI')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056935) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (NULL,'SIDDHI');
+INSERT INTO STD5A VALUES (NULL,'SIDDHI')
+                          *
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("SCOTT"."STD5A"."RNO") 
+
+
+SQL> INSERT INTO STD5A VALUES (30,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (99,'SHUBH');
+INSERT INTO STD5A VALUES (99,'SHUBH')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056935) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (-99,'SHUBH');
+INSERT INTO STD5A VALUES (-99,'SHUBH')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056935) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (20,'Shubh');
+INSERT INTO STD5A VALUES (20,'Shubh')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056936) violated 
+
+
+SQL> SELECT * FROM STD5A;
+
+       RNO NM                                                                                                                                                                                           
+---------- --------------------                                                                                                                                                                         
+         1 GANESH                                                                                                                                                                                       
+         2 RIDDHI                                                                                                                                                                                       
+        30 SIDDHI                                                                                                                                                                                       
+
+SQL> DROP TABLE STD5A;
+
+Table dropped.
+
+SQL> CREATE TABLE STD5A (RNO NUMBER(2) PRIMARY KEY CHECK(RNO BETWEEN 1 AND 30) , NM VARCHAR(20) CHECK (NM=UPPER(NM)) NOT NULL);
+
+Table created.
+
+SQL> INSERT INTO STD5A VALUES (1,'GANESH');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (2,'RIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (2,'SIDDHI');
+INSERT INTO STD5A VALUES (2,'SIDDHI')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SCOTT.SYS_C0056941) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (0,'SIDDHI');
+INSERT INTO STD5A VALUES (0,'SIDDHI')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056939) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (-1,'SIDDHI');
+INSERT INTO STD5A VALUES (-1,'SIDDHI')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056939) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (NULL,'SIDDHI');
+INSERT INTO STD5A VALUES (NULL,'SIDDHI')
+                          *
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("SCOTT"."STD5A"."RNO") 
+
+
+SQL> INSERT INTO STD5A VALUES (30,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO STD5A VALUES (99,'SHUBH');
+INSERT INTO STD5A VALUES (99,'SHUBH')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056939) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (-99,'SHUBH');
+INSERT INTO STD5A VALUES (-99,'SHUBH')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056939) violated 
+
+
+SQL> INSERT INTO STD5A VALUES (20,'Shubh');
+INSERT INTO STD5A VALUES (20,'Shubh')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056940) violated 
+
+
+SQL> SELECT * FROM STD5A;
+
+       RNO NM                                                                                                                                                                                           
+---------- --------------------                                                                                                                                                                         
+         1 GANESH                                                                                                                                                                                       
+         2 RIDDHI                                                                                                                                                                                       
+        30 SIDDHI                                                                                                                                                                                       
+
+SQL> DROP TABLE STD5A;
+
+Table dropped.
+
+SQL> DROP TABLE EMP;
+
+Table dropped.
+
+SQL> /*
+SQL> 
+SQL> EID  ENM  MID
+SQL> 1    ABC  NULL
+SQL> 2    DEF  1
+SQL> 3    GHI  1
+SQL> 4    XYZ  3
+SQL> 5    PQR  5
+SQL> 6    DDD  7 : SHOULD NOT ALL
+SQL> 
+SQL> */
+SQL> 
+SQL> DROP TABLE EMP;
+DROP TABLE EMP
+           *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> 
+SQL> CREATE TABLE EMP (EID NUMBER(4) PRIMARY KEY , ENM VARCHAR(20) CHECK(ENM=UPPER(ENM)) , MID NUMBER(4) REFERENCES EMP(EID));
+
+Table created.
+
+SQL> INSERT INTO EMP VALUES (1,'GANESH',NULL);
+
+1 row created.
+
+SQL> INSERT INTO EMP VALUES (2,'RIDDHI',1);
+
+1 row created.
+
+SQL> INSERT INTO EMP VALUES (2,'SIDDHI',1);
+INSERT INTO EMP VALUES (2,'SIDDHI',1)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SCOTT.SYS_C0056943) violated 
+
+
+SQL> INSERT INTO EMP VALUES (3,'SIDDHI',1);
+
+1 row created.
+
+SQL> INSERT INTO EMP VALUES (4,'SHUBH',3);
+
+1 row created.
+
+SQL> INSERT INTO EMP VALUES (5,'LABH',6);
+INSERT INTO EMP VALUES (5,'LABH',6)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (SCOTT.SYS_C0056944) violated - parent key not found 
+
+
+SQL> INSERT INTO EMP VALUES (5,'Labh',5);
+INSERT INTO EMP VALUES (5,'Labh',5)
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0056942) violated 
+
+
+SQL> INSERT INTO EMP VALUES (5,'LABH,5);
+ERROR:
+ORA-01756: quoted string not properly terminated 
+
+
+SQL> INSERT INTO EMP VALUES (5,'LABH',5);
+
+1 row created.
+
+SQL> SELECT * FROM EMP;
+
+       EID ENM                         MID                                                                                                                                                              
+---------- -------------------- ----------                                                                                                                                                              
+         1 GANESH                                                                                                                                                                                       
+         2 RIDDHI                        1                                                                                                                                                              
+         3 SIDDHI                        1                                                                                                                                                              
+         4 SHUBH                         3                                                                                                                                                              
+         5 LABH                          5                                                                                                                                                              
+
+SQL> DROP TABLE EMP;
+
+Table dropped.
+
+SQL> DROP TABLE DEPT;
+
+Table dropped.
+
+SQL> 
+SQL> CREATE TABLE DEPT(DID NUMBER(2) PRIMARY KEY , DNM VARCHAR(10));
+
+Table created.
+
+SQL> CREATE TABLE EMP (EID NUMBER(4) PRIMARY KEY , ENM VARCHAR(20) CHECK(ENM=UPPER(ENM)) , MID NUMBER(4) REFERENCES EMP(EID) , DID NUMBER(2) REFERENCES DEPT(DID));
+
+Table created.
+
+SQL> INSERT INTO DEPT VALUES (10,'ACC');
+
+1 row created.
+
+SQL> INSERT INTO DEPT VALUES (20,'RES');
+
+1 row created.
+
+SQL> INSERT INTO DEPT VALUES (30,'SAL');
+
+1 row created.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT * FROM DEPT;
+
+       DID DNM                                                                                                                                                                                          
+---------- ----------                                                                                                                                                                                   
+        10 ACC                                                                                                                                                                                          
+        20 RES                                                                                                                                                                                          
+        30 SAL                                                                                                                                                                                          
+
+SQL> INSERT INTO EMP VALUES (1111,'GANESH',NULL,10);
+
+1 row created.
+
+SQL> INSERT INTO EMP VALUES (1111,'RIDDHI',NULL,10);
+INSERT INTO EMP VALUES (1111,'RIDDHI',NULL,10)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SCOTT.SYS_C0056947) violated 
+
+
+SQL> INSERT INTO EMP VALUES (1112,'RIDDHI',NULL,10);
+
+1 row created.
+
+SQL> INSERT INTO EMP VALUES (1113,'SIDDHI',1111,10);
+
+1 row created.
+
+SQL> INSERT INTO EMP VALUES (1114,'SHUBH',1115,10);
+INSERT INTO EMP VALUES (1114,'SHUBH',1115,10)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (SCOTT.SYS_C0056948) violated - parent key not found 
+
+
+SQL> INSERT INTO EMP VALUES (1114,'SHUBH',1113,40);
+INSERT INTO EMP VALUES (1114,'SHUBH',1113,40)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (SCOTT.SYS_C0056949) violated - parent key not found 
+
+
+SQL> SELECT * FROM DEPT;
+
+       DID DNM                                                                                                                                                                                          
+---------- ----------                                                                                                                                                                                   
+        10 ACC                                                                                                                                                                                          
+        20 RES                                                                                                                                                                                          
+        30 SAL                                                                                                                                                                                          
+
+SQL> SELECT * FROM EMPL
+  2  
+SQL> SELECT * FROM EMP;
+
+       EID ENM                         MID        DID                                                                                                                                                   
+---------- -------------------- ---------- ----------                                                                                                                                                   
+      1111 GANESH                                  10                                                                                                                                                   
+      1112 RIDDHI                                  10                                                                                                                                                   
+      1113 SIDDHI                     1111         10                                                                                                                                                   
+
+SQL> REM STD5A : RNO (PK,CHECK) , NM (CHECK)
+SQL> 
+SQL> REM DEPT : DID (PK) , DNM (CHECK)
+SQL> 
+SQL> REM EMP : EID (PK) , ENM (CHECK) , MID (RK) , DID (RK)
+SQL> 
+SQL> SPOOL OFF

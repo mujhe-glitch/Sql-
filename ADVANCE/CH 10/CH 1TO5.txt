@@ -1,0 +1,832 @@
+SQL> 
+SQL> CL SCR
+
+SQL> /*
+SQL> 
+SQL> 15) CREATE TABLE. IT SHOULD INCLUDE FIRST_NAME , HIRE_DATE FOR THOSE WHO WORKS IN 'Toronto'
+SQL> 16) CREATE TABLE. IT SHOULD INCLUDE EID_DID , FNM_DNM COLUMNS AND HAVE CORRESPONDING DATA ONE BELOW ANOTHER.
+SQL> 
+SQL> */
+SQL> 
+SQL> 15) CREATE TABLE. IT SHOULD INCLUDE FIRST_NAME , HIRE_DATE FOR THOSE WHO WORKS IN 'Toronto'
+SP2-0734: unknown command beginning "15) CREATE..." - rest of line ignored.
+SQL> 
+SQL> 
+SQL> DROP TABLE T15;
+
+Table dropped.
+
+SQL> DROP TABLE T16;
+
+Table dropped.
+
+SQL> 
+SQL> CREATE TABLE T15 AS SELECT FIRST_NAME , HIRE_dATE FROM EMPLOYEES
+  2  JOIN DEPARTMENTS USING (DEPARTMENT_ID)
+  3  JOIN LOCATIONS   USING (LOCATION_ID)
+  4  WHERE CITY = 'Toronto';
+
+Table created.
+
+SQL> rem 16) CREATE TABLE. IT SHOULD INCLUDE EID_DID , FNM_DNM COLUMNS AND HAVE CORRESPONDING DATA ONE BELOW ANOTHER.
+SQL> 
+SQL> CREATE TABLE T16
+  2  AS SELECT EMPLOYEE_ID , FIRST_NAME FROM EMPLOYEES
+  3  UNION ALL
+  4  SELECT DEPARTMENT_ID , DEPARTMENT_NAME FROM DEPARTMENTS
+  5  
+SQL> CREATE TABLE T16
+  2  AS SELECT EMPLOYEE_ID EID_DID , FIRST_NAME FNM_DNM FROM EMPLOYEES
+  3  UNION ALL
+  4  SELECT DEPARTMENT_ID , DEPARTMENT_NAME FROM DEPARTMENTS;
+
+Table created.
+
+SQL> SELECT * FROM T16;
+
+   EID_DID FNM_DNM                                                                                                                                                                                      
+---------- ------------------------------                                                                                                                                                               
+       100 Steven                                                                                                                                                                                       
+       101 Neena                                                                                                                                                                                        
+       102 Lex                                                                                                                                                                                          
+       103 Alexander                                                                                                                                                                                    
+       104 Bruce                                                                                                                                                                                        
+       107 Diana                                                                                                                                                                                        
+       124 Kevin                                                                                                                                                                                        
+       141 Trenna                                                                                                                                                                                       
+       142 Curtis                                                                                                                                                                                       
+       143 Randall                                                                                                                                                                                      
+       144 Peter                                                                                                                                                                                        
+       149 Eleni                                                                                                                                                                                        
+       174 Ellen                                                                                                                                                                                        
+       176 Jonathon                                                                                                                                                                                     
+       178 Kimerely                                                                                                                                                                                     
+       200 Jennifer                                                                                                                                                                                     
+       201 Michael                                                                                                                                                                                      
+       202 Pat                                                                                                                                                                                          
+       205 Shelley                                                                                                                                                                                      
+       206 William                                                                                                                                                                                      
+        10 Administration                                                                                                                                                                               
+
+   EID_DID FNM_DNM                                                                                                                                                                                      
+---------- ------------------------------                                                                                                                                                               
+        20 Marketing                                                                                                                                                                                    
+        50 Shiping                                                                                                                                                                                      
+        60 IT                                                                                                                                                                                           
+        80 Sales                                                                                                                                                                                        
+        90 Executive                                                                                                                                                                                    
+       110 Accounting                                                                                                                                                                                   
+       190 Contracting                                                                                                                                                                                  
+
+28 rows selected.
+
+SQL> SET PAGES 100
+SQL> 
+SQL> R
+  1* SELECT * FROM T16
+
+   EID_DID FNM_DNM                                                                                                                                                                                      
+---------- ------------------------------                                                                                                                                                               
+       100 Steven                                                                                                                                                                                       
+       101 Neena                                                                                                                                                                                        
+       102 Lex                                                                                                                                                                                          
+       103 Alexander                                                                                                                                                                                    
+       104 Bruce                                                                                                                                                                                        
+       107 Diana                                                                                                                                                                                        
+       124 Kevin                                                                                                                                                                                        
+       141 Trenna                                                                                                                                                                                       
+       142 Curtis                                                                                                                                                                                       
+       143 Randall                                                                                                                                                                                      
+       144 Peter                                                                                                                                                                                        
+       149 Eleni                                                                                                                                                                                        
+       174 Ellen                                                                                                                                                                                        
+       176 Jonathon                                                                                                                                                                                     
+       178 Kimerely                                                                                                                                                                                     
+       200 Jennifer                                                                                                                                                                                     
+       201 Michael                                                                                                                                                                                      
+       202 Pat                                                                                                                                                                                          
+       205 Shelley                                                                                                                                                                                      
+       206 William                                                                                                                                                                                      
+        10 Administration                                                                                                                                                                               
+        20 Marketing                                                                                                                                                                                    
+        50 Shiping                                                                                                                                                                                      
+        60 IT                                                                                                                                                                                           
+        80 Sales                                                                                                                                                                                        
+        90 Executive                                                                                                                                                                                    
+       110 Accounting                                                                                                                                                                                   
+       190 Contracting                                                                                                                                                                                  
+
+28 rows selected.
+
+SQL> REM TABLE LEVEL :
+SQL> 
+SQL> REM TABLE LEVEL CONSTRAINT :
+SQL> 
+SQL> REM TABLE LEVEL CONSTRAINT : WHEN WE WANT TO REFER MULTIPLE COLUMNS WITHIN SINGLE CONSTRAINT.
+SQL> 
+SQL> DROP TABLE FEES;
+
+Table dropped.
+
+SQL> DROP TABLE SCHOOL;
+
+Table dropped.
+
+SQL> 
+SQL> REM SCHOOL : BOARD_MEDIMUM_SHIFT_YEAR_STD_DIV_RNO
+SQL> 
+SQL> REM SCHOOL : STD_DIV_RNO
+SQL> 
+SQL> 
+SQL> REM          5   A   1
+SQL> REM          5   A   2
+SQL> REM          5   B   1
+SQL> REM          5   C   1
+SQL> REM          5   A   2 : SHOULD NOT ALLO
+SQL> 
+SQL> CREATE TABLE SCHOOL(STD NUMBER(2) , DIV CHAR , RNO NUMBER(2) , NM VARCHAR(10), PRIMARY KEY (STD, DIV , RNO));
+
+Table created.
+
+SQL> INSERT INTO SCHOOL VALUES (5,'A',1,'GANESH');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (5,'A',2,'RIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (5,'B',1,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (5,'C',1,'SHUBH');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (5,'A',2,'LABH');
+INSERT INTO SCHOOL VALUES (5,'A',2,'LABH')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SCOTT.SYS_C0057285) violated 
+
+
+SQL> DROP TABLE SCHOOL;
+
+Table dropped.
+
+SQL> CREATE TABLE SCHOOL(STD NUMBER(2) NOT NULL, DIV CHAR NOT NULL, RNO NUMBER(2) NOT NULL, NM VARCHAR(10), UNIQUE (STD, DIV , RNO));
+
+Table created.
+
+SQL> INSERT INTO SCHOOL VALUES (5,'A',1,'GANESH');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (5,'A',2,'RIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (5,'B',1,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (5,'C',1,'SHUBH');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (5,'A',2,'LABH');
+INSERT INTO SCHOOL VALUES (5,'A',2,'LABH')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SCOTT.SYS_C0057289) violated 
+
+
+SQL> INSERT INTO SCHOOL VALUES (NULL,'A',2,'LABH');
+INSERT INTO SCHOOL VALUES (NULL,'A',2,'LABH')
+                           *
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("SCOTT"."SCHOOL"."STD") 
+
+
+SQL> REM CHECK CONSTRAINT AT TABLE LEVEL :
+SQL> 
+SQL> DROP TABLE SCHOOL;
+
+Table dropped.
+
+SQL> REM STD 1 TO 4 : PER BENCH 5 : 15 X 5 = RNO : 1 TO 75
+SQL> 
+SQL> REM STD 5 TO 8 : PER BENCH 4 : 15 X 4 = RNO : 1 TO 60
+SQL> 
+SQL> REM STD 9 TO 12 : PER BENCH 3 : 15 X 3 = RNO : 1 TO 45
+SQL> 
+SQL> 
+SQL> CREATE TABLE SCHOOL (STD NUMBER(2) , DIV CHAR , RNO NUMBER(2) , NM VARCHAR(10),
+  2  CHECK ((STD BETWEEN 1 AND 4 AND RNO BETWEEN 1 AND 75)
+  3  OR    ((STD BETWEEN 5 AND 8 AND RNO BETWEEN 1 AND 60)
+  4  OR    ((STD BETWEEN 9 AND 12 AND RNO BETWEEN 1 AND 45)));
+OR    ((STD BETWEEN 9 AND 12 AND RNO BETWEEN 1 AND 45)))
+                                                       *
+ERROR at line 4:
+ORA-00907: missing right parenthesis 
+
+
+SQL> CREATE TABLE SCHOOL (STD NUMBER(2) , DIV CHAR , RNO NUMBER(2) , NM VARCHAR(10),
+  2  CHECK ((STD BETWEEN 1 AND 4 AND RNO BETWEEN 1 AND 75)
+  3  OR     (STD BETWEEN 5 AND 8 AND RNO BETWEEN 1 AND 60)
+  4  OR     (STD BETWEEN 9 AND 12 AND RNO BETWEEN 1 AND 45)));
+
+Table created.
+
+SQL> INSERT INTO SCHOOL VALUES (1,'A',1,'GANESH');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (1,'A',75,'RIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (1,'A',76,'SIDDHI');
+INSERT INTO SCHOOL VALUES (1,'A',76,'SIDDHI')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0057290) violated 
+
+
+SQL> INSERT INTO SCHOOL VALUES (5,'A',60,'SIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (5,'A',61,'SHUBH');
+INSERT INTO SCHOOL VALUES (5,'A',61,'SHUBH')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0057290) violated 
+
+
+SQL> INSERT INTO SCHOOL VALUES (9,'A',45,'SHUBH');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (9,'A',46,'LABH');
+INSERT INTO SCHOOL VALUES (9,'A',46,'LABH')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0057290) violated 
+
+
+SQL> /
+INSERT INTO SCHOOL VALUES (9,'A',46,'LABH')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0057290) violated 
+
+
+SQL> INSERT INTO SCHOOL VALUES (13,'A',46,'LABH');
+INSERT INTO SCHOOL VALUES (13,'A',46,'LABH')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0057290) violated 
+
+
+SQL> REM SCHOOL : STD DIV RNO NM : 1 PK  2 CHECK
+SQL> 
+SQL> REM SCHOOL : STD DIV RNO NM : 1 UK + NN  2 CHECK
+SQL> 
+SQL> REM STD 1-4 RNO 1-75
+SQL> REM STD 5-8 RNO 1-60
+SQL> REM STD 9-12 RNO 1-45
+SQL> 
+SQL> DROP TABLE SCHOOL;
+
+Table dropped.
+
+SQL> REM TABLE LEVEL REFERENCES :
+SQL> 
+SQL> REM SCHOOL : STD , DIV , RNO , NM
+SQL> 
+SQL> REM FEES : STD , DIV , RNO , AMT
+SQL> 
+SQL> DROP TABLE FEES;
+DROP TABLE FEES
+           *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> 
+SQL> 
+SQL> CREATE TABLE SCHOOL (STD NUMBER(2) , DIV CHAR CHECK(DIV IN ('A','B','C')) , RNO NUMBER(2) , NM VARCHAR(10) CHECK(NM=UPPER(NM)),
+  2  PRIMARY KEY (STD, DIV , RNO));
+
+Table created.
+
+SQL> DROP TABLE SCHOOL;
+
+Table dropped.
+
+SQL> CREATE TABLE SCHOOL (STD NUMBER(2) , DIV CHAR CHECK(DIV IN ('A','B','C')) , RNO NUMBER(2) , NM VARCHAR(10) CHECK(NM=UPPER(NM)),
+  2  PRIMARY KEY (STD, DIV , RNO),
+  3  CHECK((STD BETWEEN 1 AND 4 AND RNO BETWEEN 1 AND 75)
+  4  OR    (STD BETWEEN 5 AND 8 AND RNO BETWEEN 1 AND 60)
+  5  OR    (STD BETWEEN 9 AND 12 AND RNO BETWEEN 1 AND 60)));
+
+Table created.
+
+SQL> CREATE TABLE FEES (STD NUMBER(2) , DIV CHAR , RNO NUMBER(2) , AMOUNT NUMBER ,
+  2  REFERENCES SCHOOL (STD , DIV , RNO));
+REFERENCES SCHOOL (STD , DIV , RNO))
+                  *
+ERROR at line 2:
+ORA-00907: missing right parenthesis 
+
+
+SQL> CREATE TABLE FEES (STD NUMBER(2) , DIV CHAR , RNO NUMBER(2) , AMOUNT NUMBER ,
+  2  FOREIGN KEY (REFERENCES SCHOOL (STD , DIV , RNO))
+  3  
+SQL> 
+SQL> CREATE TABLE FEES (STANDARD NUMBER(2) , DIV CHAR , RNO NUMBER(2) , AMOUNT NUMBER ,
+  2  FOREIGN KEY (STANDARD , DIV , RNO) REFERENCES SCHOOL (STD , DIV , RNO));
+
+Table created.
+
+SQL> INSERT INTO SCHOOL VALUES (1,'A',1,'GANESH');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (2,'A',1,'RIDDHI');
+
+1 row created.
+
+SQL> INSERT INTO SCHOOL VALUES (3,'D',1,'SIDDHI');
+INSERT INTO SCHOOL VALUES (3,'D',1,'SIDDHI')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0057294) violated 
+
+
+SQL> INSERT INTO SCHOOL VALUES (3,'c',1,'SIDDHI');
+INSERT INTO SCHOOL VALUES (3,'c',1,'SIDDHI')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0057294) violated 
+
+
+SQL> INSERT INTO SCHOOL VALUES (NULL,'A',1,'SIDDHI');
+INSERT INTO SCHOOL VALUES (NULL,'A',1,'SIDDHI')
+                           *
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("SCOTT"."SCHOOL"."STD") 
+
+
+SQL> INSERT INTO SCHOOL VALUES (3,'D',1,'SIDDHI');
+INSERT INTO SCHOOL VALUES (3,'D',1,'SIDDHI')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0057294) violated 
+
+
+SQL> INSERT INTO SCHOOL VALUES (2,'A',1,'SIDDHI');
+INSERT INTO SCHOOL VALUES (2,'A',1,'SIDDHI')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SCOTT.SYS_C0057297) violated 
+
+
+SQL> INSERT INTO SCHOOL VALUES (2,'A',2,'SIDDHi');
+INSERT INTO SCHOOL VALUES (2,'A',2,'SIDDHi')
+*
+ERROR at line 1:
+ORA-02290: check constraint (SCOTT.SYS_C0057295) violated 
+
+
+SQL> SELECT * FROM SCHOOL;
+
+       STD D        RNO NM                                                                                                                                                                              
+---------- - ---------- ----------                                                                                                                                                                      
+         1 A          1 GANESH                                                                                                                                                                          
+         2 A          1 RIDDHI                                                                                                                                                                          
+
+SQL> INSERT INTO FEES VALUES (1,'A',1,50000);
+
+1 row created.
+
+SQL> INSERT INTO FEES VALUES (1,'A',1,100000);
+
+1 row created.
+
+SQL> INSERT INTO FEES VALUES (1,'A',3,100000);
+INSERT INTO FEES VALUES (1,'A',3,100000)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (SCOTT.SYS_C0057298) violated - parent key not found 
+
+
+SQL> REM SCHOOL : STD DIV(CH)  RNO NM(CH) : PK , STD,RNO : CHECK
+SQL> 
+SQL> REM FEES : STANDARD DIV RNO AMT : REFERENCES
+SQL> 
+SQL> REM DATA TYPES
+SQL> 
+SQL> REM NAMING CONVENTIONS
+SQL> 
+SQL> REM CONSTRAINTS : COLUMN , TABLE
+SQL> 
+SQL> REM RELATIONSHIP TYPE : 1 NO ACTION/DEFAULT 2 CASCADE 3 SET NULL
+SQL> 
+SQL> REM CONSTRAINT NAMING CONVENTIONS :
+SQL> 
+SQL> REM CREATE TABLE USING SUB QUERY
+SQL> 
+SQL> 
+SQL> DROP TABLE STDTA;
+DROP TABLE STDTA
+           *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> DROP TABLE STD5A;
+DROP TABLE STD5A
+           *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> 
+SQL> CREATE SEQUENCE SS;
+
+Sequence created.
+
+SQL> CREATE TABLE STD5A (RNO NUMBER(2) DEFAULT SS.NEXTVAL, NM VARCHAR(10) , ADMDATE DATE DEFAULT CURRENT_DATE);
+
+Table created.
+
+SQL> INSERT INTO STD5A (NM) VALUES ('&NM');
+Enter value for nm: GANESH
+old   1: INSERT INTO STD5A (NM) VALUES ('&NM')
+new   1: INSERT INTO STD5A (NM) VALUES ('GANESH')
+
+1 row created.
+
+SQL> /
+Enter value for nm: RIDDHI
+old   1: INSERT INTO STD5A (NM) VALUES ('&NM')
+new   1: INSERT INTO STD5A (NM) VALUES ('RIDDHI')
+
+1 row created.
+
+SQL> /
+Enter value for nm: SIDDHI
+old   1: INSERT INTO STD5A (NM) VALUES ('&NM')
+new   1: INSERT INTO STD5A (NM) VALUES ('SIDDHI')
+
+1 row created.
+
+SQL> /
+Enter value for nm: SHUBH
+old   1: INSERT INTO STD5A (NM) VALUES ('&NM')
+new   1: INSERT INTO STD5A (NM) VALUES ('SHUBH')
+
+1 row created.
+
+SQL> /
+Enter value for nm: LABH
+old   1: INSERT INTO STD5A (NM) VALUES ('&NM')
+new   1: INSERT INTO STD5A (NM) VALUES ('LABH')
+
+1 row created.
+
+SQL> SELECT * FROM STD5A;
+
+       RNO NM         ADMDATE                                                                                                                                                                           
+---------- ---------- ---------                                                                                                                                                                         
+         1 GANESH     20-JUN-25                                                                                                                                                                         
+         2 RIDDHI     20-JUN-25                                                                                                                                                                         
+         3 SIDDHI     20-JUN-25                                                                                                                                                                         
+         4 SHUBH      20-JUN-25                                                                                                                                                                         
+         5 LABH       20-JUN-25                                                                                                                                                                         
+
+SQL> ALTER SESSION SET NLS_DATE_FORMAT = 'DD-MONTH-RRRR HH:MI.SS AM DAY';
+
+Session altered.
+
+SQL> SELECT * FROM STD5A;
+
+       RNO NM         ADMDATE                                                                                                                                                                           
+---------- ---------- ---------------------------------------                                                                                                                                           
+         1 GANESH     20-JUNE     -2025 05:23.07 PM FRIDAY                                                                                                                                              
+         2 RIDDHI     20-JUNE     -2025 05:23.09 PM FRIDAY                                                                                                                                              
+         3 SIDDHI     20-JUNE     -2025 05:23.11 PM FRIDAY                                                                                                                                              
+         4 SHUBH      20-JUNE     -2025 05:23.13 PM FRIDAY                                                                                                                                              
+         5 LABH       20-JUNE     -2025 05:23.15 PM FRIDAY                                                                                                                                              
+
+SQL> SELECT * FROM EMPLOYEES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE                               JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                       
+----------- --------------- --------------- ---------- -------------------- --------------------------------------- ---------- ---------- -------------- ---------- -------------                       
+        100 Steven          King            SKING      515.123.4567         17-JULY     -1987 12:00.00 AM FRIDAY    AD_PRES         24000                                      90                       
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEPTEMBER-1989 12:00.00 AM THURSDAY  AD_VP           17000                       100            90                       
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JANUARY  -1993 12:00.00 AM WEDNESDAY AD_VP           17000                       100            90                       
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JANUARY  -1990 12:00.00 AM WEDNESDAY IT_PROG          9000                       102            60                       
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY      -1991 12:00.00 AM TUESDAY   IT_PROG          6000                       103            60                       
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEBRUARY -1999 12:00.00 AM SUNDAY    IT_PROG          4200                       103            60                       
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOVEMBER -1999 12:00.00 AM TUESDAY   ST_MAN           5800                       100            50                       
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCTOBER  -1995 12:00.00 AM TUESDAY   ST_CLERK         3500                       124            50                       
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JANUARY  -1997 12:00.00 AM WEDNESDAY ST_CLERK         3100                       124            50                       
+        143 Randall         Matos           RMATOS     650.121.2874         15-MARCH    -1998 12:00.00 AM SUNDAY    ST_CLERK         2600                       124            50                       
+        144 Peter           Vargas                     650.121.2004         09-JULY     -1998 12:00.00 AM THURSDAY  ST_CLERK         2500                       124            50                       
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JANUARY  -2000 12:00.00 AM SATURDAY  SA_MAN          10500             .2        100            80                       
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY      -1996 12:00.00 AM SATURDAY  SA_REP          11000             .3        149            80                       
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MARCH    -1998 12:00.00 AM TUESDAY   SA_REP           8600             .3        149            80                       
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY      -1999 12:00.00 AM MONDAY    SA_REP           7000            .15        149                                     
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEPTEMBER-1987 12:00.00 AM THURSDAY  AD_ASST          4400                       101            10                       
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEBRUARY -1996 12:00.00 AM SATURDAY  MK_MAN          13000                       100            20                       
+        202 Pat             Fay             PFAY       603.123.6666         17-AUGUST   -1997 12:00.00 AM SUNDAY    MK_REP           6000                       201            20                       
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUNE     -1994 12:00.00 AM TUESDAY   AC_MGR          12000                       101           110                       
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUNE     -1994 12:00.00 AM TUESDAY   AC_ACCOUNT       8300                       205           110                       
+
+20 rows selected.
+
+SQL> SELECT * FROM JOB_HISTORY;
+
+EMPLOYEE_ID START_DATE                              END_DATE                                JOB_ID     DEPARTMENT_ID                                                                                    
+----------- --------------------------------------- --------------------------------------- ---------- -------------                                                                                    
+        102 13-JANUARY  -1993 12:00.00 AM WEDNESDAY 24-JULY     -1998 12:00.00 AM FRIDAY    IT_PROG               60                                                                                    
+        101 21-SEPTEMBER-1989 12:00.00 AM THURSDAY  27-OCTOBER  -1993 12:00.00 AM WEDNESDAY AC_ACCOUNT           110                                                                                    
+        101 28-OCTOBER  -1993 12:00.00 AM THURSDAY  15-MARCH    -1997 12:00.00 AM SATURDAY  AC_MGR               110                                                                                    
+        201 17-FEBRUARY -1996 12:00.00 AM SATURDAY  19-DECEMBER -1999 12:00.00 AM SUNDAY    MK_REP                20                                                                                    
+        114 24-MARCH    -1998 12:00.00 AM TUESDAY   31-DECEMBER -1999 12:00.00 AM FRIDAY    ST_CLERK              50                                                                                    
+        122 01-JANUARY  -1999 12:00.00 AM FRIDAY    31-DECEMBER -1999 12:00.00 AM FRIDAY    ST_CLERK              50                                                                                    
+        200 17-SEPTEMBER-1987 12:00.00 AM THURSDAY  17-JUNE     -1993 12:00.00 AM THURSDAY  AD_ASST               90                                                                                    
+        176 24-MARCH    -1998 12:00.00 AM TUESDAY   31-DECEMBER -1998 12:00.00 AM THURSDAY  SA_REP                80                                                                                    
+        176 01-JANUARY  -1999 12:00.00 AM FRIDAY    31-DECEMBER -1999 12:00.00 AM FRIDAY    SA_MAN                80                                                                                    
+        200 01-JULY     -1994 12:00.00 AM FRIDAY    31-DECEMBER -1998 12:00.00 AM THURSDAY  AC_ACCOUNT            90                                                                                    
+
+10 rows selected.
+
+SQL> CONN SCOTT/TIGER
+Connected.
+SQL> 
+SQL> SELECT * FROM EMPLOYEES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        100 Steven          King            SKING      515.123.4567         17-JUL-87 AD_PRES         24000                                      90                                                     
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-89 AD_VP           17000                       100            90                                                     
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-93 AD_VP           17000                       100            90                                                     
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-90 IT_PROG          9000                       102            60                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas                     650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-94 AC_MGR          12000                       101           110                                                     
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110                                                     
+
+20 rows selected.
+
+SQL> SELECT * FROM JOB_HISTORY;
+
+EMPLOYEE_ID START_DAT END_DATE  JOB_ID     DEPARTMENT_ID                                                                                                                                                
+----------- --------- --------- ---------- -------------                                                                                                                                                
+        102 13-JAN-93 24-JUL-98 IT_PROG               60                                                                                                                                                
+        101 21-SEP-89 27-OCT-93 AC_ACCOUNT           110                                                                                                                                                
+        101 28-OCT-93 15-MAR-97 AC_MGR               110                                                                                                                                                
+        201 17-FEB-96 19-DEC-99 MK_REP                20                                                                                                                                                
+        114 24-MAR-98 31-DEC-99 ST_CLERK              50                                                                                                                                                
+        122 01-JAN-99 31-DEC-99 ST_CLERK              50                                                                                                                                                
+        200 17-SEP-87 17-JUN-93 AD_ASST               90                                                                                                                                                
+        176 24-MAR-98 31-DEC-98 SA_REP                80                                                                                                                                                
+        176 01-JAN-99 31-DEC-99 SA_MAN                80                                                                                                                                                
+        200 01-JUL-94 31-DEC-98 AC_ACCOUNT            90                                                                                                                                                
+
+10 rows selected.
+
+SQL> REM 1 JOIN 2 SUB QUERY 3 SET OPERATOR
+SQL> 
+SQL> REM 1 DISPLAY THOSE CURRENT EMPLOYEE_ID WHO HAVE GOT PROMOTION
+SQL> 
+SQL> REM 2 DISPLAY THOSE CURRENT EMPLOYEE_ID WHO HAVE NOT GOT PROMOTION
+SQL> 
+SQL> REM 3 DISPLAY THOSE EMPLOYEE_ID WHO HAVE LEFT THE COMPANY
+SQL> 
+SQL> 
+SQL> REM 1 DISPLAY THOSE CURRENT EMPLOYEE_ID WHO HAVE GOT PROMOTION
+SQL> 
+SQL> SELECT E.EMPLOYEE_ID
+  2  FROM EMPLOYEES E
+  3  LEFT JOIN JOB_HISTORY J
+  4  ON E.EMPLOYEE_ID = J.EMPLOYEE_ID
+  5  ;
+
+EMPLOYEE_ID                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+        102                                                                                                                                                                                             
+        101                                                                                                                                                                                             
+        101                                                                                                                                                                                             
+        201                                                                                                                                                                                             
+        200                                                                                                                                                                                             
+        176                                                                                                                                                                                             
+        176                                                                                                                                                                                             
+        200                                                                                                                                                                                             
+        107                                                                                                                                                                                             
+        124                                                                                                                                                                                             
+        206                                                                                                                                                                                             
+        143                                                                                                                                                                                             
+        104                                                                                                                                                                                             
+        141                                                                                                                                                                                             
+        174                                                                                                                                                                                             
+        103                                                                                                                                                                                             
+        142                                                                                                                                                                                             
+        178                                                                                                                                                                                             
+        149                                                                                                                                                                                             
+        202                                                                                                                                                                                             
+        144                                                                                                                                                                                             
+        205                                                                                                                                                                                             
+        100                                                                                                                                                                                             
+
+23 rows selected.
+
+SQL> SELECT E.EMPLOYEE_ID
+  2  FROM EMPLOYEES E
+  3  JOIN JOB_HISTORY J
+  4  ON E.EMPLOYEE_ID = J.EMPLOYEE_ID;
+
+EMPLOYEE_ID                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+        101                                                                                                                                                                                             
+        101                                                                                                                                                                                             
+        102                                                                                                                                                                                             
+        176                                                                                                                                                                                             
+        176                                                                                                                                                                                             
+        200                                                                                                                                                                                             
+        200                                                                                                                                                                                             
+        201                                                                                                                                                                                             
+
+8 rows selected.
+
+SQL> SELECT DISTINCT E.EMPLOYEE_ID
+  2  FROM EMPLOYEES E
+  3  JOIN JOB_HISTORY J
+  4  ON E.EMPLOYEE_ID = J.EMPLOYEE_ID;
+
+EMPLOYEE_ID                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+        102                                                                                                                                                                                             
+        201                                                                                                                                                                                             
+        101                                                                                                                                                                                             
+        200                                                                                                                                                                                             
+        176                                                                                                                                                                                             
+
+SQL> SELECT EMPLOYEE_ID FROM EMPLOYEES
+  2  WHERE EMPLOYEE_ID IN (SELECT EMPLOYEE_ID FROM JOB_HISTORY);
+
+EMPLOYEE_ID                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+        102                                                                                                                                                                                             
+        101                                                                                                                                                                                             
+        201                                                                                                                                                                                             
+        200                                                                                                                                                                                             
+        176                                                                                                                                                                                             
+
+SQL> SELECT EMPLOYEE_ID FROM EMPLOYEES
+  2  INTERSECT
+  3  SELECT EMPLOYEE_ID FROM JOB_HISTORY;
+
+EMPLOYEE_ID                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+        101                                                                                                                                                                                             
+        102                                                                                                                                                                                             
+        176                                                                                                                                                                                             
+        200                                                                                                                                                                                             
+        201                                                                                                                                                                                             
+
+SQL> REM 2 DISPLAY THOSE CURRENT EMPLOYEE_ID WHO HAVE NOT GOT PROMOTION
+SQL> 
+SQL> SELECT E.EMPLOYEE_ID
+  2  FROM EMPLOYEES E
+  3  LEFT JOIN JOB_HISTORY J ON E.EMPLOYEE_ID = J.EMPLOYEE_ID
+  4  WHERE START_DATE IS NULL;
+
+EMPLOYEE_ID                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+        107                                                                                                                                                                                             
+        124                                                                                                                                                                                             
+        206                                                                                                                                                                                             
+        143                                                                                                                                                                                             
+        104                                                                                                                                                                                             
+        141                                                                                                                                                                                             
+        174                                                                                                                                                                                             
+        103                                                                                                                                                                                             
+        142                                                                                                                                                                                             
+        178                                                                                                                                                                                             
+        149                                                                                                                                                                                             
+        202                                                                                                                                                                                             
+        144                                                                                                                                                                                             
+        205                                                                                                                                                                                             
+        100                                                                                                                                                                                             
+
+15 rows selected.
+
+SQL> SELECT EMPLOYEE_ID FROM EMPLOYEES
+  2  WHERE EMPLOYEE_ID NOT IN (SELECT EMPLOYEE_ID FROM JOB_HISTORY);
+
+EMPLOYEE_ID                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+        107                                                                                                                                                                                             
+        124                                                                                                                                                                                             
+        206                                                                                                                                                                                             
+        143                                                                                                                                                                                             
+        104                                                                                                                                                                                             
+        141                                                                                                                                                                                             
+        174                                                                                                                                                                                             
+        142                                                                                                                                                                                             
+        103                                                                                                                                                                                             
+        178                                                                                                                                                                                             
+        149                                                                                                                                                                                             
+        202                                                                                                                                                                                             
+        144                                                                                                                                                                                             
+        205                                                                                                                                                                                             
+        100                                                                                                                                                                                             
+
+15 rows selected.
+
+SQL> SELECT EMPLOYEE_ID FROM EMPLOYEES
+  2  MINUS
+  3  SELECT EMPLOYEE_ID FROM JOB_HISTORY;
+
+EMPLOYEE_ID                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+        100                                                                                                                                                                                             
+        103                                                                                                                                                                                             
+        104                                                                                                                                                                                             
+        107                                                                                                                                                                                             
+        124                                                                                                                                                                                             
+        141                                                                                                                                                                                             
+        142                                                                                                                                                                                             
+        143                                                                                                                                                                                             
+        144                                                                                                                                                                                             
+        149                                                                                                                                                                                             
+        174                                                                                                                                                                                             
+        178                                                                                                                                                                                             
+        202                                                                                                                                                                                             
+        205                                                                                                                                                                                             
+        206                                                                                                                                                                                             
+
+15 rows selected.
+
+SQL> REM 3 DISPLAY THOSE EMPLOYEE_ID WHO HAVE LEFT THE COMPANY
+SQL> 
+SQL> SELECT J.EMPLOYEE_ID
+  2  FROM EMPOYEES E
+  3  RIGHT JOIN JOB_HISTORY J ON E.EMPLOYEE_ID = J.EMPLOYEE_ID
+  4  WHERE SALARY IS NULL
+  5  
+SQL> SELECT J.EMPLOYEE_ID
+  2  FROM EMPLOYEES E
+  3  RIGHT JOIN JOB_HISTORY J ON E.EMPLOYEE_ID = J.EMPLOYEE_ID
+  4  WHERE SALARY IS NULL;
+
+EMPLOYEE_ID                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+        122                                                                                                                                                                                             
+        114                                                                                                                                                                                             
+
+SQL> SELECT EMPLOYEE_ID FROM JOB_HISTORY
+  2  WHERE EMPLOYEE_ID NOT IN (SELECT EMPLOYEE_ID FROM EMPLOYEES);
+
+EMPLOYEE_ID                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+        122                                                                                                                                                                                             
+        114                                                                                                                                                                                             
+
+SQL> SELECT EMPLOYEE_ID FROM JOB_HISTORY
+  2  MINUS
+  3  SELECT EMPLOYEE_ID FROM EMPLOYEE_ID;
+SELECT EMPLOYEE_ID FROM EMPLOYEE_ID
+                        *
+ERROR at line 3:
+ORA-00942: table or view does not exist 
+
+
+SQL> SELECT EMPLOYEE_ID FROM JOB_HISTORY
+  2  MINUS
+  3  SELECT EMPLOYEE_ID FROM EMPLOYEES;
+
+EMPLOYEE_ID                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+        114                                                                                                                                                                                             
+        122                                                                                                                                                                                             
+
+SQL> SPOOL OFF

@@ -1,0 +1,804 @@
+SQL> 
+SQL> SELECT TO_DATE('15-AUG-47') - TO_DATE('31-MAY-44') FROM DUAL;
+
+TO_DATE('15-AUG-47')-TO_DATE('31-MAY-44')                                                                                                                                                               
+-----------------------------------------                                                                                                                                                               
+                                     1171                                                                                                                                                               
+
+SQL> SELECT TO_DATE('31-MAY-44') - TO_DATE('15-AUG-47') FROM DUAL;
+
+TO_DATE('31-MAY-44')-TO_DATE('15-AUG-47')                                                                                                                                                               
+-----------------------------------------                                                                                                                                                               
+                                    -1171                                                                                                                                                               
+
+SQL> SELECT TO_DATE('15-AUG-47') - TO_DATE('31-MAY-44') DAYS FROM DUAL;
+
+      DAYS                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      1171                                                                                                                                                                                              
+
+SQL> SELECT (TO_DATE('15-AUG-47') - TO_DATE('31-MAY-44'))/7 WEEKS FROM DUAL;
+
+     WEEKS                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+167.285714                                                                                                                                                                                              
+
+SQL> SELECT TRUNC((TO_DATE('15-AUG-47') - TO_DATE('31-MAY-44'))/7) COMPLETED_WEEKS FROM DUAL;
+
+COMPLETED_WEEKS                                                                                                                                                                                         
+---------------                                                                                                                                                                                         
+            167                                                                                                                                                                                         
+
+SQL> REM 1 MONTH = ?? DAYS (28/29/30/31)
+SQL> 
+SQL> REM MONTHS_BETWEEN : TO FIND NUMBER OF MONTHS BETWEEN TWO DATES.
+SQL> 
+SQL> REM IT TAKES TWO DATE ARGUMENTS.
+SQL> 
+SQL> REM IF FIRST DATE IS LATEST, THE RESULT WILL BE POSITIVE.
+SQL> 
+SQL> REM IF FIRST DATE IS EARLIEST, THE RESULT WILL BE NEGATIVE.
+SQL> 
+SQL> 
+SQL> SELECT FIRST_NAME , SYSDATE , HIRE_DATE , MONTHS_BETWEEN(SYSDATE , HIRE_DATE) MONTHS FROM EMPLOYEES;
+
+FIRST_NAME      SYSDATE                 HIRE_DATE                   MONTHS                                                                                                                              
+--------------- ----------------------- ----------------------- ----------                                                                                                                              
+Steven          13-AUG-2024 06:17.01 PM 17-JUL-1987 12:00.00 AM 444.895542                                                                                                                              
+Neena           13-AUG-2024 06:17.01 PM 21-SEP-1989 12:00.00 AM  418.76651                                                                                                                              
+Lex             13-AUG-2024 06:17.01 PM 13-JAN-1993 12:00.00 AM        379                                                                                                                              
+Alexander       13-AUG-2024 06:17.01 PM 03-JAN-1990 12:00.00 AM 415.347155                                                                                                                              
+Bruce           13-AUG-2024 06:17.01 PM 21-MAY-1991 12:00.00 AM  398.76651                                                                                                                              
+Diana           13-AUG-2024 06:17.01 PM 07-FEB-1999 12:00.00 AM 306.218123                                                                                                                              
+Kevin           13-AUG-2024 06:17.01 PM 16-NOV-1999 12:00.00 AM 296.927801                                                                                                                              
+Trenna          13-AUG-2024 06:17.01 PM 17-OCT-1995 12:00.00 AM 345.895542                                                                                                                              
+Curtis          13-AUG-2024 06:17.01 PM 29-JAN-1997 12:00.00 AM 330.508446                                                                                                                              
+Randall         13-AUG-2024 06:17.01 PM 15-MAR-1998 12:00.00 AM 316.960059                                                                                                                              
+Peter           13-AUG-2024 06:17.01 PM 09-JUL-1998 12:00.00 AM 313.153607                                                                                                                              
+Eleni           13-AUG-2024 06:17.01 PM 29-JAN-2000 12:00.00 AM 294.508446                                                                                                                              
+Ellen           13-AUG-2024 06:17.01 PM 11-MAY-1996 12:00.00 AM 339.089091                                                                                                                              
+Jonathon        13-AUG-2024 06:17.01 PM 24-MAR-1998 12:00.00 AM 316.669736                                                                                                                              
+Kimerely        13-AUG-2024 06:17.01 PM 24-MAY-1999 12:00.00 AM 302.669736                                                                                                                              
+Jennifer        13-AUG-2024 06:17.01 PM 17-SEP-1987 12:00.00 AM 442.895542                                                                                                                              
+Michael         13-AUG-2024 06:17.01 PM 17-FEB-1996 12:00.00 AM 341.895542                                                                                                                              
+Pat             13-AUG-2024 06:17.01 PM 17-AUG-1997 12:00.00 AM 323.895542                                                                                                                              
+Shelley         13-AUG-2024 06:17.01 PM 07-JUN-1994 12:00.00 AM 362.218123                                                                                                                              
+William         13-AUG-2024 06:17.01 PM 07-JUN-1994 12:00.00 AM 362.218123                                                                                                                              
+
+20 rows selected.
+
+SQL> SELECT FIRST_NAME , SYSDATE , HIRE_DATE , TRUNC(MONTHS_BETWEEN(SYSDATE , HIRE_DATE)) COMPLETED_MONTHS FROM EMPLOYEES;
+
+FIRST_NAME      SYSDATE                 HIRE_DATE               COMPLETED_MONTHS                                                                                                                        
+--------------- ----------------------- ----------------------- ----------------                                                                                                                        
+Steven          13-AUG-2024 06:17.39 PM 17-JUL-1987 12:00.00 AM              444                                                                                                                        
+Neena           13-AUG-2024 06:17.39 PM 21-SEP-1989 12:00.00 AM              418                                                                                                                        
+Lex             13-AUG-2024 06:17.39 PM 13-JAN-1993 12:00.00 AM              379                                                                                                                        
+Alexander       13-AUG-2024 06:17.39 PM 03-JAN-1990 12:00.00 AM              415                                                                                                                        
+Bruce           13-AUG-2024 06:17.39 PM 21-MAY-1991 12:00.00 AM              398                                                                                                                        
+Diana           13-AUG-2024 06:17.39 PM 07-FEB-1999 12:00.00 AM              306                                                                                                                        
+Kevin           13-AUG-2024 06:17.39 PM 16-NOV-1999 12:00.00 AM              296                                                                                                                        
+Trenna          13-AUG-2024 06:17.39 PM 17-OCT-1995 12:00.00 AM              345                                                                                                                        
+Curtis          13-AUG-2024 06:17.39 PM 29-JAN-1997 12:00.00 AM              330                                                                                                                        
+Randall         13-AUG-2024 06:17.39 PM 15-MAR-1998 12:00.00 AM              316                                                                                                                        
+Peter           13-AUG-2024 06:17.39 PM 09-JUL-1998 12:00.00 AM              313                                                                                                                        
+Eleni           13-AUG-2024 06:17.39 PM 29-JAN-2000 12:00.00 AM              294                                                                                                                        
+Ellen           13-AUG-2024 06:17.39 PM 11-MAY-1996 12:00.00 AM              339                                                                                                                        
+Jonathon        13-AUG-2024 06:17.39 PM 24-MAR-1998 12:00.00 AM              316                                                                                                                        
+Kimerely        13-AUG-2024 06:17.39 PM 24-MAY-1999 12:00.00 AM              302                                                                                                                        
+Jennifer        13-AUG-2024 06:17.39 PM 17-SEP-1987 12:00.00 AM              442                                                                                                                        
+Michael         13-AUG-2024 06:17.39 PM 17-FEB-1996 12:00.00 AM              341                                                                                                                        
+Pat             13-AUG-2024 06:17.39 PM 17-AUG-1997 12:00.00 AM              323                                                                                                                        
+Shelley         13-AUG-2024 06:17.39 PM 07-JUN-1994 12:00.00 AM              362                                                                                                                        
+William         13-AUG-2024 06:17.39 PM 07-JUN-1994 12:00.00 AM              362                                                                                                                        
+
+20 rows selected.
+
+SQL> SELECT FIRST_NAME , SYSDATE , HIRE_DATE , TRUNC(MONTHS_BETWEEN(SYSDATE , HIRE_DATE)/3) COMPLETED_QUARTERS FROM EMPLOYEES;
+
+FIRST_NAME      SYSDATE                 HIRE_DATE               COMPLETED_QUARTERS                                                                                                                      
+--------------- ----------------------- ----------------------- ------------------                                                                                                                      
+Steven          13-AUG-2024 06:18.16 PM 17-JUL-1987 12:00.00 AM                148                                                                                                                      
+Neena           13-AUG-2024 06:18.16 PM 21-SEP-1989 12:00.00 AM                139                                                                                                                      
+Lex             13-AUG-2024 06:18.16 PM 13-JAN-1993 12:00.00 AM                126                                                                                                                      
+Alexander       13-AUG-2024 06:18.16 PM 03-JAN-1990 12:00.00 AM                138                                                                                                                      
+Bruce           13-AUG-2024 06:18.16 PM 21-MAY-1991 12:00.00 AM                132                                                                                                                      
+Diana           13-AUG-2024 06:18.16 PM 07-FEB-1999 12:00.00 AM                102                                                                                                                      
+Kevin           13-AUG-2024 06:18.16 PM 16-NOV-1999 12:00.00 AM                 98                                                                                                                      
+Trenna          13-AUG-2024 06:18.16 PM 17-OCT-1995 12:00.00 AM                115                                                                                                                      
+Curtis          13-AUG-2024 06:18.16 PM 29-JAN-1997 12:00.00 AM                110                                                                                                                      
+Randall         13-AUG-2024 06:18.16 PM 15-MAR-1998 12:00.00 AM                105                                                                                                                      
+Peter           13-AUG-2024 06:18.16 PM 09-JUL-1998 12:00.00 AM                104                                                                                                                      
+Eleni           13-AUG-2024 06:18.16 PM 29-JAN-2000 12:00.00 AM                 98                                                                                                                      
+Ellen           13-AUG-2024 06:18.16 PM 11-MAY-1996 12:00.00 AM                113                                                                                                                      
+Jonathon        13-AUG-2024 06:18.16 PM 24-MAR-1998 12:00.00 AM                105                                                                                                                      
+Kimerely        13-AUG-2024 06:18.16 PM 24-MAY-1999 12:00.00 AM                100                                                                                                                      
+Jennifer        13-AUG-2024 06:18.16 PM 17-SEP-1987 12:00.00 AM                147                                                                                                                      
+Michael         13-AUG-2024 06:18.16 PM 17-FEB-1996 12:00.00 AM                113                                                                                                                      
+Pat             13-AUG-2024 06:18.16 PM 17-AUG-1997 12:00.00 AM                107                                                                                                                      
+Shelley         13-AUG-2024 06:18.16 PM 07-JUN-1994 12:00.00 AM                120                                                                                                                      
+William         13-AUG-2024 06:18.16 PM 07-JUN-1994 12:00.00 AM                120                                                                                                                      
+
+20 rows selected.
+
+SQL> SELECT FIRST_NAME , SYSDATE , HIRE_DATE , TRUNC(MONTHS_BETWEEN(SYSDATE , HIRE_DATE)/12) COMPLETED_YEARS FROM EMPLOYEES;
+
+FIRST_NAME      SYSDATE                 HIRE_DATE               COMPLETED_YEARS                                                                                                                         
+--------------- ----------------------- ----------------------- ---------------                                                                                                                         
+Steven          13-AUG-2024 06:18.24 PM 17-JUL-1987 12:00.00 AM              37                                                                                                                         
+Neena           13-AUG-2024 06:18.24 PM 21-SEP-1989 12:00.00 AM              34                                                                                                                         
+Lex             13-AUG-2024 06:18.24 PM 13-JAN-1993 12:00.00 AM              31                                                                                                                         
+Alexander       13-AUG-2024 06:18.24 PM 03-JAN-1990 12:00.00 AM              34                                                                                                                         
+Bruce           13-AUG-2024 06:18.24 PM 21-MAY-1991 12:00.00 AM              33                                                                                                                         
+Diana           13-AUG-2024 06:18.24 PM 07-FEB-1999 12:00.00 AM              25                                                                                                                         
+Kevin           13-AUG-2024 06:18.24 PM 16-NOV-1999 12:00.00 AM              24                                                                                                                         
+Trenna          13-AUG-2024 06:18.24 PM 17-OCT-1995 12:00.00 AM              28                                                                                                                         
+Curtis          13-AUG-2024 06:18.24 PM 29-JAN-1997 12:00.00 AM              27                                                                                                                         
+Randall         13-AUG-2024 06:18.24 PM 15-MAR-1998 12:00.00 AM              26                                                                                                                         
+Peter           13-AUG-2024 06:18.24 PM 09-JUL-1998 12:00.00 AM              26                                                                                                                         
+Eleni           13-AUG-2024 06:18.24 PM 29-JAN-2000 12:00.00 AM              24                                                                                                                         
+Ellen           13-AUG-2024 06:18.24 PM 11-MAY-1996 12:00.00 AM              28                                                                                                                         
+Jonathon        13-AUG-2024 06:18.24 PM 24-MAR-1998 12:00.00 AM              26                                                                                                                         
+Kimerely        13-AUG-2024 06:18.24 PM 24-MAY-1999 12:00.00 AM              25                                                                                                                         
+Jennifer        13-AUG-2024 06:18.24 PM 17-SEP-1987 12:00.00 AM              36                                                                                                                         
+Michael         13-AUG-2024 06:18.24 PM 17-FEB-1996 12:00.00 AM              28                                                                                                                         
+Pat             13-AUG-2024 06:18.24 PM 17-AUG-1997 12:00.00 AM              26                                                                                                                         
+Shelley         13-AUG-2024 06:18.24 PM 07-JUN-1994 12:00.00 AM              30                                                                                                                         
+William         13-AUG-2024 06:18.24 PM 07-JUN-1994 12:00.00 AM              30                                                                                                                         
+
+20 rows selected.
+
+SQL> REM DAYS , WEEKS , MONTHS , QUARTERS , YEARS
+SQL> 
+SQL> REM 1 DISPLAY THOSE WHO ARE WORKING FOR MORE THAN 12000 DAYS
+SQL> 
+SQL> REM 2 DISPLAY THOSE WHO ARE WORKING FOR LESS THAN 1500 WEEKS
+SQL> 
+SQL> REM 3 DISPLAY THOSE WHO ARE WORKING FOR MORE THAN 300 MONTHS
+SQL> 
+SQL> REM 4 DISPLAY THOSE WHO ARE WORKING FOR YEARS BETWEEN 25 AND 50
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> REM 1 DISPLAY THOSE WHO ARE WORKING FOR MORE THAN 12000 DAYS
+SQL> 
+SQL> SELECT * FROM EMPLOYEES WHERE SYSDATE - HIRE_DATE > 12000;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE               JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                       
+----------- --------------- --------------- ---------- -------------------- ----------------------- ---------- ---------- -------------- ---------- -------------                                       
+        100 Steven          King            SKING      515.123.4567         17-JUL-1987 12:00.00 AM AD_PRES         24000                                      90                                       
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-1989 12:00.00 AM AD_VP           17000                       100            90                                       
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-1990 12:00.00 AM IT_PROG          9000                       102            60                                       
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-1991 12:00.00 AM IT_PROG          6000                       103            60                                       
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-1987 12:00.00 AM AD_ASST          4400                       101            10                                       
+
+SQL> REM 2 DISPLAY THOSE WHO ARE WORKING FOR LESS THAN 1500 WEEKS
+SQL> 
+SQL> SELECT * FROM EMPLOYEES WHERE TRUNC((SYSDATE - HIRE_DATE)/7) > 1500;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE               JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                       
+----------- --------------- --------------- ---------- -------------------- ----------------------- ---------- ---------- -------------- ---------- -------------                                       
+        100 Steven          King            SKING      515.123.4567         17-JUL-1987 12:00.00 AM AD_PRES         24000                                      90                                       
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-1989 12:00.00 AM AD_VP           17000                       100            90                                       
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-1993 12:00.00 AM AD_VP           17000                       100            90                                       
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-1990 12:00.00 AM IT_PROG          9000                       102            60                                       
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-1991 12:00.00 AM IT_PROG          6000                       103            60                                       
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-1995 12:00.00 AM ST_CLERK         3500                       124            50                                       
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-1987 12:00.00 AM AD_ASST          4400                       101            10                                       
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-1994 12:00.00 AM AC_MGR          12000                       101           110                                       
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-1994 12:00.00 AM AC_ACCOUNT       8300                       205           110                                       
+
+9 rows selected.
+
+SQL> REM 3 DISPLAY THOSE WHO ARE WORKING FOR MORE THAN 300 MONTHS
+SQL> 
+SQL> SELECT * FROM EMPLOYEES WHERE TRUNC(MONTHS_BETWEEN(SYSDATE , HIRE_DATE)) > 300;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE               JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                       
+----------- --------------- --------------- ---------- -------------------- ----------------------- ---------- ---------- -------------- ---------- -------------                                       
+        100 Steven          King            SKING      515.123.4567         17-JUL-1987 12:00.00 AM AD_PRES         24000                                      90                                       
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-1989 12:00.00 AM AD_VP           17000                       100            90                                       
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-1993 12:00.00 AM AD_VP           17000                       100            90                                       
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-1990 12:00.00 AM IT_PROG          9000                       102            60                                       
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-1991 12:00.00 AM IT_PROG          6000                       103            60                                       
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-1999 12:00.00 AM IT_PROG          4200                       103            60                                       
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-1995 12:00.00 AM ST_CLERK         3500                       124            50                                       
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-1997 12:00.00 AM ST_CLERK         3100                       124            50                                       
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-1998 12:00.00 AM ST_CLERK         2600                       124            50                                       
+        144 Peter           Vargas                     650.121.2004         09-JUL-1998 12:00.00 AM ST_CLERK         2500                       124            50                                       
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY-1996 12:00.00 AM SA_REP          11000             .3        149            80                                       
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-1998 12:00.00 AM SA_REP           8600             .3        149            80                                       
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-1999 12:00.00 AM SA_REP           7000            .15        149                                                     
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-1987 12:00.00 AM AD_ASST          4400                       101            10                                       
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-1996 12:00.00 AM MK_MAN          13000                       100            20                                       
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-1997 12:00.00 AM MK_REP           6000                       201            20                                       
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-1994 12:00.00 AM AC_MGR          12000                       101           110                                       
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-1994 12:00.00 AM AC_ACCOUNT       8300                       205           110                                       
+
+18 rows selected.
+
+SQL> REM 4 DISPLAY THOSE WHO ARE WORKING FOR YEARS BETWEEN 25 AND 50
+SQL> 
+SQL> SELECT * FROM EMPLOYEES WHERE TRUNC(MONTHS_BETWEEN(SYSDATE , HIRE_DATE)/12) BETWEEN 25 AND 50;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE               JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                       
+----------- --------------- --------------- ---------- -------------------- ----------------------- ---------- ---------- -------------- ---------- -------------                                       
+        100 Steven          King            SKING      515.123.4567         17-JUL-1987 12:00.00 AM AD_PRES         24000                                      90                                       
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-1989 12:00.00 AM AD_VP           17000                       100            90                                       
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-1993 12:00.00 AM AD_VP           17000                       100            90                                       
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-1990 12:00.00 AM IT_PROG          9000                       102            60                                       
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-1991 12:00.00 AM IT_PROG          6000                       103            60                                       
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-1999 12:00.00 AM IT_PROG          4200                       103            60                                       
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-1995 12:00.00 AM ST_CLERK         3500                       124            50                                       
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-1997 12:00.00 AM ST_CLERK         3100                       124            50                                       
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-1998 12:00.00 AM ST_CLERK         2600                       124            50                                       
+        144 Peter           Vargas                     650.121.2004         09-JUL-1998 12:00.00 AM ST_CLERK         2500                       124            50                                       
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY-1996 12:00.00 AM SA_REP          11000             .3        149            80                                       
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-1998 12:00.00 AM SA_REP           8600             .3        149            80                                       
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-1999 12:00.00 AM SA_REP           7000            .15        149                                                     
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-1987 12:00.00 AM AD_ASST          4400                       101            10                                       
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-1996 12:00.00 AM MK_MAN          13000                       100            20                                       
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-1997 12:00.00 AM MK_REP           6000                       201            20                                       
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-1994 12:00.00 AM AC_MGR          12000                       101           110                                       
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-1994 12:00.00 AM AC_ACCOUNT       8300                       205           110                                       
+
+18 rows selected.
+
+SQL> REM 2 DISPLAY THOSE WHO ARE WORKING FOR LESS THAN 1500 WEEKS
+SQL> 
+SQL> SELECT * FROM EMPLOYEES WHERE TRUNC((SYSDATE - HIRE_DATE)/7) < 1500;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE               JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                       
+----------- --------------- --------------- ---------- -------------------- ----------------------- ---------- ---------- -------------- ---------- -------------                                       
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-1999 12:00.00 AM IT_PROG          4200                       103            60                                       
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-1999 12:00.00 AM ST_MAN           5800                       100            50                                       
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-1997 12:00.00 AM ST_CLERK         3100                       124            50                                       
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-1998 12:00.00 AM ST_CLERK         2600                       124            50                                       
+        144 Peter           Vargas                     650.121.2004         09-JUL-1998 12:00.00 AM ST_CLERK         2500                       124            50                                       
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-2000 12:00.00 AM SA_MAN          10500             .2        100            80                                       
+        174 Ellen           Abel            EABEL      011.44.1644.429267   11-MAY-1996 12:00.00 AM SA_REP          11000             .3        149            80                                       
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-1998 12:00.00 AM SA_REP           8600             .3        149            80                                       
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-1999 12:00.00 AM SA_REP           7000            .15        149                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-1996 12:00.00 AM MK_MAN          13000                       100            20                                       
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-1997 12:00.00 AM MK_REP           6000                       201            20                                       
+
+11 rows selected.
+
+SQL> REM LAST_DAY : IT TAKES SINGLE DATE TYPE INPUT.
+SQL> 
+SQL> REM IT RETURNS LAST DATE OF INPUT MONTH.
+SQL> 
+SQL> SELECT SYSDATE , LAST_DAY(SYSDATE) FROM DUAL;
+
+SYSDATE                 LAST_DAY(SYSDATE)                                                                                                                                                               
+----------------------- -----------------------                                                                                                                                                         
+13-AUG-2024 06:37.51 PM 31-AUG-2024 06:37.51 PM                                                                                                                                                         
+
+SQL> CONN SCOTT/TIGER
+Connected.
+SQL> 
+SQL> SELECT SYSDATE , LAST_DAY(SYSDATE) FROM DUAL;
+
+SYSDATE   LAST_DAY(                                                                                                                                                                                     
+--------- ---------                                                                                                                                                                                     
+13-AUG-24 31-AUG-24                                                                                                                                                                                     
+
+SQL> REM COMPANY PAYS MONTHLY SALARY ON LAST DATE OF EACH MONTH. FIND FIRST SALARY DATE OF EACH EMPLOYEE.
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , LAST_DAY(HIRE_DATE) FMSD FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE FMSD                                                                                                                                                                          
+--------------- --------- ---------                                                                                                                                                                     
+Steven          17-JUL-87 31-JUL-87                                                                                                                                                                     
+Neena           21-SEP-89 30-SEP-89                                                                                                                                                                     
+Lex             13-JAN-93 31-JAN-93                                                                                                                                                                     
+Alexander       03-JAN-90 31-JAN-90                                                                                                                                                                     
+Bruce           21-MAY-91 31-MAY-91                                                                                                                                                                     
+Diana           07-FEB-99 28-FEB-99                                                                                                                                                                     
+Kevin           16-NOV-99 30-NOV-99                                                                                                                                                                     
+Trenna          17-OCT-95 31-OCT-95                                                                                                                                                                     
+Curtis          29-JAN-97 31-JAN-97                                                                                                                                                                     
+Randall         15-MAR-98 31-MAR-98                                                                                                                                                                     
+Peter           09-JUL-98 31-JUL-98                                                                                                                                                                     
+Eleni           29-JAN-00 31-JAN-00                                                                                                                                                                     
+Ellen           11-MAY-96 31-MAY-96                                                                                                                                                                     
+Jonathon        24-MAR-98 31-MAR-98                                                                                                                                                                     
+Kimerely        24-MAY-99 31-MAY-99                                                                                                                                                                     
+Jennifer        17-SEP-87 30-SEP-87                                                                                                                                                                     
+Michael         17-FEB-96 29-FEB-96                                                                                                                                                                     
+Pat             17-AUG-97 31-AUG-97                                                                                                                                                                     
+Shelley         07-JUN-94 30-JUN-94                                                                                                                                                                     
+William         07-JUN-94 30-JUN-94                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> REM COMPANY PAYS MONTHLY SALARY ON 1st DATE OF NEXT MONTH.
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , LAST_DAY(HIRE_DATE)+1 FMSD FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE FMSD                                                                                                                                                                          
+--------------- --------- ---------                                                                                                                                                                     
+Steven          17-JUL-87 01-AUG-87                                                                                                                                                                     
+Neena           21-SEP-89 01-OCT-89                                                                                                                                                                     
+Lex             13-JAN-93 01-FEB-93                                                                                                                                                                     
+Alexander       03-JAN-90 01-FEB-90                                                                                                                                                                     
+Bruce           21-MAY-91 01-JUN-91                                                                                                                                                                     
+Diana           07-FEB-99 01-MAR-99                                                                                                                                                                     
+Kevin           16-NOV-99 01-DEC-99                                                                                                                                                                     
+Trenna          17-OCT-95 01-NOV-95                                                                                                                                                                     
+Curtis          29-JAN-97 01-FEB-97                                                                                                                                                                     
+Randall         15-MAR-98 01-APR-98                                                                                                                                                                     
+Peter           09-JUL-98 01-AUG-98                                                                                                                                                                     
+Eleni           29-JAN-00 01-FEB-00                                                                                                                                                                     
+Ellen           11-MAY-96 01-JUN-96                                                                                                                                                                     
+Jonathon        24-MAR-98 01-APR-98                                                                                                                                                                     
+Kimerely        24-MAY-99 01-JUN-99                                                                                                                                                                     
+Jennifer        17-SEP-87 01-OCT-87                                                                                                                                                                     
+Michael         17-FEB-96 01-MAR-96                                                                                                                                                                     
+Pat             17-AUG-97 01-SEP-97                                                                                                                                                                     
+Shelley         07-JUN-94 01-JUL-94                                                                                                                                                                     
+William         07-JUN-94 01-JUL-94                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> REM 1 COMPANY PAYS MONTHLY SALARY ON LAST DATE OF EACH MONTH. FIND THIRD MONTHLY SALARY DATE.
+SQL> 
+SQL> REM 2 COMPANY PAYS MONTHLY SALARY ON 7th DATE OF NEXT MONTH. FIRST FIRST SALARY DATE.
+SQL> 
+SQL> REM 3 COMPANY PAYS MONTHLY SALARY ON 10th DATE OF NEXT MONTH. FIND 5th MONTHLY SALARY DATE.
+SQL> 
+SQL> 
+SQL> 
+SQL> REM 1 COMPANY PAYS MONTHLY SALARY ON LAST DATE OF EACH MONTH. FIND THIRD MONTHLY SALARY DATE.
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(LAST_DAY(HIRE_DATE),2) "3rd MSD" FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE 3rd MSD                                                                                                                                                                       
+--------------- --------- ---------                                                                                                                                                                     
+Steven          17-JUL-87 30-SEP-87                                                                                                                                                                     
+Neena           21-SEP-89 30-NOV-89                                                                                                                                                                     
+Lex             13-JAN-93 31-MAR-93                                                                                                                                                                     
+Alexander       03-JAN-90 31-MAR-90                                                                                                                                                                     
+Bruce           21-MAY-91 31-JUL-91                                                                                                                                                                     
+Diana           07-FEB-99 30-APR-99                                                                                                                                                                     
+Kevin           16-NOV-99 31-JAN-00                                                                                                                                                                     
+Trenna          17-OCT-95 31-DEC-95                                                                                                                                                                     
+Curtis          29-JAN-97 31-MAR-97                                                                                                                                                                     
+Randall         15-MAR-98 31-MAY-98                                                                                                                                                                     
+Peter           09-JUL-98 30-SEP-98                                                                                                                                                                     
+Eleni           29-JAN-00 31-MAR-00                                                                                                                                                                     
+Ellen           11-MAY-96 31-JUL-96                                                                                                                                                                     
+Jonathon        24-MAR-98 31-MAY-98                                                                                                                                                                     
+Kimerely        24-MAY-99 31-JUL-99                                                                                                                                                                     
+Jennifer        17-SEP-87 30-NOV-87                                                                                                                                                                     
+Michael         17-FEB-96 30-APR-96                                                                                                                                                                     
+Pat             17-AUG-97 31-OCT-97                                                                                                                                                                     
+Shelley         07-JUN-94 31-AUG-94                                                                                                                                                                     
+William         07-JUN-94 31-AUG-94                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> REM 2 COMPANY PAYS MONTHLY SALARY ON 7th DATE OF NEXT MONTH. FIRST FIRST SALARY DATE.
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , LAST_DAY(HIRE_DATE)+7 "1st MSD" FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE 1st MSD                                                                                                                                                                       
+--------------- --------- ---------                                                                                                                                                                     
+Steven          17-JUL-87 07-AUG-87                                                                                                                                                                     
+Neena           21-SEP-89 07-OCT-89                                                                                                                                                                     
+Lex             13-JAN-93 07-FEB-93                                                                                                                                                                     
+Alexander       03-JAN-90 07-FEB-90                                                                                                                                                                     
+Bruce           21-MAY-91 07-JUN-91                                                                                                                                                                     
+Diana           07-FEB-99 07-MAR-99                                                                                                                                                                     
+Kevin           16-NOV-99 07-DEC-99                                                                                                                                                                     
+Trenna          17-OCT-95 07-NOV-95                                                                                                                                                                     
+Curtis          29-JAN-97 07-FEB-97                                                                                                                                                                     
+Randall         15-MAR-98 07-APR-98                                                                                                                                                                     
+Peter           09-JUL-98 07-AUG-98                                                                                                                                                                     
+Eleni           29-JAN-00 07-FEB-00                                                                                                                                                                     
+Ellen           11-MAY-96 07-JUN-96                                                                                                                                                                     
+Jonathon        24-MAR-98 07-APR-98                                                                                                                                                                     
+Kimerely        24-MAY-99 07-JUN-99                                                                                                                                                                     
+Jennifer        17-SEP-87 07-OCT-87                                                                                                                                                                     
+Michael         17-FEB-96 07-MAR-96                                                                                                                                                                     
+Pat             17-AUG-97 07-SEP-97                                                                                                                                                                     
+Shelley         07-JUN-94 07-JUL-94                                                                                                                                                                     
+William         07-JUN-94 07-JUL-94                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> REM 3 COMPANY PAYS MONTHLY SALARY ON 10th DATE OF NEXT MONTH. FIND 5th MONTHLY SALARY DATE.
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(LAST_DAY(HIRE_DATE),4)+10 "5th MSD" FROM DUAL;
+SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(LAST_DAY(HIRE_DATE),4)+10 "5th MSD" FROM DUAL
+                                                    *
+ERROR at line 1:
+ORA-00904: "HIRE_DATE": invalid identifier 
+
+
+SQL> SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(LAST_DAY(HIRE_DATE),4)+10 "5th MSD" FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE 5th MSD                                                                                                                                                                       
+--------------- --------- ---------                                                                                                                                                                     
+Steven          17-JUL-87 10-DEC-87                                                                                                                                                                     
+Neena           21-SEP-89 10-FEB-90                                                                                                                                                                     
+Lex             13-JAN-93 10-JUN-93                                                                                                                                                                     
+Alexander       03-JAN-90 10-JUN-90                                                                                                                                                                     
+Bruce           21-MAY-91 10-OCT-91                                                                                                                                                                     
+Diana           07-FEB-99 10-JUL-99                                                                                                                                                                     
+Kevin           16-NOV-99 10-APR-00                                                                                                                                                                     
+Trenna          17-OCT-95 10-MAR-96                                                                                                                                                                     
+Curtis          29-JAN-97 10-JUN-97                                                                                                                                                                     
+Randall         15-MAR-98 10-AUG-98                                                                                                                                                                     
+Peter           09-JUL-98 10-DEC-98                                                                                                                                                                     
+Eleni           29-JAN-00 10-JUN-00                                                                                                                                                                     
+Ellen           11-MAY-96 10-OCT-96                                                                                                                                                                     
+Jonathon        24-MAR-98 10-AUG-98                                                                                                                                                                     
+Kimerely        24-MAY-99 10-OCT-99                                                                                                                                                                     
+Jennifer        17-SEP-87 10-FEB-88                                                                                                                                                                     
+Michael         17-FEB-96 10-JUL-96                                                                                                                                                                     
+Pat             17-AUG-97 10-JAN-98                                                                                                                                                                     
+Shelley         07-JUN-94 10-NOV-94                                                                                                                                                                     
+William         07-JUN-94 10-NOV-94                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE , ADD_MONTHS(LAST_DAY(HIRE_DATE)+10,4) "5th MSD" FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE 5th MSD                                                                                                                                                                       
+--------------- --------- ---------                                                                                                                                                                     
+Steven          17-JUL-87 10-DEC-87                                                                                                                                                                     
+Neena           21-SEP-89 10-FEB-90                                                                                                                                                                     
+Lex             13-JAN-93 10-JUN-93                                                                                                                                                                     
+Alexander       03-JAN-90 10-JUN-90                                                                                                                                                                     
+Bruce           21-MAY-91 10-OCT-91                                                                                                                                                                     
+Diana           07-FEB-99 10-JUL-99                                                                                                                                                                     
+Kevin           16-NOV-99 10-APR-00                                                                                                                                                                     
+Trenna          17-OCT-95 10-MAR-96                                                                                                                                                                     
+Curtis          29-JAN-97 10-JUN-97                                                                                                                                                                     
+Randall         15-MAR-98 10-AUG-98                                                                                                                                                                     
+Peter           09-JUL-98 10-DEC-98                                                                                                                                                                     
+Eleni           29-JAN-00 10-JUN-00                                                                                                                                                                     
+Ellen           11-MAY-96 10-OCT-96                                                                                                                                                                     
+Jonathon        24-MAR-98 10-AUG-98                                                                                                                                                                     
+Kimerely        24-MAY-99 10-OCT-99                                                                                                                                                                     
+Jennifer        17-SEP-87 10-FEB-88                                                                                                                                                                     
+Michael         17-FEB-96 10-JUL-96                                                                                                                                                                     
+Pat             17-AUG-97 10-JAN-98                                                                                                                                                                     
+Shelley         07-JUN-94 10-NOV-94                                                                                                                                                                     
+William         07-JUN-94 10-NOV-94                                                                                                                                                                     
+
+20 rows selected.
+
+SQL> REM 1 FIND NUMBER OF DAYS WORKED IN JOINING MONTH.
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE, LAST_DAY(HIRE_DATE) - HIRE_DATE DAYS FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE       DAYS                                                                                                                                                                    
+--------------- --------- ----------                                                                                                                                                                    
+Steven          17-JUL-87         14                                                                                                                                                                    
+Neena           21-SEP-89          9                                                                                                                                                                    
+Lex             13-JAN-93         18                                                                                                                                                                    
+Alexander       03-JAN-90         28                                                                                                                                                                    
+Bruce           21-MAY-91         10                                                                                                                                                                    
+Diana           07-FEB-99         21                                                                                                                                                                    
+Kevin           16-NOV-99         14                                                                                                                                                                    
+Trenna          17-OCT-95         14                                                                                                                                                                    
+Curtis          29-JAN-97          2                                                                                                                                                                    
+Randall         15-MAR-98         16                                                                                                                                                                    
+Peter           09-JUL-98         22                                                                                                                                                                    
+Eleni           29-JAN-00          2                                                                                                                                                                    
+Ellen           11-MAY-96         20                                                                                                                                                                    
+Jonathon        24-MAR-98          7                                                                                                                                                                    
+Kimerely        24-MAY-99          7                                                                                                                                                                    
+Jennifer        17-SEP-87         13                                                                                                                                                                    
+Michael         17-FEB-96         12                                                                                                                                                                    
+Pat             17-AUG-97         14                                                                                                                                                                    
+Shelley         07-JUN-94         23                                                                                                                                                                    
+William         07-JUN-94         23                                                                                                                                                                    
+
+20 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE, LAST_DAY(HIRE_DATE) - HIRE_DATE + 1 DAYS FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE       DAYS                                                                                                                                                                    
+--------------- --------- ----------                                                                                                                                                                    
+Steven          17-JUL-87         15                                                                                                                                                                    
+Neena           21-SEP-89         10                                                                                                                                                                    
+Lex             13-JAN-93         19                                                                                                                                                                    
+Alexander       03-JAN-90         29                                                                                                                                                                    
+Bruce           21-MAY-91         11                                                                                                                                                                    
+Diana           07-FEB-99         22                                                                                                                                                                    
+Kevin           16-NOV-99         15                                                                                                                                                                    
+Trenna          17-OCT-95         15                                                                                                                                                                    
+Curtis          29-JAN-97          3                                                                                                                                                                    
+Randall         15-MAR-98         17                                                                                                                                                                    
+Peter           09-JUL-98         23                                                                                                                                                                    
+Eleni           29-JAN-00          3                                                                                                                                                                    
+Ellen           11-MAY-96         21                                                                                                                                                                    
+Jonathon        24-MAR-98          8                                                                                                                                                                    
+Kimerely        24-MAY-99          8                                                                                                                                                                    
+Jennifer        17-SEP-87         14                                                                                                                                                                    
+Michael         17-FEB-96         13                                                                                                                                                                    
+Pat             17-AUG-97         15                                                                                                                                                                    
+Shelley         07-JUN-94         24                                                                                                                                                                    
+William         07-JUN-94         24                                                                                                                                                                    
+
+20 rows selected.
+
+SQL> REM NEXT_DAY : IT TAKES TWO ARGUMENTS.
+SQL> 
+SQL> REM FIRST ARGUMENT IS DATE TYPE, SECOND ARGUMENT IS DAY NAME/CHARACTER TYPE
+SQL> 
+SQL> REM IT RETURNS DATE ON WHICH SPECIFIED DAY FALLS.
+SQL> 
+SQL> ALTER SESSION SET NLS_DATE_FORMAT = 'DD-MON-RR DAY';
+
+Session altered.
+
+SQL> 
+SQL> SELECT SYSDATE FROM DUAL;
+
+SYSDATE                                                                                                                                                                                                 
+-------------------                                                                                                                                                                                     
+13-AUG-24 TUESDAY                                                                                                                                                                                       
+
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE, 'FRI') FROM DUAL;
+
+SYSDATE             NEXT_DAY(SYSDATE,'F                                                                                                                                                                 
+------------------- -------------------                                                                                                                                                                 
+13-AUG-24 TUESDAY   16-AUG-24 FRIDAY                                                                                                                                                                    
+
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE, 'WED') FROM DUAL;
+
+SYSDATE             NEXT_DAY(SYSDATE,'W                                                                                                                                                                 
+------------------- -------------------                                                                                                                                                                 
+13-AUG-24 TUESDAY   14-AUG-24 WEDNESDAY                                                                                                                                                                 
+
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE, 'TUE') FROM DUAL;
+
+SYSDATE             NEXT_DAY(SYSDATE,'T                                                                                                                                                                 
+------------------- -------------------                                                                                                                                                                 
+13-AUG-24 TUESDAY   20-AUG-24 TUESDAY                                                                                                                                                                   
+
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE, 'FRID') FROM DUAL;
+
+SYSDATE             NEXT_DAY(SYSDATE,'F                                                                                                                                                                 
+------------------- -------------------                                                                                                                                                                 
+13-AUG-24 TUESDAY   16-AUG-24 FRIDAY                                                                                                                                                                    
+
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE, 'FRIDA') FROM DUAL;
+
+SYSDATE             NEXT_DAY(SYSDATE,'F                                                                                                                                                                 
+------------------- -------------------                                                                                                                                                                 
+13-AUG-24 TUESDAY   16-AUG-24 FRIDAY                                                                                                                                                                    
+
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE, 'FRIDAY') FROM DUAL;
+
+SYSDATE             NEXT_DAY(SYSDATE,'F                                                                                                                                                                 
+------------------- -------------------                                                                                                                                                                 
+13-AUG-24 TUESDAY   16-AUG-24 FRIDAY                                                                                                                                                                    
+
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE, 'FridY') FROM DUAL;
+
+SYSDATE             NEXT_DAY(SYSDATE,'F                                                                                                                                                                 
+------------------- -------------------                                                                                                                                                                 
+13-AUG-24 TUESDAY   16-AUG-24 FRIDAY                                                                                                                                                                    
+
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE, 'Fri123') FROM DUAL;
+
+SYSDATE             NEXT_DAY(SYSDATE,'F                                                                                                                                                                 
+------------------- -------------------                                                                                                                                                                 
+13-AUG-24 TUESDAY   16-AUG-24 FRIDAY                                                                                                                                                                    
+
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE, 'Fri!@#') FROM DUAL;
+
+SYSDATE             NEXT_DAY(SYSDATE,'F                                                                                                                                                                 
+------------------- -------------------                                                                                                                                                                 
+13-AUG-24 TUESDAY   16-AUG-24 FRIDAY                                                                                                                                                                    
+
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE, 'Fr!@#') FROM DUAL;
+SELECT SYSDATE , NEXT_DAY(SYSDATE, 'Fr!@#') FROM DUAL
+                                   *
+ERROR at line 1:
+ORA-01846: not a valid day of the week 
+
+
+SQL> REM COMPANY PAYS WEEKLY SALARY ON EVERY SATURDAY
+SQL> 
+SQL> REM FIND FIRST WEEKLY SALARY FOR EACH EMPLOYEE
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , NEXT_DAY(HIRE_DATE , 'SAT') FWSD FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE           FWSD                                                                                                                                                                
+--------------- ------------------- -------------------                                                                                                                                                 
+Steven          17-JUL-87 FRIDAY    18-JUL-87 SATURDAY                                                                                                                                                  
+Neena           21-SEP-89 THURSDAY  23-SEP-89 SATURDAY                                                                                                                                                  
+Lex             13-JAN-93 WEDNESDAY 16-JAN-93 SATURDAY                                                                                                                                                  
+Alexander       03-JAN-90 WEDNESDAY 06-JAN-90 SATURDAY                                                                                                                                                  
+Bruce           21-MAY-91 TUESDAY   25-MAY-91 SATURDAY                                                                                                                                                  
+Diana           07-FEB-99 SUNDAY    13-FEB-99 SATURDAY                                                                                                                                                  
+Kevin           16-NOV-99 TUESDAY   20-NOV-99 SATURDAY                                                                                                                                                  
+Trenna          17-OCT-95 TUESDAY   21-OCT-95 SATURDAY                                                                                                                                                  
+Curtis          29-JAN-97 WEDNESDAY 01-FEB-97 SATURDAY                                                                                                                                                  
+Randall         15-MAR-98 SUNDAY    21-MAR-98 SATURDAY                                                                                                                                                  
+Peter           09-JUL-98 THURSDAY  11-JUL-98 SATURDAY                                                                                                                                                  
+Eleni           29-JAN-00 SATURDAY  05-FEB-00 SATURDAY                                                                                                                                                  
+Ellen           11-MAY-96 SATURDAY  18-MAY-96 SATURDAY                                                                                                                                                  
+Jonathon        24-MAR-98 TUESDAY   28-MAR-98 SATURDAY                                                                                                                                                  
+Kimerely        24-MAY-99 MONDAY    29-MAY-99 SATURDAY                                                                                                                                                  
+Jennifer        17-SEP-87 THURSDAY  19-SEP-87 SATURDAY                                                                                                                                                  
+Michael         17-FEB-96 SATURDAY  24-FEB-96 SATURDAY                                                                                                                                                  
+Pat             17-AUG-97 SUNDAY    23-AUG-97 SATURDAY                                                                                                                                                  
+Shelley         07-JUN-94 TUESDAY   11-JUN-94 SATURDAY                                                                                                                                                  
+William         07-JUN-94 TUESDAY   11-JUN-94 SATURDAY                                                                                                                                                  
+
+20 rows selected.
+
+SQL> REM FIND SECOND WEEKLY SALARY FOR EACH EMPLOYEE
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , NEXT_DAY(HIRE_DATE , 'SAT')+7 "2nd WSD" FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE           2nd WSD                                                                                                                                                             
+--------------- ------------------- -------------------                                                                                                                                                 
+Steven          17-JUL-87 FRIDAY    25-JUL-87 SATURDAY                                                                                                                                                  
+Neena           21-SEP-89 THURSDAY  30-SEP-89 SATURDAY                                                                                                                                                  
+Lex             13-JAN-93 WEDNESDAY 23-JAN-93 SATURDAY                                                                                                                                                  
+Alexander       03-JAN-90 WEDNESDAY 13-JAN-90 SATURDAY                                                                                                                                                  
+Bruce           21-MAY-91 TUESDAY   01-JUN-91 SATURDAY                                                                                                                                                  
+Diana           07-FEB-99 SUNDAY    20-FEB-99 SATURDAY                                                                                                                                                  
+Kevin           16-NOV-99 TUESDAY   27-NOV-99 SATURDAY                                                                                                                                                  
+Trenna          17-OCT-95 TUESDAY   28-OCT-95 SATURDAY                                                                                                                                                  
+Curtis          29-JAN-97 WEDNESDAY 08-FEB-97 SATURDAY                                                                                                                                                  
+Randall         15-MAR-98 SUNDAY    28-MAR-98 SATURDAY                                                                                                                                                  
+Peter           09-JUL-98 THURSDAY  18-JUL-98 SATURDAY                                                                                                                                                  
+Eleni           29-JAN-00 SATURDAY  12-FEB-00 SATURDAY                                                                                                                                                  
+Ellen           11-MAY-96 SATURDAY  25-MAY-96 SATURDAY                                                                                                                                                  
+Jonathon        24-MAR-98 TUESDAY   04-APR-98 SATURDAY                                                                                                                                                  
+Kimerely        24-MAY-99 MONDAY    05-JUN-99 SATURDAY                                                                                                                                                  
+Jennifer        17-SEP-87 THURSDAY  26-SEP-87 SATURDAY                                                                                                                                                  
+Michael         17-FEB-96 SATURDAY  02-MAR-96 SATURDAY                                                                                                                                                  
+Pat             17-AUG-97 SUNDAY    30-AUG-97 SATURDAY                                                                                                                                                  
+Shelley         07-JUN-94 TUESDAY   18-JUN-94 SATURDAY                                                                                                                                                  
+William         07-JUN-94 TUESDAY   18-JUN-94 SATURDAY                                                                                                                                                  
+
+20 rows selected.
+
+SQL> REM FIND 10th WEEKLY SALARY FOR EACH EMPLOYEE
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , NEXT_DAY(HIRE_DATE , 'SAT')+(7*9) "10th WSD" FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE           10th WSD                                                                                                                                                            
+--------------- ------------------- -------------------                                                                                                                                                 
+Steven          17-JUL-87 FRIDAY    19-SEP-87 SATURDAY                                                                                                                                                  
+Neena           21-SEP-89 THURSDAY  25-NOV-89 SATURDAY                                                                                                                                                  
+Lex             13-JAN-93 WEDNESDAY 20-MAR-93 SATURDAY                                                                                                                                                  
+Alexander       03-JAN-90 WEDNESDAY 10-MAR-90 SATURDAY                                                                                                                                                  
+Bruce           21-MAY-91 TUESDAY   27-JUL-91 SATURDAY                                                                                                                                                  
+Diana           07-FEB-99 SUNDAY    17-APR-99 SATURDAY                                                                                                                                                  
+Kevin           16-NOV-99 TUESDAY   22-JAN-00 SATURDAY                                                                                                                                                  
+Trenna          17-OCT-95 TUESDAY   23-DEC-95 SATURDAY                                                                                                                                                  
+Curtis          29-JAN-97 WEDNESDAY 05-APR-97 SATURDAY                                                                                                                                                  
+Randall         15-MAR-98 SUNDAY    23-MAY-98 SATURDAY                                                                                                                                                  
+Peter           09-JUL-98 THURSDAY  12-SEP-98 SATURDAY                                                                                                                                                  
+Eleni           29-JAN-00 SATURDAY  08-APR-00 SATURDAY                                                                                                                                                  
+Ellen           11-MAY-96 SATURDAY  20-JUL-96 SATURDAY                                                                                                                                                  
+Jonathon        24-MAR-98 TUESDAY   30-MAY-98 SATURDAY                                                                                                                                                  
+Kimerely        24-MAY-99 MONDAY    31-JUL-99 SATURDAY                                                                                                                                                  
+Jennifer        17-SEP-87 THURSDAY  21-NOV-87 SATURDAY                                                                                                                                                  
+Michael         17-FEB-96 SATURDAY  27-APR-96 SATURDAY                                                                                                                                                  
+Pat             17-AUG-97 SUNDAY    25-OCT-97 SATURDAY                                                                                                                                                  
+Shelley         07-JUN-94 TUESDAY   13-AUG-94 SATURDAY                                                                                                                                                  
+William         07-JUN-94 TUESDAY   13-AUG-94 SATURDAY                                                                                                                                                  
+
+20 rows selected.
+
+SQL> REM 1 COMPANY PAYS WEEKLY SALARY ON EVERY WEDNESDAY. FIND FIRST WEEKLY SALARY DATE.
+SQL> 
+SQL> REM 2 COMPANY PAYS WEEKLY SALARY ON EVERY FRIDAY. FIND 4th WEEKLY SALARY DATE.
+SQL> 
+SQL> REM 3 COMPANY PAYS WEEKLY SALARY ON EVERY THURSDAY. FIND NEXT WEEKLY SALARY DATE.
+SQL> 
+SQL> REM 4 COMPANY PAYS WEEKLY SALARY ON EVERY SATURDAY. FIND LAST WEEKLY SALARY DATE.
+SQL> 
+SQL> REM 5 COMPANY PAYS WEEKLY SALARY ON EVERY MONDAY. FIND THIRD LAST WEEKLY SALARY DATE.
+SQL> 
+SQL> 
+SQL> 
+SQL> ALTER SESSION SET NLS_DATE_FORMAT = 'DD-MON-RR DAY';
+
+Session altered.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> REM 1 COMPANY PAYS WEEKLY SALARY ON EVERY WEDNESDAY. FIND FIRST WEEKLY SALARY DATE.
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , NEXT_DAY(HIRE_DATE,'WED') FWSD FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE           FWSD                                                                                                                                                                
+--------------- ------------------- -------------------                                                                                                                                                 
+Steven          17-JUL-87 FRIDAY    22-JUL-87 WEDNESDAY                                                                                                                                                 
+Neena           21-SEP-89 THURSDAY  27-SEP-89 WEDNESDAY                                                                                                                                                 
+Lex             13-JAN-93 WEDNESDAY 20-JAN-93 WEDNESDAY                                                                                                                                                 
+Alexander       03-JAN-90 WEDNESDAY 10-JAN-90 WEDNESDAY                                                                                                                                                 
+Bruce           21-MAY-91 TUESDAY   22-MAY-91 WEDNESDAY                                                                                                                                                 
+Diana           07-FEB-99 SUNDAY    10-FEB-99 WEDNESDAY                                                                                                                                                 
+Kevin           16-NOV-99 TUESDAY   17-NOV-99 WEDNESDAY                                                                                                                                                 
+Trenna          17-OCT-95 TUESDAY   18-OCT-95 WEDNESDAY                                                                                                                                                 
+Curtis          29-JAN-97 WEDNESDAY 05-FEB-97 WEDNESDAY                                                                                                                                                 
+Randall         15-MAR-98 SUNDAY    18-MAR-98 WEDNESDAY                                                                                                                                                 
+Peter           09-JUL-98 THURSDAY  15-JUL-98 WEDNESDAY                                                                                                                                                 
+Eleni           29-JAN-00 SATURDAY  02-FEB-00 WEDNESDAY                                                                                                                                                 
+Ellen           11-MAY-96 SATURDAY  15-MAY-96 WEDNESDAY                                                                                                                                                 
+Jonathon        24-MAR-98 TUESDAY   25-MAR-98 WEDNESDAY                                                                                                                                                 
+Kimerely        24-MAY-99 MONDAY    26-MAY-99 WEDNESDAY                                                                                                                                                 
+Jennifer        17-SEP-87 THURSDAY  23-SEP-87 WEDNESDAY                                                                                                                                                 
+Michael         17-FEB-96 SATURDAY  21-FEB-96 WEDNESDAY                                                                                                                                                 
+Pat             17-AUG-97 SUNDAY    20-AUG-97 WEDNESDAY                                                                                                                                                 
+Shelley         07-JUN-94 TUESDAY   08-JUN-94 WEDNESDAY                                                                                                                                                 
+William         07-JUN-94 TUESDAY   08-JUN-94 WEDNESDAY                                                                                                                                                 
+
+20 rows selected.
+
+SQL> REM 2 COMPANY PAYS WEEKLY SALARY ON EVERY FRIDAY. FIND 4th WEEKLY SALARY DATE.
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE , NEXT_DAY(HIRE_DATE,'FRI')+(7*3) "4th WSD" FROM EMPLOYEES;
+
+FIRST_NAME      HIRE_DATE           4th WSD                                                                                                                                                             
+--------------- ------------------- -------------------                                                                                                                                                 
+Steven          17-JUL-87 FRIDAY    14-AUG-87 FRIDAY                                                                                                                                                    
+Neena           21-SEP-89 THURSDAY  13-OCT-89 FRIDAY                                                                                                                                                    
+Lex             13-JAN-93 WEDNESDAY 05-FEB-93 FRIDAY                                                                                                                                                    
+Alexander       03-JAN-90 WEDNESDAY 26-JAN-90 FRIDAY                                                                                                                                                    
+Bruce           21-MAY-91 TUESDAY   14-JUN-91 FRIDAY                                                                                                                                                    
+Diana           07-FEB-99 SUNDAY    05-MAR-99 FRIDAY                                                                                                                                                    
+Kevin           16-NOV-99 TUESDAY   10-DEC-99 FRIDAY                                                                                                                                                    
+Trenna          17-OCT-95 TUESDAY   10-NOV-95 FRIDAY                                                                                                                                                    
+Curtis          29-JAN-97 WEDNESDAY 21-FEB-97 FRIDAY                                                                                                                                                    
+Randall         15-MAR-98 SUNDAY    10-APR-98 FRIDAY                                                                                                                                                    
+Peter           09-JUL-98 THURSDAY  31-JUL-98 FRIDAY                                                                                                                                                    
+Eleni           29-JAN-00 SATURDAY  25-FEB-00 FRIDAY                                                                                                                                                    
+Ellen           11-MAY-96 SATURDAY  07-JUN-96 FRIDAY                                                                                                                                                    
+Jonathon        24-MAR-98 TUESDAY   17-APR-98 FRIDAY                                                                                                                                                    
+Kimerely        24-MAY-99 MONDAY    18-JUN-99 FRIDAY                                                                                                                                                    
+Jennifer        17-SEP-87 THURSDAY  09-OCT-87 FRIDAY                                                                                                                                                    
+Michael         17-FEB-96 SATURDAY  15-MAR-96 FRIDAY                                                                                                                                                    
+Pat             17-AUG-97 SUNDAY    12-SEP-97 FRIDAY                                                                                                                                                    
+Shelley         07-JUN-94 TUESDAY   01-JUL-94 FRIDAY                                                                                                                                                    
+William         07-JUN-94 TUESDAY   01-JUL-94 FRIDAY                                                                                                                                                    
+
+20 rows selected.
+
+SQL> REM 3 COMPANY PAYS WEEKLY SALARY ON EVERY THURSDAY. FIND NEXT WEEKLY SALARY DATE.
+SQL> 
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE,'THU') NWSD FROM DUAL;
+
+SYSDATE             NWSD                                                                                                                                                                                
+------------------- -------------------                                                                                                                                                                 
+13-AUG-24 TUESDAY   15-AUG-24 THURSDAY                                                                                                                                                                  
+
+SQL> REM 4 COMPANY PAYS WEEKLY SALARY ON EVERY SATURDAY. FIND LAST WEEKLY SALARY DATE.
+SQL> 
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE,'SAT')-7 LWSD FROM DUAL;
+
+SYSDATE             LWSD                                                                                                                                                                                
+------------------- -------------------                                                                                                                                                                 
+13-AUG-24 TUESDAY   10-AUG-24 SATURDAY                                                                                                                                                                  
+
+SQL> REM 5 COMPANY PAYS WEEKLY SALARY ON EVERY MONDAY. FIND THIRD LAST WEEKLY SALARY DATE.
+SQL> 
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE,'MON')-(73) TLWSD FROM DUAL;
+
+SYSDATE             TLWSD                                                                                                                                                                               
+------------------- -------------------                                                                                                                                                                 
+13-AUG-24 TUESDAY   07-JUN-24 FRIDAY                                                                                                                                                                    
+
+SQL> SELECT SYSDATE , NEXT_DAY(SYSDATE,'MON')-(7*3) TLWSD FROM DUAL;
+
+SYSDATE             TLWSD                                                                                                                                                                               
+------------------- -------------------                                                                                                                                                                 
+13-AUG-24 TUESDAY   29-JUL-24 MONDAY                                                                                                                                                                    
+
+SQL> SPOOL OFF

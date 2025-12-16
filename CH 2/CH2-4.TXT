@@ -1,0 +1,947 @@
+SQL> 
+SQL> REM 1 DISPLAY ROWS BETWEEN 7 AND 12
+SQL> 
+SQL> REM 2 DISPLAY ROWS 5 TO 9
+SQL> 
+SQL> REM 3 DISPLAY 9 ROWS STARTING WITH 4th ROW
+SQL> 
+SQL> REM 4 DISPLAY ALL ROWS EXCEPT FIRST 6 AND LAST 8
+SQL> 
+SQL> REM 5 DISPLAY ALL ROWS OTHER THAN 1-7 AND 15-20
+SQL> 
+SQL> 
+SQL> 
+SQL> REM 1 DISPLAY ROWS BETWEEN 7 AND 12
+SQL> 
+SQL> SELECT * FROM EMPLOYEES OFFSET 6 ROWS FETCH NEXT 6 ROWS ONLY;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER             
+----------- --------------- --------------- ---------- --------------------     
+HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID         
+--------- ---------- ---------- -------------- ---------- -------------         
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234             
+16-NOV-99 ST_MAN           5800                       100            50         
+                                                                                
+        141 Trenna          Rajs            TRAJS      650.121.8009             
+17-OCT-95 ST_CLERK         3500                       124            50         
+                                                                                
+        142 Curtis          Davies          CDAVIES    650.121.2994             
+29-JAN-97 ST_CLERK         3100                       124            50         
+                                                                                
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER             
+----------- --------------- --------------- ---------- --------------------     
+HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID         
+--------- ---------- ---------- -------------- ---------- -------------         
+        143 Randall         Matos           RMATOS     650.121.2874             
+15-MAR-98 ST_CLERK         2600                       124            50         
+                                                                                
+        144 Peter           Vargas          PVARGAS    650.121.2004             
+09-JUL-98 ST_CLERK         2500                       124            50         
+                                                                                
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018       
+29-JAN-00 SA_MAN          10500             .2        100            80         
+                                                                                
+
+6 rows selected.
+
+SQL> SET LINES 200 PAGES 24
+SQL> 
+SQL> SELECT * FROM EMPLOYEES OFFSET 6 ROWS FETCH NEXT 6 ROWS ONLY;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas          PVARGAS    650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+
+6 rows selected.
+
+SQL> 
+SQL> REM 2 DISPLAY ROWS 5 TO 9
+SQL> 
+SQL> SELECT * FROM EMPLOYEES OFFSET 4 ROWS FETCH NEXT 9 ROWS ONLY;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas          PVARGAS    650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel                       011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+
+9 rows selected.
+
+SQL> SELECT * FROM EMPLOYEES OFFSET 4 ROWS FETCH NEXT 5 ROWS ONLY;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+
+SQL> REM 3 DISPLAY 9 ROWS STARTING WITH 4th ROW
+SQL> 
+SQL> SELECT * FROM EMPLOYEES OFFSET 3 ROWS FETCH NEXT 9 ROWS ONLY;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-90 IT_PROG          9000                       102            60                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas          PVARGAS    650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+
+9 rows selected.
+
+SQL> REM 4 DISPLAY ALL ROWS EXCEPT FIRST 6 AND LAST 8
+SQL> 
+SQL> SELECT * FROM EMPLOYEES OFFSET 6 ROWS FETCH NEXT 6 ROWS ONLY;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas          PVARGAS    650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+
+6 rows selected.
+
+SQL> REM 5 DISPLAY ALL ROWS OTHER THAN 1-7 AND 15-20
+SQL> 
+SQL> SELECT * FROM EMPLOYEES OFFSET 7 ROWS FETCH NEXT 7 ROWS ONLY;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas          PVARGAS    650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel                       011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+
+7 rows selected.
+
+SQL> REM FETCH     FIRST/NEXT     1/INTEGER/DECIMAL/FORMULA/FUNCTION/FORMULA+FUNCTION     ROWS/ROW    ONLY/WITH TIES
+SQL> 
+SQL> 
+SQL> REM OFFFSET    INTEGER/DECIMAL/FORMULA/FUNCTION/FORMULA+FUNCTION     ROWS/ROW
+SQL> 
+SQL> 
+SQL> 
+SQL> REM 1 DISPLAY ROWS BETWEEN 6 AND 18 (USING FORMULA AND FUNCTION)
+SQL> 
+SQL> REM 2 DISPLAY ROWS 5 - 12 (DON'T USE 'ONLY' KEY WORD)
+SQL> 
+SQL> REM 3 DISPLAY 8 ROWS STARTING WITH 9th ROW (DON'T USE 'FIRST' KEY WORD , USE DECIMAL NUMBER)
+SQL> 
+SQL> REM 4 DISPLAY ALL ROWS EXCEPT 1 TO 7 AND 14-20 (USE FORMULA AND
+SQL> 
+SQL> SELECT * FROM EMPLOYEES OFFSET 3*2 ROWS FETCH FIRST SQRT(144) ROWS ONLY;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas          PVARGAS    650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel                       011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+
+12 rows selected.
+
+SQL> SELECT * FROM EMPLOYEES OFFSET 4 ROWS FETCH NEXT 8 ROW WITH TIES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas          PVARGAS    650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+
+8 rows selected.
+
+SQL> SELECT * FROM EMPLOYEES OFFSET 8.6 ROWS FETCH NEXT 9.6 ROWS WITH TIES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas          PVARGAS    650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel                       011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+
+9 rows selected.
+
+SQL> SELECT * FROM EMPLOYEES OFFSET 3+4 ROWS FETCH NEXT 3+3 ROWS ONLY;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas          PVARGAS    650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel                       011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+
+6 rows selected.
+
+SQL> REM RESTRICTION/SELECTION :
+SQL> 
+SQL> REM RESTRICTION/SELECTION : DISPLAYING SOME OF THE ROWS OF TABLE, WHICH SATISFIES ATTACHED CONDITION(S)
+SQL> 
+SQL> REM DISPLAY THOSE WHO WORKS IN DEPARTMENT 60
+SQL> 
+SQL> REM DISPLAY THOSE WHO WERE HIRED AFTER YEAR 97
+SQL> 
+SQL> REM DISPLAY THOSE WHO GETS SALARY UPTO 6000
+SQL> 
+SQL> REM DISPLAY ALL EXCEPT THOSE WHO WORKS AS IT_PROG
+SQL> 
+SQL> 
+SQL> 
+SQL> REM SELECT ... FROM ... WHERE ... ORDER BY ... OFFSET ... FETCH ...;
+SQL> 
+SQL> REM FOR RESTRICTION/SELECTION : WHERE CLAUSE
+SQL> 
+SQL> REM WHERE SYNTAX : WHERE condition
+SQL> 
+SQL> REM WHERE EXAMPLE : WHERE SALARY <= 6000
+SQL> 
+SQL> REM condition :   operand1    operator     operand2
+SQL> 
+SQL> REM condition :   SALARY      <=           6000
+SQL> 
+SQL> 
+SQL> REM COMPARISON OPERATORS : 1 SINGLE ROW 2 MULTI ROW 3 SPECIAL
+SQL> 
+SQL> REM LIST OF SINGLE ROW COMPARISON OPERATORS : = < > <= >=    <> != ^=
+SQL> 
+SQL> 
+SQL> REM = EQUALS TO : TO COMPARE WHETHER BOTH VALUES ARE SIMILAR
+SQL> 
+SQL> REM < LESS THAN  : TO COMPARE WHETHER LEFT VALUE IS LOWER
+SQL> 
+SQL> REM > GREATER THAN  : TO COMPARE WHETHER LEFT VALUE IS HIGHER
+SQL> 
+SQL> REM <= LESS THAN EQUAL TO  : TO COMPARE WHETHER LEFT VALUE IS LOWER OR EQUAL
+SQL> 
+SQL> REM >= GREATER THAN EQUAL TO : TO COMPARE WHETHER LEFT VALUE IS HIGHER OR EQUAL
+SQL> 
+SQL> REM <> != ^= : TO COMPARE BOTH VALUES ARE DIFFERENT
+SQL> 
+SQL> 
+SQL> 
+SQL> REM NUMBER COMPARISON EXAMPLES :
+SQL> 
+SQL> REM DISPLAY THOSE WHO WORKS IN DEPARTMENT 60
+SQL> 
+SQL> SELECT FIRST_NAME , DEPARTMENT_ID FROM EMPLOYEES WHERE DEPARTMENT_ID = 60;
+
+FIRST_NAME      DEPARTMENT_ID                                                                                                                                                                           
+--------------- -------------                                                                                                                                                                           
+Alexander                  60                                                                                                                                                                           
+Bruce                      60                                                                                                                                                                           
+Diana                      60                                                                                                                                                                           
+
+SQL> SELECT FIRST_NAME , DEPARTMENT_ID FROM EMPLOYEES;
+
+FIRST_NAME      DEPARTMENT_ID                                                                                                                                                                           
+--------------- -------------                                                                                                                                                                           
+Steven                     90                                                                                                                                                                           
+Neena                      90                                                                                                                                                                           
+Lex                        90                                                                                                                                                                           
+Alexander                  60                                                                                                                                                                           
+Bruce                      60                                                                                                                                                                           
+Diana                      60                                                                                                                                                                           
+Kevin                      50                                                                                                                                                                           
+Trenna                     50                                                                                                                                                                           
+Curtis                     50                                                                                                                                                                           
+Randall                    50                                                                                                                                                                           
+Peter                      50                                                                                                                                                                           
+Eleni                      80                                                                                                                                                                           
+Ellen                      80                                                                                                                                                                           
+Jonathon                   80                                                                                                                                                                           
+Kimerely                                                                                                                                                                                                
+Jennifer                   10                                                                                                                                                                           
+Michael                    20                                                                                                                                                                           
+Pat                        20                                                                                                                                                                           
+Shelley                   110                                                                                                                                                                           
+William                   110                                                                                                                                                                           
+
+20 rows selected.
+
+SQL> REM 1 DISPLAY THOSE WHO REPORTS TO MANAGER 100
+SQL> 
+SQL> REM 2 DISPLAY THOSE WHO GETS SALARY HIGHER THAN 9000
+SQL> 
+SQL> REM 3 DISPLAY ALL EXCEPT THOSE WHO WORKS IN DEPARTMENT 80
+SQL> 
+SQL> REM 4 DISPLAY ALL WHO GETS SALARY UPTO 8600
+SQL> 
+SQL> REM 5 DISPLAY THOSE WHO GETS COMMISSION
+SQL> 
+SQL> SELECT * FROM EMPLOYEES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        100 Steven          King            SKING      515.123.4567         17-JUL-87 AD_PRES         24000                                      90                                                     
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-89 AD_VP           17000                       100            90                                                     
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-93 AD_VP           17000                       100            90                                                     
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-90 IT_PROG          9000                       102            60                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas          PVARGAS    650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel                       011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-94 AC_MGR          12000                       101           110                                                     
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110                                                     
+
+20 rows selected.
+
+SQL> 
+SQL> REM 1 DISPLAY THOSE WHO REPORTS TO MANAGER 100
+SQL> 
+SQL> SELECT FIRST_NAME , MANAGER_ID FROM EMPLOYEES WHERE MANAGER_ID = 100;
+
+FIRST_NAME      MANAGER_ID                                                                                                                                                                              
+--------------- ----------                                                                                                                                                                              
+Neena                  100                                                                                                                                                                              
+Lex                    100                                                                                                                                                                              
+Kevin                  100                                                                                                                                                                              
+Eleni                  100                                                                                                                                                                              
+Michael                100                                                                                                                                                                              
+
+SQL> REM 2 DISPLAY THOSE WHO GETS SALARY HIGHER THAN 9000
+SQL> 
+SQL> SELECT LAST_NAME , SALARY FROM EMPLOYEES WHERE SALARY > 9000;
+
+LAST_NAME           SALARY                                                                                                                                                                              
+--------------- ----------                                                                                                                                                                              
+King                 24000                                                                                                                                                                              
+Kochhar              17000                                                                                                                                                                              
+De Haan              17000                                                                                                                                                                              
+Zlotkey              10500                                                                                                                                                                              
+Abel                 11000                                                                                                                                                                              
+Hartstein            13000                                                                                                                                                                              
+Higgins              12000                                                                                                                                                                              
+
+7 rows selected.
+
+SQL> REM 3 DISPLAY ALL EXCEPT THOSE WHO WORKS IN DEPARTMENT 80
+SQL> 
+SQL> SELECT FIRST_NAME , DEPARTMENT_ID FROM EMPLOYEES WHERE DEPARMENT_ID <> 80;
+SELECT FIRST_NAME , DEPARTMENT_ID FROM EMPLOYEES WHERE DEPARMENT_ID <> 80
+                                                       *
+ERROR at line 1:
+ORA-00904: "DEPARMENT_ID": invalid identifier 
+
+
+SQL> SELECT FIRST_NAME , DEPARTMENT_ID FROM EMPLOYEES WHERE DEPARTMENT_ID <> 80;
+
+FIRST_NAME      DEPARTMENT_ID                                                                                                                                                                           
+--------------- -------------                                                                                                                                                                           
+Steven                     90                                                                                                                                                                           
+Neena                      90                                                                                                                                                                           
+Lex                        90                                                                                                                                                                           
+Alexander                  60                                                                                                                                                                           
+Bruce                      60                                                                                                                                                                           
+Diana                      60                                                                                                                                                                           
+Kevin                      50                                                                                                                                                                           
+Trenna                     50                                                                                                                                                                           
+Curtis                     50                                                                                                                                                                           
+Randall                    50                                                                                                                                                                           
+Peter                      50                                                                                                                                                                           
+Jennifer                   10                                                                                                                                                                           
+Michael                    20                                                                                                                                                                           
+Pat                        20                                                                                                                                                                           
+Shelley                   110                                                                                                                                                                           
+William                   110                                                                                                                                                                           
+
+16 rows selected.
+
+SQL> REM 4 DISPLAY ALL WHO GETS SALARY UPTO 8600
+SQL> 
+SQL> SELECT FIRST_NAME , SALARY FROM EMPLOYEES WHERE SALARY <= 8600;
+
+FIRST_NAME          SALARY                                                                                                                                                                              
+--------------- ----------                                                                                                                                                                              
+Bruce                 6000                                                                                                                                                                              
+Diana                 4200                                                                                                                                                                              
+Kevin                 5800                                                                                                                                                                              
+Trenna                3500                                                                                                                                                                              
+Curtis                3100                                                                                                                                                                              
+Randall               2600                                                                                                                                                                              
+Peter                 2500                                                                                                                                                                              
+Jonathon              8600                                                                                                                                                                              
+Kimerely              7000                                                                                                                                                                              
+Jennifer              4400                                                                                                                                                                              
+Pat                   6000                                                                                                                                                                              
+William               8300                                                                                                                                                                              
+
+12 rows selected.
+
+SQL> REM 5 DISPLAY THOSE WHO GETS COMMISSION
+SQL> 
+SQL> SELECT FIRST_NAME , COMMISSION_PCT FROM EMPLOYEES WHERE COMMISSION_PCT > 0;
+
+FIRST_NAME      COMMISSION_PCT                                                                                                                                                                          
+--------------- --------------                                                                                                                                                                          
+Eleni                       .2                                                                                                                                                                          
+Ellen                       .3                                                                                                                                                                          
+Jonathon                    .3                                                                                                                                                                          
+Kimerely                   .15                                                                                                                                                                          
+
+SQL> REM CHARACTER VALUE COMPARISON
+SQL> 
+SQL> REM 1 CHARACTER VALUES MUST BE QUOTED WITH SINGLE '
+SQL> 
+SQL> REM 2 CHARACTER VALUES ARE CASE SENSITIVE WHILE COMPARING
+SQL> 
+SQL> 
+SQL> 
+SQL> REM IT_PROG  it_prog  It_Prog  iT_proG  : DIFFERENT
+SQL> 
+SQL> 
+SQL> REM DISPLAY THOSE WHO WORKS AS ST_CLERK
+SQL> 
+SQL> SELECT FIRST_NAME , JOB_ID FROM EMPLOYEES WHERE JOB_ID = 'ST_CLERK';
+
+FIRST_NAME      JOB_ID                                                                                                                                                                                  
+--------------- ----------                                                                                                                                                                              
+Trenna          ST_CLERK                                                                                                                                                                                
+Curtis          ST_CLERK                                                                                                                                                                                
+Randall         ST_CLERK                                                                                                                                                                                
+Peter           ST_CLERK                                                                                                                                                                                
+
+SQL> SELECT FIRST_NAME , JOB_ID FROM EMPLOYEES WHERE JOB_ID = ST_CLERK;
+SELECT FIRST_NAME , JOB_ID FROM EMPLOYEES WHERE JOB_ID = ST_CLERK
+                                                         *
+ERROR at line 1:
+ORA-00904: "ST_CLERK": invalid identifier 
+
+
+SQL> SELECT FIRST_NAME , JOB_ID FROM EMPLOYEES WHERE JOB_ID = "ST_CLERK";
+SELECT FIRST_NAME , JOB_ID FROM EMPLOYEES WHERE JOB_ID = "ST_CLERK"
+                                                         *
+ERROR at line 1:
+ORA-00904: "ST_CLERK": invalid identifier 
+
+
+SQL> 
+SQL> 
+SQL> SELECT FIRST_NAME , JOB_ID FROM EMPLOYEES WHERE JOB_ID = 'ST_clerk';
+
+no rows selected
+
+SQL> SELECT FIRST_NAME , JOB_ID FROM EMPLOYEES WHERE 'ST_CLERK' = JOB_ID;
+
+FIRST_NAME      JOB_ID                                                                                                                                                                                  
+--------------- ----------                                                                                                                                                                              
+Trenna          ST_CLERK                                                                                                                                                                                
+Curtis          ST_CLERK                                                                                                                                                                                
+Randall         ST_CLERK                                                                                                                                                                                
+Peter           ST_CLERK                                                                                                                                                                                
+
+SQL> REM A -> 65 , B -> 66 ... Z -> 90    a -> 97 , b -> 98 ... z -> 122
+SQL> 
+SQL> 
+SQL> REM RAM > R
+SQL> 
+SQL> REM RAMLAL > RAM
+SQL> 
+SQL> REM RAMLAL > RAMCHANDRA
+SQL> 
+SQL> SELECT * FROM EMPLOYEES;
+
+EMPLOYEE_ID FIRST_NAME      LAST_NAME       EMAIL      PHONE_NUMBER         HIRE_DATE JOB_ID         SALARY COMMISSION_PCT MANAGER_ID DEPARTMENT_ID                                                     
+----------- --------------- --------------- ---------- -------------------- --------- ---------- ---------- -------------- ---------- -------------                                                     
+        100 Steven          King            SKING      515.123.4567         17-JUL-87 AD_PRES         24000                                      90                                                     
+        101 Neena           Kochhar         NKOCHHAR   515.123.4568         21-SEP-89 AD_VP           17000                       100            90                                                     
+        102 Lex             De Haan         LDEHAAN    515.123.4569         13-JAN-93 AD_VP           17000                       100            90                                                     
+        103 Alexander       Hunold          AHUNOLD    590.423.4567         03-JAN-90 IT_PROG          9000                       102            60                                                     
+        104 Bruce           Ernst           BERNST     590.423.4568         21-MAY-91 IT_PROG          6000                       103            60                                                     
+        107 Diana           Lorentz         DLORENTZ   590.423.5567         07-FEB-99 IT_PROG          4200                       103            60                                                     
+        124 Kevin           Mourgos         KMOURGOS   650.123.5234         16-NOV-99 ST_MAN           5800                       100            50                                                     
+        141 Trenna          Rajs            TRAJS      650.121.8009         17-OCT-95 ST_CLERK         3500                       124            50                                                     
+        142 Curtis          Davies          CDAVIES    650.121.2994         29-JAN-97 ST_CLERK         3100                       124            50                                                     
+        143 Randall         Matos           RMATOS     650.121.2874         15-MAR-98 ST_CLERK         2600                       124            50                                                     
+        144 Peter           Vargas          PVARGAS    650.121.2004         09-JUL-98 ST_CLERK         2500                       124            50                                                     
+        149 Eleni           Zlotkey         EZLOTKEY   011.44.1344.429018   29-JAN-00 SA_MAN          10500             .2        100            80                                                     
+        174 Ellen           Abel                       011.44.1644.429267   11-MAY-96 SA_REP          11000             .3        149            80                                                     
+        176 Jonathon        Taylor          JTAYLOR    011.44.1644.429265   24-MAR-98 SA_REP           8600             .3        149            80                                                     
+        178 Kimerely        Grant           KGRANT     011.44.1644.429263   24-MAY-99 SA_REP           7000            .15        149                                                                   
+        200 Jennifer        Whalen          JWHALEN    515.123.4444         17-SEP-87 AD_ASST          4400                       101            10                                                     
+        201 Michael         Hartstein       MHARTSTE   515.123.5555         17-FEB-96 MK_MAN          13000                       100            20                                                     
+        202 Pat             Fay             PFAY       603.123.6666         17-AUG-97 MK_REP           6000                       201            20                                                     
+        205 Shelley         Higgins         SHIGGINS   515.123.8080         07-JUN-94 AC_MGR          12000                       101           110                                                     
+        206 William         Gietz           WGIETZ     515.123.8181         07-JUN-94 AC_ACCOUNT       8300                       205           110                                                     
+
+20 rows selected.
+
+SQL> REM 1 DISPLAY THOSE WHO WORKS AS SA_REP
+SQL> 
+SQL> REM 2 DISPLAY ALL OTHER THAN THOSE WHO WORKS AS AD_VP
+SQL> 
+SQL> REM 3 DISPLAY WHOSE EMAIL IS TRAJS
+SQL> 
+SQL> REM 4 DISPLAY FIRST_NAME WHICH STARTS WITH ANY ALPHABETS T TO Z
+SQL> 
+SQL> REM 5 DISPLAY LAST_NAME WHICH STARTS WITH ANY ALPHABETS BETWEEN A TO K
+SQL> 
+SQL> 
+SQL> 
+SQL> REM 1 DISPLAY THOSE WHO WORKS AS SA_REP
+SQL> 
+SQL> SELECT FIRST_NAME , JOB_ID FROM EMPLOYEES WHERE JOB_ID = 'SA_REP';
+
+FIRST_NAME      JOB_ID                                                                                                                                                                                  
+--------------- ----------                                                                                                                                                                              
+Ellen           SA_REP                                                                                                                                                                                  
+Jonathon        SA_REP                                                                                                                                                                                  
+Kimerely        SA_REP                                                                                                                                                                                  
+
+SQL> REM 2 DISPLAY ALL OTHER THAN THOSE WHO WORKS AS AD_VP
+SQL> 
+SQL> SELECT FIRST_NAME , JOB_ID FROM EMPLOYEES WHERE JOB_ID <> 'AD_VP';
+
+FIRST_NAME      JOB_ID                                                                                                                                                                                  
+--------------- ----------                                                                                                                                                                              
+Steven          AD_PRES                                                                                                                                                                                 
+Alexander       IT_PROG                                                                                                                                                                                 
+Bruce           IT_PROG                                                                                                                                                                                 
+Diana           IT_PROG                                                                                                                                                                                 
+Kevin           ST_MAN                                                                                                                                                                                  
+Trenna          ST_CLERK                                                                                                                                                                                
+Curtis          ST_CLERK                                                                                                                                                                                
+Randall         ST_CLERK                                                                                                                                                                                
+Peter           ST_CLERK                                                                                                                                                                                
+Eleni           SA_MAN                                                                                                                                                                                  
+Ellen           SA_REP                                                                                                                                                                                  
+Jonathon        SA_REP                                                                                                                                                                                  
+Kimerely        SA_REP                                                                                                                                                                                  
+Jennifer        AD_ASST                                                                                                                                                                                 
+Michael         MK_MAN                                                                                                                                                                                  
+Pat             MK_REP                                                                                                                                                                                  
+Shelley         AC_MGR                                                                                                                                                                                  
+William         AC_ACCOUNT                                                                                                                                                                              
+
+18 rows selected.
+
+SQL> REM 3 DISPLAY WHOSE EMAIL IS TRAJS
+SQL> 
+SQL> SELECT FIRST_NAME , EMAIL FROM EMPLOYEES WHERE EMAIL = 'TRAJS';
+
+FIRST_NAME      EMAIL                                                                                                                                                                                   
+--------------- ----------                                                                                                                                                                              
+Trenna          TRAJS                                                                                                                                                                                   
+
+SQL> REM 1 DISPLAY THOSE WHO WORKS AS SA_REP
+SQL> 
+SQL> REM 4 DISPLAY FIRST_NAME WHICH STARTS WITH ANY ALPHABETS T TO Z
+SQL> 
+SQL> SELECT FIRST_NAME FROM EMPLOYEES WHERE FIRST_NAME >= 'T';
+
+FIRST_NAME                                                                                                                                                                                              
+---------------                                                                                                                                                                                         
+Trenna                                                                                                                                                                                                  
+William                                                                                                                                                                                                 
+
+SQL> REM 5 DISPLAY LAST_NAME WHICH STARTS WITH ANY ALPHABETS BETWEEN A TO K
+SQL> 
+SQL> SELECT LAST_NAME FROM EMPLOYEES WHERE LAST_NAME <= 'K';
+
+LAST_NAME                                                                                                                                                                                               
+---------------                                                                                                                                                                                         
+De Haan                                                                                                                                                                                                 
+Hunold                                                                                                                                                                                                  
+Ernst                                                                                                                                                                                                   
+Davies                                                                                                                                                                                                  
+Abel                                                                                                                                                                                                    
+Grant                                                                                                                                                                                                   
+Hartstein                                                                                                                                                                                               
+Fay                                                                                                                                                                                                     
+Higgins                                                                                                                                                                                                 
+Gietz                                                                                                                                                                                                   
+
+10 rows selected.
+
+SQL> SELECT LAST_NAME FROM EMPLOYEES WHERE LAST_NAME <= 'K' ORDER BY 1;
+
+LAST_NAME                                                                                                                                                                                               
+---------------                                                                                                                                                                                         
+Abel                                                                                                                                                                                                    
+Davies                                                                                                                                                                                                  
+De Haan                                                                                                                                                                                                 
+Ernst                                                                                                                                                                                                   
+Fay                                                                                                                                                                                                     
+Gietz                                                                                                                                                                                                   
+Grant                                                                                                                                                                                                   
+Hartstein                                                                                                                                                                                               
+Higgins                                                                                                                                                                                                 
+Hunold                                                                                                                                                                                                  
+
+10 rows selected.
+
+SQL> SELECT LAST_NAME FROM EMPLOYEES WHERE LAST_NAME < 'L' ORDER BY 1;
+
+LAST_NAME                                                                                                                                                                                               
+---------------                                                                                                                                                                                         
+Abel                                                                                                                                                                                                    
+Davies                                                                                                                                                                                                  
+De Haan                                                                                                                                                                                                 
+Ernst                                                                                                                                                                                                   
+Fay                                                                                                                                                                                                     
+Gietz                                                                                                                                                                                                   
+Grant                                                                                                                                                                                                   
+Hartstein                                                                                                                                                                                               
+Higgins                                                                                                                                                                                                 
+Hunold                                                                                                                                                                                                  
+King                                                                                                                                                                                                    
+Kochhar                                                                                                                                                                                                 
+
+12 rows selected.
+
+SQL> REM K < King
+SQL> 
+SQL> SELECT LAST_NAME FROM EMPLOYEES WHERE LAST_NAME <= 'Kzz' ORDER BY 1;
+
+LAST_NAME                                                                                                                                                                                               
+---------------                                                                                                                                                                                         
+Abel                                                                                                                                                                                                    
+Davies                                                                                                                                                                                                  
+De Haan                                                                                                                                                                                                 
+Ernst                                                                                                                                                                                                   
+Fay                                                                                                                                                                                                     
+Gietz                                                                                                                                                                                                   
+Grant                                                                                                                                                                                                   
+Hartstein                                                                                                                                                                                               
+Higgins                                                                                                                                                                                                 
+Hunold                                                                                                                                                                                                  
+King                                                                                                                                                                                                    
+Kochhar                                                                                                                                                                                                 
+
+12 rows selected.
+
+SQL> SELECT LAST_NAME FROM EMPLOYEES WHERE LAST_NAME <= 'Kzz';
+
+LAST_NAME                                                                                                                                                                                               
+---------------                                                                                                                                                                                         
+King                                                                                                                                                                                                    
+Kochhar                                                                                                                                                                                                 
+De Haan                                                                                                                                                                                                 
+Hunold                                                                                                                                                                                                  
+Ernst                                                                                                                                                                                                   
+Davies                                                                                                                                                                                                  
+Abel                                                                                                                                                                                                    
+Grant                                                                                                                                                                                                   
+Hartstein                                                                                                                                                                                               
+Fay                                                                                                                                                                                                     
+Higgins                                                                                                                                                                                                 
+Gietz                                                                                                                                                                                                   
+
+12 rows selected.
+
+SQL> REM DATE COMPARISONS
+SQL> 
+SQL> REM 1 DATE VALUES MUST BE USED WITHIN SINGLE QUOTES '
+SQL> 
+SQL> REM 2 DATE VALUES CAN BE USED IN 1 DEFAULT STYLE 2 COMPATIBLE STYLES
+SQL> 
+SQL> 
+SQL> REM DATE DEFAULT STYLE : DD-MON-RR : EG. 17-JUL-87
+SQL> 
+SQL> REM DATE COMPATIBLE STYLE : DD-MON-RR   DD/MON/RR   DD/MON#RR   DD/MONRR   DDMONRR   DDMONTHRR   DDmonthRR   DDmONTHRR  DDMonthRR    DDMONTHRRRR
+SQL> 
+SQL> 
+SQL> REM DISPLAY THSOE WHO WERE HIRED AFTER YEAR 1996
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '31-DEC-96';
+
+FIRST_NAME      HIRE_DATE                                                                                                                                                                               
+--------------- ---------                                                                                                                                                                               
+Diana           07-FEB-99                                                                                                                                                                               
+Kevin           16-NOV-99                                                                                                                                                                               
+Curtis          29-JAN-97                                                                                                                                                                               
+Randall         15-MAR-98                                                                                                                                                                               
+Peter           09-JUL-98                                                                                                                                                                               
+Eleni           29-JAN-00                                                                                                                                                                               
+Jonathon        24-MAR-98                                                                                                                                                                               
+Kimerely        24-MAY-99                                                                                                                                                                               
+Pat             17-AUG-97                                                                                                                                                                               
+
+9 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '31-DEC-96' ORDER BY 1;
+
+FIRST_NAME      HIRE_DATE                                                                                                                                                                               
+--------------- ---------                                                                                                                                                                               
+Curtis          29-JAN-97                                                                                                                                                                               
+Diana           07-FEB-99                                                                                                                                                                               
+Eleni           29-JAN-00                                                                                                                                                                               
+Jonathon        24-MAR-98                                                                                                                                                                               
+Kevin           16-NOV-99                                                                                                                                                                               
+Kimerely        24-MAY-99                                                                                                                                                                               
+Pat             17-AUG-97                                                                                                                                                                               
+Peter           09-JUL-98                                                                                                                                                                               
+Randall         15-MAR-98                                                                                                                                                                               
+
+9 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '31/DEC/96' ORDER BY 1;
+
+FIRST_NAME      HIRE_DATE                                                                                                                                                                               
+--------------- ---------                                                                                                                                                                               
+Curtis          29-JAN-97                                                                                                                                                                               
+Diana           07-FEB-99                                                                                                                                                                               
+Eleni           29-JAN-00                                                                                                                                                                               
+Jonathon        24-MAR-98                                                                                                                                                                               
+Kevin           16-NOV-99                                                                                                                                                                               
+Kimerely        24-MAY-99                                                                                                                                                                               
+Pat             17-AUG-97                                                                                                                                                                               
+Peter           09-JUL-98                                                                                                                                                                               
+Randall         15-MAR-98                                                                                                                                                                               
+
+9 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '31/DEC#96' ORDER BY 1;
+
+FIRST_NAME      HIRE_DATE                                                                                                                                                                               
+--------------- ---------                                                                                                                                                                               
+Curtis          29-JAN-97                                                                                                                                                                               
+Diana           07-FEB-99                                                                                                                                                                               
+Eleni           29-JAN-00                                                                                                                                                                               
+Jonathon        24-MAR-98                                                                                                                                                                               
+Kevin           16-NOV-99                                                                                                                                                                               
+Kimerely        24-MAY-99                                                                                                                                                                               
+Pat             17-AUG-97                                                                                                                                                                               
+Peter           09-JUL-98                                                                                                                                                                               
+Randall         15-MAR-98                                                                                                                                                                               
+
+9 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '31/DEC96' ORDER BY 1;
+
+FIRST_NAME      HIRE_DATE                                                                                                                                                                               
+--------------- ---------                                                                                                                                                                               
+Curtis          29-JAN-97                                                                                                                                                                               
+Diana           07-FEB-99                                                                                                                                                                               
+Eleni           29-JAN-00                                                                                                                                                                               
+Jonathon        24-MAR-98                                                                                                                                                                               
+Kevin           16-NOV-99                                                                                                                                                                               
+Kimerely        24-MAY-99                                                                                                                                                                               
+Pat             17-AUG-97                                                                                                                                                                               
+Peter           09-JUL-98                                                                                                                                                                               
+Randall         15-MAR-98                                                                                                                                                                               
+
+9 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '31DEC96' ORDER BY 1;
+
+FIRST_NAME      HIRE_DATE                                                                                                                                                                               
+--------------- ---------                                                                                                                                                                               
+Curtis          29-JAN-97                                                                                                                                                                               
+Diana           07-FEB-99                                                                                                                                                                               
+Eleni           29-JAN-00                                                                                                                                                                               
+Jonathon        24-MAR-98                                                                                                                                                                               
+Kevin           16-NOV-99                                                                                                                                                                               
+Kimerely        24-MAY-99                                                                                                                                                                               
+Pat             17-AUG-97                                                                                                                                                                               
+Peter           09-JUL-98                                                                                                                                                                               
+Randall         15-MAR-98                                                                                                                                                                               
+
+9 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '31DECEMBER96' ORDER BY 1;
+
+FIRST_NAME      HIRE_DATE                                                                                                                                                                               
+--------------- ---------                                                                                                                                                                               
+Curtis          29-JAN-97                                                                                                                                                                               
+Diana           07-FEB-99                                                                                                                                                                               
+Eleni           29-JAN-00                                                                                                                                                                               
+Jonathon        24-MAR-98                                                                                                                                                                               
+Kevin           16-NOV-99                                                                                                                                                                               
+Kimerely        24-MAY-99                                                                                                                                                                               
+Pat             17-AUG-97                                                                                                                                                                               
+Peter           09-JUL-98                                                                                                                                                                               
+Randall         15-MAR-98                                                                                                                                                                               
+
+9 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '31DEcemBER96' ORDER BY 1;
+
+FIRST_NAME      HIRE_DATE                                                                                                                                                                               
+--------------- ---------                                                                                                                                                                               
+Curtis          29-JAN-97                                                                                                                                                                               
+Diana           07-FEB-99                                                                                                                                                                               
+Eleni           29-JAN-00                                                                                                                                                                               
+Jonathon        24-MAR-98                                                                                                                                                                               
+Kevin           16-NOV-99                                                                                                                                                                               
+Kimerely        24-MAY-99                                                                                                                                                                               
+Pat             17-AUG-97                                                                                                                                                                               
+Peter           09-JUL-98                                                                                                                                                                               
+Randall         15-MAR-98                                                                                                                                                                               
+
+9 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '31DEcemBER1996' ORDER BY 1;
+
+FIRST_NAME      HIRE_DATE                                                                                                                                                                               
+--------------- ---------                                                                                                                                                                               
+Curtis          29-JAN-97                                                                                                                                                                               
+Diana           07-FEB-99                                                                                                                                                                               
+Eleni           29-JAN-00                                                                                                                                                                               
+Jonathon        24-MAR-98                                                                                                                                                                               
+Kevin           16-NOV-99                                                                                                                                                                               
+Kimerely        24-MAY-99                                                                                                                                                                               
+Pat             17-AUG-97                                                                                                                                                                               
+Peter           09-JUL-98                                                                                                                                                                               
+Randall         15-MAR-98                                                                                                                                                                               
+
+9 rows selected.
+
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '31-12-1996' ORDER BY 1;
+SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '31-12-1996' ORDER BY 1
+                                                               *
+ERROR at line 1:
+ORA-01843: not a valid month 
+
+
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '96-DEC-31' ORDER BY 1;
+SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '96-DEC-31' ORDER BY 1
+                                                               *
+ERROR at line 1:
+ORA-01847: day of month must be between 1 and last day of month 
+
+
+SQL> REM 1 DISPLAY THOSE WHO WERE HIRED BEFORE YEAR 1998 (USE DEFAULT FORMAT)
+SQL> 
+SQL> REM 2 DISPLAY THOSE WHO WERE HIRED AFTER FIRST HALF OF YEAR 95. (USE COMPATIBLE FORMAT)
+SQL> 
+SQL> REM 3 DISPLAY THOSE WHO WERE HIRED BEFORE THIRD QUARTER  OF YEAR 97. (USE COMPATIBLE FORMAT, TWO DIFFERENT SEPARATORS, FULL MONTH NAME IN MIXED CASE)
+SQL> 
+SQL> 
+SQL> 
+SQL> REM 1 DISPLAY THOSE WHO WERE HIRED BEFORE YEAR 1998 (USE DEFAULT FORMAT)
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE < '01-JAN-98';
+
+FIRST_NAME      HIRE_DATE                                                                                                                                                                               
+--------------- ---------                                                                                                                                                                               
+Steven          17-JUL-87                                                                                                                                                                               
+Neena           21-SEP-89                                                                                                                                                                               
+Lex             13-JAN-93                                                                                                                                                                               
+Alexander       03-JAN-90                                                                                                                                                                               
+Bruce           21-MAY-91                                                                                                                                                                               
+Trenna          17-OCT-95                                                                                                                                                                               
+Curtis          29-JAN-97                                                                                                                                                                               
+Ellen           11-MAY-96                                                                                                                                                                               
+Jennifer        17-SEP-87                                                                                                                                                                               
+Michael         17-FEB-96                                                                                                                                                                               
+Pat             17-AUG-97                                                                                                                                                                               
+Shelley         07-JUN-94                                                                                                                                                                               
+William         07-JUN-94                                                                                                                                                                               
+
+13 rows selected.
+
+SQL> REM 2 DISPLAY THOSE WHO WERE HIRED AFTER FIRST HALF OF YEAR 95. (USE COMPATIBLE FORMAT)
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '30JUNE#1998';
+
+FIRST_NAME      HIRE_DATE                                                                                                                                                                               
+--------------- ---------                                                                                                                                                                               
+Diana           07-FEB-99                                                                                                                                                                               
+Kevin           16-NOV-99                                                                                                                                                                               
+Peter           09-JUL-98                                                                                                                                                                               
+Eleni           29-JAN-00                                                                                                                                                                               
+Kimerely        24-MAY-99                                                                                                                                                                               
+
+SQL> REM 3 DISPLAY THOSE WHO WERE HIRED BEFORE THIRD QUARTER  OF YEAR 97. (USE COMPATIBLE FORMAT, TWO DIFFERENT SEPARATORS, FULL MONTH NAME IN MIXED CASE)
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE < '1!juLY^97'
+  2  ;
+
+FIRST_NAME      HIRE_DATE                                                                                                                                                                               
+--------------- ---------                                                                                                                                                                               
+Steven          17-JUL-87                                                                                                                                                                               
+Neena           21-SEP-89                                                                                                                                                                               
+Lex             13-JAN-93                                                                                                                                                                               
+Alexander       03-JAN-90                                                                                                                                                                               
+Bruce           21-MAY-91                                                                                                                                                                               
+Trenna          17-OCT-95                                                                                                                                                                               
+Curtis          29-JAN-97                                                                                                                                                                               
+Ellen           11-MAY-96                                                                                                                                                                               
+Jennifer        17-SEP-87                                                                                                                                                                               
+Michael         17-FEB-96                                                                                                                                                                               
+Shelley         07-JUN-94                                                                                                                                                                               
+William         07-JUN-94                                                                                                                                                                               
+
+12 rows selected.
+
+SQL> REM 2 PARST : HALF
+SQL> 
+SQL> REM 4 PARTS : QUARTER
+SQL> 
+SQL> REM 12 : 4 PARTS : 12/4 = 3 MONTHS EACH IN QUARTER
+SQL> 
+SQL> REM 2 DISPLAY THOSE WHO WERE HIRED AFTER FIRST HALF OF YEAR 95. (USE COMPATIBLE FORMAT)
+SQL> 
+SQL> SELECT FIRST_NAME , HIRE_DATE FROM EMPLOYEES WHERE HIRE_DATE > '30JUNE#1995';
+
+FIRST_NAME      HIRE_DATE                                                                                                                                                                               
+--------------- ---------                                                                                                                                                                               
+Diana           07-FEB-99                                                                                                                                                                               
+Kevin           16-NOV-99                                                                                                                                                                               
+Trenna          17-OCT-95                                                                                                                                                                               
+Curtis          29-JAN-97                                                                                                                                                                               
+Randall         15-MAR-98                                                                                                                                                                               
+Peter           09-JUL-98                                                                                                                                                                               
+Eleni           29-JAN-00                                                                                                                                                                               
+Ellen           11-MAY-96                                                                                                                                                                               
+Jonathon        24-MAR-98                                                                                                                                                                               
+Kimerely        24-MAY-99                                                                                                                                                                               
+Michael         17-FEB-96                                                                                                                                                                               
+Pat             17-AUG-97                                                                                                                                                                               
+
+12 rows selected.
+
+SQL> SPOOL OFF
